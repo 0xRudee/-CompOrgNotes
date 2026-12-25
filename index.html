@@ -38,7 +38,7 @@
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
       --radius: 14px;
       --sidebar-w: 295px;
-      --font-ar: 'Cairo', 'Segoe UI', Tahoma, system-ui, sans-serif;
+      --font-ar: 'Cairo', 'Noto Sans Arabic', 'Noto Kufi Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif;
       --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
     }
 
@@ -89,8 +89,13 @@
       unicode-bidi: isolate;
     }
     .en {
-      display: inline;
       font-weight: 600;
+    }
+    span.en {
+      display: inline;
+    }
+    td.en, th.en {
+      text-align: left;
     }
     code {
       font-family: var(--font-mono);
@@ -894,17 +899,46 @@
         --border-strong: #94a3b8;
         --shadow: none;
       }
-      body { font-size: 12.5pt; line-height: 1.6; background: #fff !important; color: #0f172a !important; }
-      .sidebar, .mobile-bar, .overlay, .done-toggle, .no-print, .lab-controls { display: none !important; }
+      body { font-size: 10pt; line-height: 1.5; background: #fff !important; color: #0f172a !important; }
+      .sidebar, .mobile-bar, .overlay, .done-toggle, .no-print, .lab-box, .lab-controls { display: none !important; }
       .main { margin-right: 0 !important; padding: 0 !important; }
       .container { max-width: 100% !important; }
-      .hero { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .hero { padding: 18px 20px; margin-bottom: 14px; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .hero h1 { font-size: 19pt; margin-bottom: 6px; }
+      .hero p { font-size: 10pt; margin-bottom: 10px; }
+      .stat-card { padding: 8px 10px; }
+      .stat-num { font-size: 14pt; }
       .module { page-break-before: always; margin-top: 0; }
-      .module:first-of-type { page-break-before: auto; }
-      .card, .q-card, .diagram-box, .callout, .formula-box, .mcq-item { break-inside: avoid; box-shadow: none; }
-      pre { white-space: pre-wrap; word-break: break-word; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .tag, .callout, .assignment-banner, th, .exam-ans { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      details.sol summary::after { content: ''; }
+      .module-header { padding: 12px 15px; margin-bottom: 12px; break-after: avoid; page-break-after: avoid; box-shadow: none; }
+      .module-header h2 { font-size: 14pt; }
+      .card { padding: 12px 14px; margin-bottom: 12px; box-shadow: none; break-inside: auto; }
+      .card h3, .card h4, .assignment-banner { break-after: avoid; page-break-after: avoid; }
+      .assignment-section { margin: 14px 0; box-shadow: none; overflow: visible; }
+      .assignment-banner { padding: 9px 14px; break-inside: avoid; page-break-inside: avoid; }
+      .assignment-body { padding: 10px 12px; }
+      .q-card { padding: 10px 12px; margin-bottom: 10px; break-inside: avoid; }
+      .q-en { padding: 8px 10px; font-size: 9.8pt; margin-bottom: 6px; }
+      .diagram-box { padding: 10px; margin: 10px 0; break-inside: avoid; }
+      .callout, .formula-box, .mini-card, .mcq-item { break-inside: avoid; padding: 10px 12px; margin: 8px 0; }
+      .table-wrap { overflow: visible !important; margin: 8px 0; }
+      table { font-size: 8.8pt; width: 100%; table-layout: auto; }
+      th, td { padding: 5px 6px; white-space: normal !important; word-wrap: break-word; }
+      .grid-2 { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .grid-3 { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+      pre { font-size: 8pt; line-height: 1.45; padding: 9px 10px; margin: 6px 0; white-space: pre-wrap; word-break: break-word; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      code { font-size: 8.5pt; padding: 1px 4px; }
+      .exam-ans { font-size: 9.2pt; padding: 8px 10px; margin: 6px 0; }
+      .tag, .callout, .assignment-banner, th, .exam-ans, .mini-card, .formula-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      details.sol summary { padding: 6px 10px; font-size: 9.5pt; }
+      details.sol summary::after, details.sol[open] summary::after { content: '' !important; }
+      .sol-body { padding: 8px 10px; }
+      #singleBusSvg g, #singleBusSvg rect { opacity: 1 !important; filter: none !important; }
+      #cheatsheet .module-header { padding: 8px 12px; margin-bottom: 8px; }
+      #cheatsheet .card { padding: 8px 11px; margin-bottom: 8px; }
+      #cheatsheet .card h3 { font-size: 11pt; margin-bottom: 5px; }
+      #cheatsheet ul { font-size: 8.6pt !important; line-height: 1.45; }
+      #cheatsheet pre { font-size: 7.5pt !important; line-height: 1.38; padding: 7px 9px; }
+      #cheatsheet .callout { padding: 9px 12px !important; margin-top: 6px; }
     }
   </style>
 </head>
@@ -1160,7 +1194,7 @@
                 <text x="234" y="73" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="13" fill="#1d4ed8">Control Unit</text>
                 <text x="234" y="89" text-anchor="middle" font-family="Cairo,sans-serif" font-size="11" fill="#475569">Control Signals</text>
                 <rect x="36" y="108" width="258" height="42" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-                <text x="165" y="127" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12" fill="#1e3a8a">Registers: PC, IR, MAR, MDR, AC, R0..Rn-1</text>
+                <text x="165" y="127" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.2" fill="#1e3a8a">Registers: PC, IR, MAR, MDR, AC, R0..Rn-1</text>
                 <text x="165" y="143" text-anchor="middle" font-family="Cairo,sans-serif" font-size="11" fill="#1e40af">تخزين فائق السرعة داخل البروسيسور</text>
 
                 <!-- Memory Box -->
@@ -2731,7 +2765,7 @@ DIV     → <span class="hi">4</span>           <span class="cm">(12 / 3 = 4 —
                   <!-- Single directional from bus into MAR, and MAR out to Memory Address Line -->
                   <line x1="392" y1="96" x2="342" y2="96" stroke="#334155" stroke-width="2" marker-end="url(#sb-arr)"/>
                   <line x1="230" y1="96" x2="115" y2="96" stroke="#0284c7" stroke-width="2" marker-end="url(#sb-arr)"/>
-                  <text x="172" y="88" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#0369a1">Address line (1-way)</text>
+                  <text x="170" y="87" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#0369a1">Address (1-way)</text>
                 </g>
 
                 <g id="sb-mdr">
@@ -2739,7 +2773,7 @@ DIV     → <span class="hi">4</span>           <span class="cm">(12 / 3 = 4 —
                   <text x="285" y="149" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="13" fill="#0c4a6e">MDR</text>
                   <line x1="342" y1="144" x2="390" y2="144" stroke="#334155" stroke-width="2" marker-start="url(#sb-arr)" marker-end="url(#sb-arr)"/>
                   <line x1="115" y1="144" x2="228" y2="144" stroke="#0284c7" stroke-width="2" marker-start="url(#sb-arr)" marker-end="url(#sb-arr)"/>
-                  <text x="172" y="160" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#0369a1">Data line (2-way)</text>
+                  <text x="170" y="160" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#0369a1">Data (2-way)</text>
                 </g>
 
                 <!-- External Memory box -->
@@ -2774,7 +2808,7 @@ DIV     → <span class="hi">4</span>           <span class="cm">(12 / 3 = 4 —
                   <text x="202" y="316" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#14532d">A</text>
                   <text x="296" y="316" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#14532d">B</text>
                   <text x="248" y="340" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="14" fill="#14532d">ALU</text>
-                  <text x="115" y="325" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#1d4ed8">Add, Sub, XOR...</text>
+                  <text x="95" y="325" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.8" fill="#1d4ed8">Add, Sub, XOR</text>
                   <line x1="158" y1="322" x2="178" y2="322" stroke="#2563eb" stroke-width="1.8" marker-end="url(#sb-arr)"/>
                 </g>
 
@@ -2937,12 +2971,12 @@ DIV     → <span class="hi">4</span>           <span class="cm">(12 / 3 = 4 —
                 <line x1="595" y1="65" x2="450" y2="65" stroke="#059669" stroke-width="1.6"/>
 
                 <!-- 3-Port Register File -->
-                <rect x="315" y="88" width="150" height="46" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+                <rect x="300" y="88" width="180" height="46" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
                 <text x="390" y="108" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12" fill="#14532d">Register File</text>
                 <text x="390" y="124" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#166534">(2 Out Ports + 1 In Port)</text>
-                <line x1="315" y1="102" x2="86" y2="102" stroke="#2563eb" stroke-width="1.8"/>
-                <line x1="315" y1="120" x2="151" y2="120" stroke="#0891b2" stroke-width="1.8"/>
-                <line x1="595" y1="111" x2="465" y2="111" stroke="#059669" stroke-width="1.8"/>
+                <line x1="300" y1="102" x2="86" y2="102" stroke="#2563eb" stroke-width="1.8"/>
+                <line x1="300" y1="120" x2="151" y2="120" stroke="#0891b2" stroke-width="1.8"/>
+                <line x1="595" y1="111" x2="480" y2="111" stroke="#059669" stroke-width="1.8"/>
 
                 <!-- MUX + ALU -->
                 <polygon points="240,145 274,154 274,180 240,189" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
@@ -4254,9 +4288,9 @@ MUL      → <span class="hi">20</span>           (4 × 5 = 20 → Final answer:
 
           <div class="grid-2">
             <div class="card">
-              <h3>1. Numbers &amp; Flags (Lec 4–6)</h3>
+              <h3>1) <span class="en">Numbers &amp; Flags (Lec 4–6)</span></h3>
               <ul style="font-size:14px; padding-right:18px; margin:0;">
-                <li><strong>2's Comp Range (n-bit):</strong> <code>−2^(n-1)</code> to <code>+(2^(n-1) − 1)</code>.</li>
+                <li><strong class="en">2's Comp Range (n-bit):</strong> <code>−2^(n-1) .. +(2^(n-1)−1)</code>.</li>
                 <li><strong>Fast 2's Comp:</strong> من اليمين انسخ لحد أول <code>1</code>، واقلب كل اللي على شماله.</li>
                 <li><strong>Subtraction:</strong> <code>A − B = A + (B' + 1)</code>.</li>
                 <li><strong>Carry (C):</strong> بت زيادة خارج من MSB.</li>
@@ -4267,7 +4301,7 @@ MUL      → <span class="hi">20</span>           (4 × 5 = 20 → Final answer:
             </div>
 
             <div class="card">
-              <h3>2. Addressing Modes &amp; Stack (Lec 8)</h3>
+              <h3>2) <span class="en">Addressing Modes &amp; Stack (Lec 8)</span></h3>
               <ul style="font-size:14px; padding-right:18px; margin:0;">
                 <li><code>#20</code> → Immediate (القيمة 20 نفسها).</li>
                 <li><code>A</code> → Direct (<code>EA = A</code>, 1 mem read).</li>
@@ -4282,7 +4316,7 @@ MUL      → <span class="hi">20</span>           (4 × 5 = 20 → Final answer:
             </div>
 
             <div class="card">
-              <h3>3. Bus Control Templates (Lec 9–10)</h3>
+              <h3>3) <span class="en">Bus Control Templates (Lec 9–10)</span></h3>
 <pre style="font-size:12px; margin:0;"><span class="kw">Single-Bus Fetch (ثابت):</span>
 1) PCout, MARin, Read, Select4, Add, Zin
 2) Zout, PCin, WMFC
@@ -4300,7 +4334,7 @@ MUX reg=Y | Switches | Complete signal=MFC</span></pre>
             </div>
 
             <div class="card">
-              <h3>4. Memory, Endianness &amp; I/O (Lec 11)</h3>
+              <h3>4) <span class="en">Memory, Endianness &amp; I/O (Lec 11)</span></h3>
               <ul style="font-size:14px; padding-right:18px; margin:0;">
                 <li><strong>Units:</strong> <code>KB=2¹⁰, MB=2²⁰, GB=2³⁰, TB=2⁴⁰</code>.</li>
                 <li><strong>Byte addr bits:</strong> <code>log₂(Total Bytes)</code>.</li>
