@@ -2682,7 +2682,607 @@ DIV     → <span class="hi">4</span>           <span class="cm">(12 / 3 = 4 —
         </section>
 
 
-        <!-- SLOT:MODULE_4 -->
+                <!-- ==================== MODULE 4: LECTURES 9 & 10 + ASS 6 ==================== -->
+        <section class="module" id="mod4">
+          <div class="module-header exam-hot">
+            <div>
+              <div class="module-meta">
+                <span class="tag tag-rose">🔥 Module 4 • 15 درجة في امتحان 2024/2025 (Q3)</span>
+                <span class="tag tag-blue">Lectures 9 &amp; 10</span>
+                <span class="tag tag-emerald">Assignment 6 (13 سؤال) + 5 إضافي</span>
+                <span class="tag tag-teal">⏱️ 3 ساعات</span>
+              </div>
+              <h2>Lectures 9 &amp; 10: Basic Processing Unit (Single-Bus, Two-Bus &amp; Three-Bus Control Sequences)</h2>
+              <p>الفصل اللي معظم الطلبة بتتخض منه، مع إنه أسهل فصل في المادة لما تفهم الرسمة! هنشرحلك القالب الثابت عشان تقدر تكتب Control Sequence لأي أمر يجيلك في الامتحان من غير ما تحفظ حفظ أعمى!</p>
+            </div>
+            <label class="done-toggle">
+              <input type="checkbox" data-check="mod4" onchange="saveProgress()" />
+              خلصت Module 4
+            </label>
+          </div>
+
+          <div class="card">
+            <h3>1) تشريح البروسيسور في <span class="en">Single-Bus Organization</span> (رسمة Lec 9 سلايد 12)</h3>
+            <p>
+              في الـ <strong>Single-Bus Organization</strong>، كل الـ Registers والـ ALU متوصلين على <strong>Internal Processor Bus واحد بس</strong>. ده معناه إن في الـ Clock Cycle الواحدة، نقدر ننقل <strong>كلمة واحدة بس</strong> على الـ Bus!
+              بص كويس على الرسمة دي عشان كل سؤال MCQ ومسألة Control Sequence بتطلع منها:
+            </p>
+            <div class="diagram-box" id="singleBusDiagramBox">
+              <svg id="singleBusSvg" viewBox="0 0 740 430" width="700" height="410" xmlns="http://www.w3.org/2000/svg" dir="ltr">
+                <defs>
+                  <marker id="sb-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+                  </marker>
+                </defs>
+                <!-- Internal Bus -->
+                <rect id="sb-bus" x="392" y="20" width="22" height="390" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="403" y="14" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="800" font-size="12" fill="#b45309">Internal Processor Bus</text>
+
+                <!-- Left Side: PC, MAR, MDR, Y, MUX, ALU, Z -->
+                <g id="sb-pc">
+                  <rect x="230" y="34" width="110" height="32" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+                  <text x="285" y="55" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="13" fill="#0c4a6e">PC</text>
+                  <line x1="340" y1="50" x2="392" y2="50" stroke="#334155" stroke-width="2" marker-start="url(#sb-arr)" marker-end="url(#sb-arr)"/>
+                </g>
+
+                <g id="sb-mar">
+                  <rect x="230" y="80" width="110" height="32" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+                  <text x="285" y="101" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="13" fill="#0c4a6e">MAR</text>
+                  <!-- Single directional from bus into MAR, and MAR out to Memory Address Line -->
+                  <line x1="392" y1="96" x2="342" y2="96" stroke="#334155" stroke-width="2" marker-end="url(#sb-arr)"/>
+                  <line x1="230" y1="96" x2="115" y2="96" stroke="#0284c7" stroke-width="2" marker-end="url(#sb-arr)"/>
+                  <text x="172" y="88" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#0369a1">Address line (1-way)</text>
+                </g>
+
+                <g id="sb-mdr">
+                  <rect x="230" y="128" width="110" height="32" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+                  <text x="285" y="149" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="13" fill="#0c4a6e">MDR</text>
+                  <line x1="342" y1="144" x2="390" y2="144" stroke="#334155" stroke-width="2" marker-start="url(#sb-arr)" marker-end="url(#sb-arr)"/>
+                  <line x1="115" y1="144" x2="228" y2="144" stroke="#0284c7" stroke-width="2" marker-start="url(#sb-arr)" marker-end="url(#sb-arr)"/>
+                  <text x="172" y="160" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#0369a1">Data line (2-way)</text>
+                </g>
+
+                <!-- External Memory box -->
+                <rect id="sb-mem" x="18" y="76" width="94" height="90" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+                <text x="65" y="116" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12.5" fill="#115e59">Main</text>
+                <text x="65" y="134" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12.5" fill="#115e59">Memory</text>
+                <text x="65" y="153" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#0f766e">Read/Write/MFC</text>
+
+                <!-- Register Y -->
+                <g id="sb-y">
+                  <rect x="230" y="182" width="110" height="32" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8"/>
+                  <text x="285" y="203" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="13" fill="#854d0e">Y (Temp)</text>
+                  <line x1="392" y1="198" x2="342" y2="198" stroke="#334155" stroke-width="2" marker-end="url(#sb-arr)"/>
+                </g>
+
+                <!-- Constant 4 + MUX -->
+                <g id="sb-mux">
+                  <text x="145" y="218" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11.5" fill="#7c2d12">Constant 4</text>
+                  <line x1="175" y1="224" x2="175" y2="242" stroke="#334155" stroke-width="1.8" marker-end="url(#sb-arr)"/>
+                  <path d="M 285 214 L 285 228 L 222 228 L 222 242" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#sb-arr)"/>
+                  <polygon points="150,244 250,244 235,274 165,274" fill="#fed7aa" stroke="#ea580c" stroke-width="1.8"/>
+                  <text x="200" y="264" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12.5" fill="#9a3412">MUX</text>
+                  <line x1="104" y1="259" x2="156" y2="259" stroke="#2563eb" stroke-width="1.8" marker-end="url(#sb-arr)"/>
+                  <text x="62" y="263" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#1d4ed8">Select (4 / Y)</text>
+                </g>
+
+                <!-- ALU -->
+                <g id="sb-alu">
+                  <line x1="200" y1="274" x2="200" y2="298" stroke="#334155" stroke-width="2" marker-end="url(#sb-arr)"/>
+                  <path d="M 392 260 L 298 260 L 298 298" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#sb-arr)"/>
+                  <polygon points="170,300 232,300 248,318 264,300 326,300 302,354 194,354" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+                  <text x="202" y="316" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#14532d">A</text>
+                  <text x="296" y="316" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#14532d">B</text>
+                  <text x="248" y="340" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="14" fill="#14532d">ALU</text>
+                  <text x="115" y="325" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#1d4ed8">Add, Sub, XOR...</text>
+                  <line x1="158" y1="322" x2="178" y2="322" stroke="#2563eb" stroke-width="1.8" marker-end="url(#sb-arr)"/>
+                </g>
+
+                <!-- Register Z -->
+                <g id="sb-z">
+                  <line x1="248" y1="354" x2="248" y2="376" stroke="#334155" stroke-width="2" marker-end="url(#sb-arr)"/>
+                  <rect x="200" y="378" width="110" height="32" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8"/>
+                  <text x="255" y="399" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="13" fill="#854d0e">Z (Temp)</text>
+                  <line x1="310" y1="394" x2="390" y2="394" stroke="#334155" stroke-width="2" marker-end="url(#sb-arr)"/>
+                </g>
+
+                <!-- Right Side: Decoder, IR, R0..Rn-1, TEMP -->
+                <g id="sb-cu">
+                  <rect x="468" y="38" width="190" height="62" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+                  <text x="563" y="64" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12" fill="#4c1d95">Instruction Decoder</text>
+                  <text x="563" y="82" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12" fill="#4c1d95">&amp; Control Logic</text>
+                  <line x1="468" y1="69" x2="416" y2="69" stroke="#334155" stroke-width="2" marker-end="url(#sb-arr)"/>
+                </g>
+
+                <g id="sb-ir">
+                  <rect x="468" y="130" width="190" height="34" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+                  <text x="563" y="152" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="13" fill="#0c4a6e">IR (Instruction Reg)</text>
+                  <line x1="414" y1="147" x2="466" y2="147" stroke="#334155" stroke-width="2" marker-end="url(#sb-arr)"/>
+                  <line x1="563" y1="130" x2="563" y2="102" stroke="#7c3aed" stroke-width="2" marker-end="url(#sb-arr)"/>
+                </g>
+
+                <g id="sb-regs">
+                  <rect x="468" y="200" width="190" height="34" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+                  <text x="563" y="222" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="13" fill="#14532d">R0, R1, R2 ...</text>
+                  <line x1="416" y1="217" x2="466" y2="217" stroke="#334155" stroke-width="2" marker-start="url(#sb-arr)" marker-end="url(#sb-arr)"/>
+
+                  <text x="563" y="254" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="16" fill="#475569">⋮</text>
+
+                  <rect x="468" y="266" width="190" height="34" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+                  <text x="563" y="288" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="13" fill="#14532d">R(n-1) / R3 / Rs / Rd</text>
+                  <line x1="416" y1="283" x2="466" y2="283" stroke="#334155" stroke-width="2" marker-start="url(#sb-arr)" marker-end="url(#sb-arr)"/>
+                </g>
+
+                <g id="sb-temp">
+                  <rect x="468" y="340" width="190" height="34" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8"/>
+                  <text x="563" y="362" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="13" fill="#854d0e">TEMP (Transparent)</text>
+                  <line x1="416" y1="357" x2="466" y2="357" stroke="#334155" stroke-width="2" marker-start="url(#sb-arr)" marker-end="url(#sb-arr)"/>
+                </g>
+              </svg>
+              <div class="diagram-caption">شكل 4.1 — Single-Bus Processor Organization (مطابق لسلايد 12 في Lec 9)</div>
+            </div>
+
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>حقائق أساسية (بتيجي MCQ في Assignment 6!)</h4>
+                <ul style="margin:0; padding-right:18px; font-size:14px;">
+                  <li><strong>Single-directional register:</strong> هو <code>MAR</code> (بيستقبل من الـ Internal Bus بس ويبعت للـ Memory Address Line بس!).</li>
+                  <li><strong>Transparent Registers:</strong> هي <code>Y, Z, TEMP</code> (المبرمج مبيشوفهمش أبداً، البروسيسور بيستخدمهم مؤقتاً جوا الأمر الواحد).</li>
+                  <li><strong>Register connected to MUX:</strong> هو <code>Y</code> (والمدخل التاني للـ MUX هو <code>Constant 4</code> عشان نزوّد الـ PC!).</li>
+                  <li><strong>Gates / Switches:</strong> دخول وخروج البيانات من الـ Registers بيتحكم فيه <strong>Switches</strong> بتتفتح بإشارات <code>Ri_in</code> و <code>Ri_out</code>.</li>
+                  <li><strong>MDR Control Signals (4 إشارات):</strong> <code>MDR_in</code> &amp; <code>MDR_out</code> (للـ Internal Bus)، و <code>MDR_inE</code> &amp; <code>MDR_outE</code> (للـ External Memory Bus).</li>
+                </ul>
+              </div>
+              <div class="mini-card">
+                <h4>القالب الذهبي لأي Control Sequence في Single-Bus!</h4>
+                <pre style="margin:6px 0; font-size:12.5px;"><span class="kw">== 1) FETCH (ثابت في كل المسائل!) ==</span>
+1) PCout, MARin, Read, Select4, Add, Zin
+2) Zout, PCin, WMFC
+3) MDRout, IRin
+
+<span class="kw">== 2) EXECUTE (حسب نوع الـ Operand!) ==</span>
+• نقل Register → Register:  <span class="hi">R1out, R4in</span>
+• جمع في الـ ALU (3 خطوات):
+  أ) حط الأول في Y:       <span class="hi">Op1out, Yin</span>
+  ب) دخل التاني واجمع لـ Z: <span class="hi">Op2out, SelectY, Add, Zin</span>
+  ج) انقل الناتج من Z:    <span class="hi">Zout, Dest_in, End</span>
+• قراءة من Memory:
+  <span class="hi">Addr_out, MARin, Read</span> → <span class="hi">WMFC</span> → استخدم <span class="hi">MDRout</span>!</pre>
+              </div>
+            </div>
+
+            <div class="callout trick">
+              <div class="callout-title">⚡ تريكة الـ Optimization مع <code>WMFC</code> (هتفهم بيها حلول Assignment 6 كلها!)</div>
+              لما تبعت <code>Read</code> للـ Memory في خطوة (مثلاً Step 4)، الـ Memory بطيئة وبتاخد وقت عقبال ما ترد بـ <code>MFC</code>!
+              بدل ما نقعد فاضيين في Step 5 نكتب <code>WMFC</code> بس، <strong>الـ Internal Bus فاضي في الوقت ده!</strong> فبنستغل الخطوة دي ونحط <code>R1out, Yin, WMFC</code> مع بعض في خطوة واحدة!
+              كده لما البيانات توصل في <code>MDR</code>، بيكون <code>R1</code> جاهز أصلاً جوا <code>Y</code> فنجمع <code>MDRout, SelectY, Add, Zin</code> فوراً!
+            </div>
+          </div>
+
+          <!-- INTERACTIVE LAB 3: SINGLE-BUS STEP TRACER -->
+          <div class="lab-box no-print">
+            <div class="lab-title">🧪 Interactive Lab: تتبّع خطوات الـ Single-Bus على الرسمة خطوة بخطوة!</div>
+            <p style="margin:0 0 10px; font-size:14px;">اختر أي أمر من أوامر الامتحان و Assignment 6، واضغط <strong>"الخطوة التالية"</strong> واتفرج على الـ Registers والـ Bus فوق بينوروا مع كل إشارة Control!</p>
+            <div class="lab-controls">
+              <select id="sbInstr" onchange="loadSbTrace()">
+                <option value="imm">Add #NUM, R1 (Exam Q3a-1 • Immediate)</option>
+                <option value="dir">Add NUM, R1 (Exam Q3a-2 • Direct)</option>
+                <option value="ind">Add (NUM), R1 (Exam Q3a-3 • Indirect)</option>
+                <option value="reg">Add R1, R2 (Exam Q3b • Register)</option>
+                <option value="rind">Add R1, (R3) (Ass 6 Q12 • Reg Indirect)</option>
+                <option value="mov">Move (Rs), Rd (Ass 6 Q10)</option>
+              </select>
+              <button class="btn" onclick="stepSb(-1)">◀ الخطوة السابقة</button>
+              <button class="btn btn-primary" onclick="stepSb(1)">الخطوة التالية ▶</button>
+              <button class="btn" onclick="resetSb()">↺ البداية</button>
+            </div>
+            <div class="lab-output" id="sbTraceOut"></div>
+          </div>
+
+          <div class="card">
+            <h3>2) الـ <span class="en">Multiple-Bus Organization: Two-Bus &amp; Three-Bus</span> (<span class="en">Lec 10</span>)</h3>
+            <p>
+              <strong>عيب الـ Single-Bus:</strong> كلمة واحدة بس تعدي في الـ Clock Cycle ⇐ خطوات كتير وأداء أبطأ.<br>
+              <strong>الحل (Multiple-Bus):</strong> نزوّد عدد الـ Internal Buses عشان ننقل أكتر من قيمة في نفس الـ Clock Cycle! فوائدها (سؤال مقالي في Ass 6 و Lec 12):
+              <strong>1) Faster Data Transfer</strong>، <strong>2) Reduced Steps</strong>، <strong>3) Efficient Use of Resources</strong>، <strong>4) Quicker Execution</strong>.
+            </p>
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>Two-Bus Organization (حذفنا Register Z في التنفيذ!)</h4>
+                <p style="font-size:13.5px; margin:0 0 8px;">فيها <code>In-bus</code> (داخل للـ Registers) و <code>Out-bus</code> (خارج من الـ Registers للـ ALU). فناتج الـ ALU يرجع مباشرة للـ Destination على الـ <code>In-bus</code> <strong>من غير ما نمر على <code>Z</code>!</strong></p>
+                <pre style="margin:0; font-size:12px;"><span class="kw">Add R4, R5, R6 (Two-Bus - 5 steps):</span>
+1) PCout, MARin, Read, Select4, Add, Zin
+2) Zout, PCin, WMFC
+3) MDRout, IRin
+4) R4out, Yin
+5) R5out, SelectY, Add, <span class="hi">R6in</span>, End  <span class="cm">← شلنا Z!</span></pre>
+              </div>
+              <div class="mini-card">
+                <h4>Three-Bus Organization (حذفنا Y و Z + ضفنا Incrementer!)</h4>
+                <p style="font-size:13.5px; margin:0 0 8px;">
+                  • <strong>Bus A &amp; Bus B:</strong> يدخلوا الاتنين Operands للـ ALU في نفس اللحظة من <strong>3-Port Register File</strong>.<br>
+                  • <strong>Bus C:</strong> يرجّع ناتج الـ ALU للـ Destination في نفس الـ Cycle!<br>
+                  • <strong>Incrementer:</strong> إشارة <code>IncPC</code> تزوّد <code>PC + 4</code> لوحدها من غير ALU!<br>
+                  • <strong><code>R = B</code> (أو <code>R = A</code>):</strong> يمرّر Bus B عبر الـ ALU للـ Bus C بدون تعديل!
+                </p>
+                <pre style="margin:0; font-size:12px;"><span class="kw">Add R4, R5, R6 (Three-Bus - 4 steps!):</span>
+1) PCout, R=B, MARin, Read, <span class="hi">IncPC</span>
+2) WMFC
+3) MDRoutB, R=B, IRin
+4) <span class="hi">R4outA, R5outB, SelectA, Add, R6in, End</span></pre>
+              </div>
+            </div>
+
+            <!-- Three-Bus SVG Diagram -->
+            <div class="diagram-box">
+              <svg viewBox="0 0 700 280" width="660" height="265" xmlns="http://www.w3.org/2000/svg" dir="ltr">
+                <!-- Bus A, Bus B, Bus C -->
+                <rect x="70" y="18" width="16" height="245" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+                <text x="78" y="13" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="11.5" fill="#1d4ed8">Bus A</text>
+
+                <rect x="135" y="18" width="16" height="245" rx="4" fill="#cffafe" stroke="#0891b2" stroke-width="1.8"/>
+                <text x="143" y="13" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="11.5" fill="#0e7490">Bus B</text>
+
+                <rect x="595" y="18" width="16" height="245" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.8"/>
+                <text x="603" y="13" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="11.5" fill="#047857">Bus C (Dest)</text>
+
+                <!-- Incrementer + PC -->
+                <rect x="330" y="16" width="120" height="26" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                <text x="390" y="33" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11.5" fill="#92400e">Incrementer (+4)</text>
+                <rect x="330" y="52" width="120" height="26" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+                <text x="390" y="69" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12" fill="#0c4a6e">PC</text>
+                <line x1="375" y1="52" x2="375" y2="42" stroke="#334155" stroke-width="1.5"/>
+                <line x1="405" y1="42" x2="405" y2="52" stroke="#334155" stroke-width="1.5"/>
+                <line x1="330" y1="65" x2="151" y2="65" stroke="#0891b2" stroke-width="1.6"/>
+                <line x1="595" y1="65" x2="450" y2="65" stroke="#059669" stroke-width="1.6"/>
+
+                <!-- 3-Port Register File -->
+                <rect x="315" y="88" width="150" height="46" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+                <text x="390" y="108" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12" fill="#14532d">Register File</text>
+                <text x="390" y="124" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#166534">(2 Out Ports + 1 In Port)</text>
+                <line x1="315" y1="102" x2="86" y2="102" stroke="#2563eb" stroke-width="1.8"/>
+                <line x1="315" y1="120" x2="151" y2="120" stroke="#0891b2" stroke-width="1.8"/>
+                <line x1="595" y1="111" x2="465" y2="111" stroke="#059669" stroke-width="1.8"/>
+
+                <!-- MUX + ALU -->
+                <polygon points="240,145 274,154 274,180 240,189" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+                <text x="255" y="171" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#9a3412">MUX</text>
+                <line x1="86" y1="172" x2="240" y2="172" stroke="#2563eb" stroke-width="1.8"/>
+                <text x="210" y="152" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#9a3412">Const 4</text>
+
+                <polygon points="325,146 435,160 435,204 325,218 325,188 345,182 325,176" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+                <text x="385" y="186" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="13" fill="#14532d">ALU (R=A/B)</text>
+                <line x1="274" y1="166" x2="325" y2="166" stroke="#334155" stroke-width="1.8"/>
+                <line x1="151" y1="202" x2="325" y2="202" stroke="#0891b2" stroke-width="1.8"/>
+                <line x1="435" y1="182" x2="595" y2="182" stroke="#059669" stroke-width="2.2"/>
+
+                <!-- IR, MDR, MAR -->
+                <rect x="240" y="232" width="90" height="28" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+                <text x="285" y="250" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11.5" fill="#4c1d95">IR + Decoder</text>
+                <rect x="348" y="232" width="85" height="28" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+                <text x="390" y="250" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11.5" fill="#0c4a6e">MDR</text>
+                <rect x="452" y="232" width="85" height="28" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+                <text x="494" y="250" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11.5" fill="#0c4a6e">MAR</text>
+                <line x1="537" y1="246" x2="595" y2="246" stroke="#059669" stroke-width="1.6"/>
+              </svg>
+              <div class="diagram-caption">شكل 4.2 — Three-Bus Organization: Bus A و Bus B للـ Inputs و Bus C للنتيجة + Incrementer للـ PC (مطابق لسلايد 9 في Lec 10)</div>
+            </div>
+
+            <h4>مقارنة Single-Bus vs Double-Bus (من سلايد 22 في Lec 10):</h4>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>وجه المقارنة</th><th>Single-Bus Structure</th><th>Double-Bus / Multiple-Bus Structure</th></tr></thead>
+                <tbody>
+                  <tr><td>عدد الـ Buses</td><td>1 bus مشترك بين Processor و Memory و I/O</td><td>2 أو 3 buses مستقلين للربط المتوازي</td></tr>
+                  <tr><td>عدد الـ Operands في نفس اللحظة</td><td>Operand واحد بس في الـ Cycle</td><td>اتنين Operands (أو أكتر) في نفس الـ Cycle</td></tr>
+                  <tr><td>عدد الخطوات (Clock Cycles)</td><td>أكتر (تنفيذ أبطأ — Performance منخفض)</td><td>أقل بكتير (تنفيذ أسرع — Performance عالي)</td></tr>
+                  <tr><td>التكلفة والبساطة</td><td>أرخص وأبسط في التصميم (Less expensive, Simple)</td><td>أغلى وأعقد شوية، لكن كفاءة وأداء أعلى بكتير</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ASSIGNMENT 6 -->
+          <div class="assignment-section" id="ass6">
+            <div class="assignment-banner">
+              <h3>📝 Assignment 6 — Basic Processing Unit (All 13 Official Solutions)</h3>
+              <span class="tag tag-rose">🔥 Q11 + Q12/Q13 جم بالنص بـ 15 درجة في Final 2024/2025!</span>
+            </div>
+            <div class="assignment-body">
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-blue">Assignment 6 • Q1 &amp; Q2 (Essay — في Lec 12 Final Revision!)</span></div>
+                <div class="q-en">
+                  1) Why is the Wait-for-Memory-Function-Completed (WMFC) step needed when reading from or writing to the main memory?<br>
+                  2) What is the benefit of using a multiple-bus organization compared to a single-bus organization?
+                </div>
+                <details class="sol">
+                  <summary>الحل الرسمي المثالي للامتحان (Q1 &amp; Q2)</summary>
+                  <div class="sol-body">
+                    <div class="exam-ans">
+                      <span class="exam-ans-label">Model Answer — Q1</span>
+                      Main memory is much slower than the internal processor (CPU), and memory access time varies (e.g., cache miss, memory-mapped I/O). Therefore, after issuing a Read or Write command, the CPU must wait (via <strong>WMFC</strong>) until memory finishes the operation and sends back the <strong>MFC (Memory Function Completed)</strong> signal so the processor does not read invalid/incomplete data from MDR.
+                    </div>
+                    <div class="exam-ans">
+                      <span class="exam-ans-label">Model Answer — Q2 (من سلايد 23 في Lec 10)</span>
+                      Multiple-bus organization allows parallel data transfers simultaneously, providing:<br>
+                      1. <strong>Faster Data Transfer</strong> &nbsp; 2. <strong>Reduced Steps (fewer clock cycles per instruction)</strong><br>
+                      3. <strong>Efficient Use of Resources</strong> &nbsp; 4. <strong>Quicker Execution (higher throughput/performance)</strong>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-blue">Assignment 6 • Q3 to Q9 (Official Underlined MCQs!)</span></div>
+                <div class="q-en">
+                  <strong>3)</strong> The PC gets incremented ___ (a) After decoding (b) After IR executed (c) After the fetch cycle (d) None<br>
+                  <strong>4)</strong> Which register in the processor is single directional? (a) MAR (b) MDR (c) PC (d) Temp<br>
+                  <strong>5)</strong> The transparent register/s is/are ___ (a) Y (b) Z (c) Temp (d) All of the mentioned<br>
+                  <strong>6)</strong> Which register is connected to the MUX? (a) Y (b) Z (c) R0 (d) Temp<br>
+                  <strong>7)</strong> The input and output of the registers are governed by ___ (a) Transistors (b) Diodes (c) Gates (d) Switches<br>
+                  <strong>8)</strong> ___ signal is used to show complete of memory operation. (a) MFC (b) WMFC (c) CFC (d) None<br>
+                  <strong>9)</strong> Control signals to transfer data from R4 to R5: (a) R4<sub>out</sub>, R5<sub>in</sub> (b) R4<sub>out</sub>, MAR<sub>in</sub>, MDR<sub>out</sub> (c) R5<sub>out</sub>, R4<sub>in</sub> (d) R5<sub>out</sub>, MAR<sub>in</sub>, R4<sub>in</sub>
+                </div>
+                <details class="sol">
+                  <summary>الإجابات الرسمية المؤكدة من الـ Model Answer (Q3 – Q9)</summary>
+                  <div class="sol-body">
+                    <div class="exam-ans">
+                      <strong>Q3:</strong> c) After the fetch cycle<br>
+                      <strong>Q4:</strong> a) MAR (بيستقبل من Internal Bus ويبعت للـ Memory Address Bus بس!)<br>
+                      <strong>Q5:</strong> d) All of the mentioned (Y, Z, and Temp are all transparent!)<br>
+                      <strong>Q6:</strong> a) Y (Y و Constant 4 هم اللي داخلين للـ MUX)<br>
+                      <strong>Q7:</strong> d) Switches (انتبه! في الموديل أنسر الرسمي الإجابة <strong>Switches</strong> مش Gates!)<br>
+                      <strong>Q8:</strong> a) MFC (إشارة الانتهاء نفسها MFC؛ أما WMFC فهي أمر الانتظار)<br>
+                      <strong>Q9:</strong> a) R4<sub>out</sub>, R5<sub>in</sub> (تطلع من R4 على الـ Bus وتدخل R5!)
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-blue">Assignment 6 • Q10</span></div>
+                <div class="q-en">For the single bus organization, write the complete control sequence for the instruction: <code>Move (Rs), Rd</code></div>
+                <div class="q-hint">💡 <strong>فكرة الحل:</strong> <code>(Rs)</code> معناه Register Indirect — يعني <code>Rs</code> جواه عنوان في الـ Memory! فبعد الـ 3 خطوات Fetch، نبعث <code>Rs</code> لـ <code>MAR</code> ونعمل <code>Read</code>، نستنى <code>MDRinE, WMFC</code>، ثم ننقل <code>MDRout, Rdin, End</code>!</div>
+                <details class="sol">
+                  <summary>الحل الرسمي (Assignment 6 • Q10)</summary>
+                  <div class="sol-body">
+<pre>1) PCout, MARin, Read, Select4, Add, Zin     <span class="cm">; Fetch instruction + PC+4</span>
+2) Zout, PCin, WMFC                           <span class="cm">; Update PC &amp; wait for instruction</span>
+3) MDRout, IRin                               <span class="cm">; Load instruction into IR</span>
+4) Rsout, MARin, Read                         <span class="cm">; Put address [Rs] into MAR &amp; Read</span>
+5) MDRinE, WMFC                               <span class="cm">; Wait for memory data into MDR</span>
+6) MDRout, Rdin, End                          <span class="cm">; Move data from MDR to Rd</span></pre>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head">
+                  <span class="tag tag-blue">Assignment 6 • Q11</span>
+                  <span class="tag tag-rose">🔥 CAME VERBATIM IN FINAL 2024/2025 Q3(a) [9 Marks!!]</span>
+                </div>
+                <div class="q-en">For the single bus organization, write the sequence of control steps required for each of the following instructions:<br>
+                a) Add the (immediate) number NUM to register R1: <code>Add #NUM, R1</code><br>
+                b) Add the contents of memory location NUM to register R1: <code>Add NUM, R1</code><br>
+                c) Add the contents of the memory location whose address is at memory location NUM to register R1: <code>Add (NUM), R1</code></div>
+                <div class="q-hint">💡 <strong>شوف الفرق العبقري بين التلاتة:</strong><br>
+                  • في (a) <code>#NUM</code> (Immediate): الرقم موجود جوا <code>IR</code> أصلاً! ⇐ <strong>0 قراءة Memory</strong> (6 خطوات).<br>
+                  • في (b) <code>NUM</code> (Direct): الـ <code>IR</code> فيه عنوان <code>NUM</code> ⇐ <strong>1 قراءة Memory</strong> (7 خطوات).<br>
+                  • في (c) <code>(NUM)</code> (Indirect): الـ <code>IR</code> فيه عنوان بيؤدي لعنوان تاني! ⇐ <strong>2 قراءة Memory</strong> (9 خطوات)!
+                </div>
+                <details class="sol">
+                  <summary>الحل الرسمي الكامل (Assignment 6 • Q11 = Final Exam Q3a!)</summary>
+                  <div class="sol-body">
+                    <div class="grid-3">
+<pre><span class="kw">(a) Add #NUM, R1 (6 steps)</span>
+1) PCout, MARin, Read, Select4, Add, Zin
+2) Zout, PCin, WMFC
+3) MDRout, IRin
+4) <span class="hi">IR_NUM_out, Yin</span>
+5) R1out, SelectY, Add, Zin
+6) Zout, R1in, End</pre>
+<pre><span class="kw">(b) Add NUM, R1 (7 steps)</span>
+1) PCout, MARin, Read, Select4, Add, Zin
+2) Zout, PCin, WMFC
+3) MDRout, IRin
+4) <span class="hi">IR_NUM_out, MARin, Read</span>
+5) R1out, Yin, WMFC
+6) MDRout, SelectY, Add, Zin
+7) Zout, R1in, End</pre>
+<pre><span class="kw">(c) Add (NUM), R1 (9 steps)</span>
+1) PCout, MARin, Read, Select4, Add, Zin
+2) Zout, PCin, WMFC
+3) MDRout, IRin
+4) <span class="hi">IR_NUM_out, MARin, Read</span>
+5) <span class="hi">WMFC</span>  <span class="cm">(قراءة 1: جبنا العنوان)</span>
+6) <span class="hi">MDRout, MARin, Read</span>
+7) R1out, Yin, WMFC <span class="cm">(قراءة 2: القيمة)</span>
+8) MDRout, SelectY, Add, Zin
+9) Zout, R1in, End</pre>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head">
+                  <span class="tag tag-blue">Assignment 6 • Q12 (PDF #13)</span>
+                  <span class="tag tag-rose">🔥 CAME VERBATIM IN FINAL 2024/2025 Q3(b) [6 Marks — Single Bus!]</span>
+                </div>
+                <div class="q-en">Write the control sequence of the execution for the following instruction using <strong>single, two and three bus</strong> organizations: <code>Add R1, R2</code></div>
+                <details class="sol">
+                  <summary>الحل الرسمي للـ 3 أنواع (Assignment 6 • Q12 / PDF #13 = Final Exam Q3b!)</summary>
+                  <div class="sol-body">
+                    <div class="grid-3">
+<pre><span class="kw">Single-Bus (6 steps):</span>
+1) PCout, MARin, Read, Select4, Add, Zin
+2) Zout, PCin, WMFC
+3) MDRout, IRin
+4) R1out, Yin
+5) R2out, SelectY, Add, Zin
+6) Zout, R1in, End
+<span class="cm">(ملاحظة: في الموديل أنسر خزن في R1in)</span></pre>
+<pre><span class="kw">Two-Bus (5 steps):</span>
+1) PCout, MARin, Read, Select4, Add, Zin
+2) Zout, PCin, WMFC
+3) MDRout, IRin
+4) R1out, Yin
+5) R2out, Add, <span class="hi">R1in</span>, End
+<span class="cm">(وفرنا خطوة Zout!)</span></pre>
+<pre><span class="kw">Three-Bus (4 steps):</span>
+1) PCout, R=B, MARin, Read, IncPC
+2) WMFC
+3) MDRoutB, R=B, IRin
+4) <span class="hi">R1outA, R2outB, SelectA,
+   Add, R1in, End</span></pre>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-blue">Assignment 6 • Q13 (PDF #12)</span><span class="tag tag-amber">Memory Operand in 1, 2, 3 Buses!</span></div>
+                <div class="q-en">Write the control sequence of the execution for the following instruction using <strong>single, two and three bus</strong> organizations: <code>Add R1, (R3)</code></div>
+                <details class="sol">
+                  <summary>الحل الرسمي للـ 3 أنواع (Assignment 6 • Q13 / PDF #12)</summary>
+                  <div class="sol-body">
+                    <div class="grid-3">
+<pre><span class="kw">Single-Bus (7 steps):</span>
+1) PCout, MARin, Read, Select4, Add, Zin
+2) Zout, PCin, WMFC
+3) MDRout, IRin
+4) R3out, MARin, Read
+5) R1out, Yin, WMFC
+6) MDRout, SelectY, Add, Zin
+7) Zout, R1in, End</pre>
+<pre><span class="kw">Two-Bus (6 steps):</span>
+1) PCout, MARin, Read, Select4, Add, Zin
+2) Zout, PCin, WMFC
+3) MDRout, IRin
+4) R3out, MARin, Read
+5) R1out, Yin, WMFC
+6) MDRout, Add, <span class="hi">R1in</span>, End</pre>
+<pre><span class="kw">Three-Bus (5 steps — PDF):</span>
+1) PCout, R=B, MARin, Read, IncPC
+2) WMFC
+3) MDRoutB, R=B, IRin
+4) R3outA, MARin, Read, WMFC
+5) R1outB, MDRoutA, SelectA,
+   Add, R1in, End</pre>
+                    </div>
+                    <p style="font-size:13.5px; margin:6px 0 0; color:var(--text-muted);"><strong>ملحوظة:</strong> في Three-Bus، ينفع كمان تكتب <code>4) R3outB, R=B, MARin, Read</code> و <code>5) WMFC</code> و <code>6) MDRoutB, R1outA, SelectA, Add, R1in, End</code> (زي مثال سلايد Lec 10) — الاتنين صح ومقبولين!</p>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+
+          <!-- EXTRA PRACTICE FOR ASS 6 -->
+          <div class="assignment-section extra">
+            <div class="assignment-banner">
+              <h3>💪 أسئلة إضافية بنفس أسلوب Assignment 6 (5 مسائل — منهم أمثلة Lec 9, 10, 12!)</h3>
+              <span class="tag tag-teal">Extra Practice</span>
+            </div>
+            <div class="assignment-body">
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-teal">Extra 6.1</span><span class="tag tag-purple">مثال الكتابة للـ Memory من Lec 9!</span></div>
+                <div class="q-en">For the single-bus organization, write the complete control sequence for <code>Store R2, (R1)</code> (store contents of R2 into memory location pointed to by R1).</div>
+                <details class="sol">
+                  <summary>اعرض الحل</summary>
+                  <div class="sol-body">
+<pre>1) PCout, MARin, Read, Select4, Add, Zin
+2) Zout, PCin, WMFC
+3) MDRout, IRin
+4) R1out, MARin                   <span class="cm">; Load target address from R1 into MAR</span>
+5) R2out, MDRin, Write            <span class="cm">; Put data R2 into MDR &amp; issue Write</span>
+6) MDRoutE, WMFC, End             <span class="cm">; Send MDR to memory bus &amp; wait for MFC</span></pre>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-teal">Extra 6.2</span><span class="tag tag-purple">مثال Lec 10 &amp; Lec 12!</span></div>
+                <div class="q-en">Write the control sequence for the 3-address instruction <code>Add R4, R5, R6</code> using Single-Bus, Two-Bus, and Three-Bus organizations.</div>
+                <details class="sol">
+                  <summary>اعرض الحل</summary>
+                  <div class="sol-body">
+                    <div class="grid-3">
+<pre><span class="kw">Single-Bus (6 steps):</span>
+1) PCout, MARin, Read, Select4, Add, Zin
+2) Zout, PCin, WMFC
+3) MDRout, IRin
+4) R4out, Yin
+5) R5out, SelectY, Add, Zin
+6) Zout, R6in, End</pre>
+<pre><span class="kw">Two-Bus (5 steps):</span>
+1) PCout, MARin, Read, Select4, Add, Zin
+2) Zout, PCin, WMFC
+3) MDRout, IRin
+4) R4out, Yin
+5) R5out, SelectY, Add, R6in, End</pre>
+<pre><span class="kw">Three-Bus (4 steps):</span>
+1) PCout, R=B, MARin, Read, IncPC
+2) WMFC
+3) MDRoutB, R=B, IRin
+4) R4outA, R5outB, SelectA,
+   Add, R6in, End</pre>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-teal">Extra 6.3</span><span class="tag tag-purple">مثال Lec 10 &amp; Lec 12!</span></div>
+                <div class="q-en">Write the control sequence for <code>Add (R4), R5, R6</code> using Three-Bus organization.</div>
+                <details class="sol">
+                  <summary>اعرض الحل</summary>
+                  <div class="sol-body">
+<pre>1) PCout, R=B, MARin, Read, IncPC
+2) WMFC
+3) MDRoutB, R=B, IRin
+4) R4outB, R=B, MARin, Read                   <span class="cm">; Address in R4 → MAR, Read</span>
+5) WMFC                                       <span class="cm">; Wait for memory operand</span>
+6) MDRoutB, R5outA, SelectA, Add, R6in, End   <span class="cm">; Add MDR + R5 → R6</span></pre>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-teal">Extra 6.4</span><span class="tag tag-amber">انتبه لترتيب الطرح A − B!</span></div>
+                <div class="q-en">For Single-Bus organization, write the control sequence for <code>Sub R2, R1</code> meaning <code>R1 ← [R1] − [R2]</code> (remember ALU computes <code>A − B</code> where A comes from Y!).</div>
+                <details class="sol">
+                  <summary>اعرض الحل</summary>
+                  <div class="sol-body">
+<pre>1) PCout, MARin, Read, Select4, Add, Zin
+2) Zout, PCin, WMFC
+3) MDRout, IRin
+4) <span class="hi">R1out, Yin</span>                     <span class="cm">; لازم R1 يدخل Y (مدخل A) عشان نعمل A - B = R1 - R2!</span>
+5) R2out, SelectY, <span class="hi">Sub</span>, Zin       <span class="cm">; R2 على مدخل B → Z ← Y - R2</span>
+6) Zout, R1in, End</pre>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-teal">Extra 6.5</span></div>
+                <div class="q-en">For Single-Bus organization, write the control sequence for <code>Move NUM, R3</code> (load contents of memory location NUM into R3).</div>
+                <details class="sol">
+                  <summary>اعرض الحل</summary>
+                  <div class="sol-body">
+<pre>1) PCout, MARin, Read, Select4, Add, Zin
+2) Zout, PCin, WMFC
+3) MDRout, IRin
+4) IR_NUM_out, MARin, Read        <span class="cm">; Put address NUM into MAR &amp; Read</span>
+5) MDRinE, WMFC                   <span class="cm">; Wait for memory data in MDR</span>
+6) MDRout, R3in, End              <span class="cm">; Load MDR into R3</span></pre>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </section>
+
 
         <!-- SLOT:MODULE_5 -->
 
@@ -2956,14 +3556,132 @@ Result:  <span class="${C ? 'err' : 'cm'}">${C}</span> <span class="hi">${resStr
         </div>
       `;
     }
+    
+    // === Lab 3: Single-Bus Control Step Tracer ===
+    const SB_TRACES = {
+      imm: {
+        title: "Add #NUM, R1 (Immediate — 6 steps)",
+        steps: [
+          { sig: "1) PCout, MARin, Read, Select4, Add, Zin", active: ["sb-pc","sb-bus","sb-mar","sb-mem","sb-mux","sb-alu","sb-z"], desc: "جلب عنوان الأمر من PC إلى MAR وإرسال Read للميموري، وفي نفس الوقت نجمع PC + 4 في الـ ALU ونخزنها في Z." },
+          { sig: "2) Zout, PCin, WMFC", active: ["sb-z","sb-bus","sb-pc","sb-mem","sb-mdr"], desc: "نحدّث PC بالقيمة الجديدة من Z (عشان يشاور على الأمر اللي بعده)، ونستنى الميموري تخلص Read وتبعت MFC." },
+          { sig: "3) MDRout, IRin", active: ["sb-mdr","sb-bus","sb-ir","sb-cu"], desc: "ننقل الأمر اللي رجع في MDR إلى IR عشان الـ Instruction Decoder يفكه!" },
+          { sig: "4) IR_NUM_out, Yin", active: ["sb-ir","sb-bus","sb-y"], desc: "القيمة NUM موجودة جوا الـ IR أصلاً (Immediate)! نطلعها على الـ Bus وندخلها في Y." },
+          { sig: "5) R1out, SelectY, Add, Zin", active: ["sb-regs","sb-bus","sb-y","sb-mux","sb-alu","sb-z"], desc: "نطلع R1 على الـ Bus (مدخل B)، والـ MUX تختار Y (مدخل A)، ونجمعهم في الـ ALU ونحط الناتج في Z." },
+          { sig: "6) Zout, R1in, End", active: ["sb-z","sb-bus","sb-regs"], desc: "ننقل المجموع النهائي من Z إلى R1، وإشارة End ترجّع البروسيسور لـ Step 1 للأمر الجديد!" }
+        ]
+      },
+      dir: {
+        title: "Add NUM, R1 (Direct — 7 steps)",
+        steps: [
+          { sig: "1) PCout, MARin, Read, Select4, Add, Zin", active: ["sb-pc","sb-bus","sb-mar","sb-mem","sb-mux","sb-alu","sb-z"], desc: "Fetch: نبعت PC لـ MAR + أمر Read، ونحسب PC+4 في Z." },
+          { sig: "2) Zout, PCin, WMFC", active: ["sb-z","sb-bus","sb-pc","sb-mem","sb-mdr"], desc: "Fetch: نحدّث PC من Z ونستنى الميموري (WMFC)." },
+          { sig: "3) MDRout, IRin", active: ["sb-mdr","sb-bus","sb-ir","sb-cu"], desc: "Fetch: ننقل الأمر من MDR لـ IR ونفك الشفرة." },
+          { sig: "4) IR_NUM_out, MARin, Read", active: ["sb-ir","sb-bus","sb-mar","sb-mem"], desc: "NUM هنا عنوان في الميموري! نبعته من IR إلى MAR ونبعت أمر Read للميموري." },
+          { sig: "5) R1out, Yin, WMFC", active: ["sb-regs","sb-bus","sb-y","sb-mem","sb-mdr"], desc: "تريكة ذكية: وإحنا مستنيين الميموري (WMFC)، ننقل R1 إلى Y عشان نكسب خطوة!" },
+          { sig: "6) MDRout, SelectY, Add, Zin", active: ["sb-mdr","sb-bus","sb-y","sb-mux","sb-alu","sb-z"], desc: "البيانات وصلت MDR! نجمعها مع Y (اللي فيه R1) في الـ ALU ونخزن في Z." },
+          { sig: "7) Zout, R1in, End", active: ["sb-z","sb-bus","sb-regs"], desc: "نرجّع الناتج من Z إلى R1 وننهي الأمر بـ End." }
+        ]
+      },
+      ind: {
+        title: "Add (NUM), R1 (Memory Indirect — 9 steps)",
+        steps: [
+          { sig: "1) PCout, MARin, Read, Select4, Add, Zin", active: ["sb-pc","sb-bus","sb-mar","sb-mem","sb-mux","sb-alu","sb-z"], desc: "Fetch خطوة 1: PC → MAR, Read, PC+4 → Z." },
+          { sig: "2) Zout, PCin, WMFC", active: ["sb-z","sb-bus","sb-pc","sb-mem","sb-mdr"], desc: "Fetch خطوة 2: Z → PC, WMFC." },
+          { sig: "3) MDRout, IRin", active: ["sb-mdr","sb-bus","sb-ir","sb-cu"], desc: "Fetch خطوة 3: MDR → IR." },
+          { sig: "4) IR_NUM_out, MARin, Read", active: ["sb-ir","sb-bus","sb-mar","sb-mem"], desc: "القراءة الأولى: نبعت عنوان الـ Pointer (NUM) لـ MAR ونقرأ." },
+          { sig: "5) WMFC", active: ["sb-mem","sb-mdr"], desc: "نستنى الميموري ترجّع العنوان الحقيقي في MDR!" },
+          { sig: "6) MDRout, MARin, Read", active: ["sb-mdr","sb-bus","sb-mar","sb-mem"], desc: "القراءة الثانية! العنوان اللي رجع في MDR نبعته تاني لـ MAR ونعمل Read جديد!" },
+          { sig: "7) R1out, Yin, WMFC", active: ["sb-regs","sb-bus","sb-y","sb-mem","sb-mdr"], desc: "وإحنا مستنيين القيمة النهائية، نحط R1 في Y مع WMFC." },
+          { sig: "8) MDRout, SelectY, Add, Zin", active: ["sb-mdr","sb-bus","sb-y","sb-mux","sb-alu","sb-z"], desc: "القيمة النهائية وصلت MDR! نجمعها مع Y في الـ ALU → Z." },
+          { sig: "9) Zout, R1in, End", active: ["sb-z","sb-bus","sb-regs"], desc: "ننقل الناتج من Z لـ R1 ونختم بـ End." }
+        ]
+      },
+      reg: {
+        title: "Add R1, R2 (Register Mode — 6 steps)",
+        steps: [
+          { sig: "1) PCout, MARin, Read, Select4, Add, Zin", active: ["sb-pc","sb-bus","sb-mar","sb-mem","sb-mux","sb-alu","sb-z"], desc: "Fetch 1: PC → MAR, Read, PC+4 → Z." },
+          { sig: "2) Zout, PCin, WMFC", active: ["sb-z","sb-bus","sb-pc","sb-mem","sb-mdr"], desc: "Fetch 2: Z → PC, WMFC." },
+          { sig: "3) MDRout, IRin", active: ["sb-mdr","sb-bus","sb-ir","sb-cu"], desc: "Fetch 3: MDR → IR." },
+          { sig: "4) R1out, Yin", active: ["sb-regs","sb-bus","sb-y"], desc: "ننقل R1 إلى Y (لا يوجد قراءة ميموري خالص!)." },
+          { sig: "5) R2out, SelectY, Add, Zin", active: ["sb-regs","sb-bus","sb-y","sb-mux","sb-alu","sb-z"], desc: "نطلع R2 على الـ Bus ونجمعه مع Y في الـ ALU → Z." },
+          { sig: "6) Zout, R1in, End", active: ["sb-z","sb-bus","sb-regs"], desc: "نرجّع الناتج من Z لـ R1 (حسب الموديل أنسر) + End." }
+        ]
+      },
+      rind: {
+        title: "Add R1, (R3) (Register Indirect — 7 steps)",
+        steps: [
+          { sig: "1) PCout, MARin, Read, Select4, Add, Zin", active: ["sb-pc","sb-bus","sb-mar","sb-mem","sb-mux","sb-alu","sb-z"], desc: "Fetch 1." },
+          { sig: "2) Zout, PCin, WMFC", active: ["sb-z","sb-bus","sb-pc","sb-mem","sb-mdr"], desc: "Fetch 2." },
+          { sig: "3) MDRout, IRin", active: ["sb-mdr","sb-bus","sb-ir","sb-cu"], desc: "Fetch 3." },
+          { sig: "4) R3out, MARin, Read", active: ["sb-regs","sb-bus","sb-mar","sb-mem"], desc: "R3 فيه عنوان الـ Operand! نطلعه لـ MAR ونعمل Read." },
+          { sig: "5) R1out, Yin, WMFC", active: ["sb-regs","sb-bus","sb-y","sb-mem","sb-mdr"], desc: "نجهّز R1 في Y وإحنا مستنيين الميموري (WMFC)." },
+          { sig: "6) MDRout, SelectY, Add, Zin", active: ["sb-mdr","sb-bus","sb-y","sb-mux","sb-alu","sb-z"], desc: "نجمع MDR (اللي جه من الميموري) مع Y → Z." },
+          { sig: "7) Zout, R1in, End", active: ["sb-z","sb-bus","sb-regs"], desc: "نخزن الناتج من Z في R1 + End." }
+        ]
+      },
+      mov: {
+        title: "Move (Rs), Rd (Register Indirect Load — 6 steps)",
+        steps: [
+          { sig: "1) PCout, MARin, Read, Select4, Add, Zin", active: ["sb-pc","sb-bus","sb-mar","sb-mem","sb-mux","sb-alu","sb-z"], desc: "Fetch 1." },
+          { sig: "2) Zout, PCin, WMFC", active: ["sb-z","sb-bus","sb-pc","sb-mem","sb-mdr"], desc: "Fetch 2." },
+          { sig: "3) MDRout, IRin", active: ["sb-mdr","sb-bus","sb-ir","sb-cu"], desc: "Fetch 3." },
+          { sig: "4) Rsout, MARin, Read", active: ["sb-regs","sb-bus","sb-mar","sb-mem"], desc: "ننقل العنوان اللي في Rs إلى MAR ونعمل Read." },
+          { sig: "5) MDRinE, WMFC", active: ["sb-mem","sb-mdr"], desc: "نفتح بوابة MDR للـ Memory Bus وننتظر MFC." },
+          { sig: "6) MDRout, Rdin, End", active: ["sb-mdr","sb-bus","sb-regs"], desc: "ننقل البيانات من MDR مباشرة إلى Rd + End." }
+        ]
+      }
+    };
+    let sbCurrentIdx = 0;
+    const SB_ALL_IDS = ["sb-bus","sb-pc","sb-mar","sb-mdr","sb-mem","sb-y","sb-mux","sb-alu","sb-z","sb-cu","sb-ir","sb-regs","sb-temp"];
+
+    function loadSbTrace() { sbCurrentIdx = 0; renderSbTrace(); }
+    function resetSb() { sbCurrentIdx = 0; renderSbTrace(); }
+    function stepSb(delta) {
+      const key = document.getElementById('sbInstr').value;
+      const steps = SB_TRACES[key].steps;
+      sbCurrentIdx = Math.max(0, Math.min(steps.length - 1, sbCurrentIdx + delta));
+      renderSbTrace();
+    }
+    function renderSbTrace() {
+      const sel = document.getElementById('sbInstr');
+      const out = document.getElementById('sbTraceOut');
+      if (!sel || !out) return;
+      const trace = SB_TRACES[sel.value];
+      const step = trace.steps[sbCurrentIdx];
+
+      // Highlight SVG blocks
+      SB_ALL_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const isOn = step.active.includes(id);
+        el.style.opacity = isOn ? '1' : '0.28';
+        el.style.filter = isOn ? 'drop-shadow(0 0 6px rgba(37,99,235,0.65))' : 'none';
+      });
+
+      const listHtml = trace.steps.map((s, idx) =>
+        `<div style="padding:5px 10px; border-radius:7px; margin:3px 0; cursor:pointer; font-family:var(--font-mono); font-size:13px; direction:ltr; text-align:left; ${idx === sbCurrentIdx ? 'background:var(--primary); color:#fff; font-weight:700;' : 'opacity:0.75;'}" onclick="sbCurrentIdx=${idx};renderSbTrace();">${s.sig}</div>`
+      ).join('');
+
+      out.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <strong class="en" style="color:var(--primary);">${trace.title}</strong>
+          <span class="tag tag-purple">Step ${sbCurrentIdx + 1} / ${trace.steps.length}</span>
+        </div>
+        <div style="background:var(--amber-soft); border:1px solid var(--amber-border); border-radius:9px; padding:10px 12px; margin-bottom:10px; font-weight:700;">
+          💡 ${step.desc}
+        </div>
+        <div>${listHtml}</div>
+      `;
+    }
     /* SLOT:LAB_SCRIPTS */
+
 
 
 
     initTheme();
     window.addEventListener('DOMContentLoaded', () => {
       loadProgress();
-      runAluLab(); runEaLab(); /* SLOT:INIT_LABS */
+      runAluLab(); runEaLab(); renderSbTrace(); /* SLOT:INIT_LABS */
     });
   </script>
 </body>
