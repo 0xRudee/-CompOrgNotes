@@ -2209,7 +2209,478 @@ STORE Y      DIV | POP Y STORE Y, R1</pre>
         </section>
 
 
-        <!-- SLOT:MODULE_3 -->
+                <!-- ==================== MODULE 3: LECTURE 8 + ASS 5 ==================== -->
+        <section class="module" id="mod3">
+          <div class="module-header exam-hot">
+            <div>
+              <div class="module-meta">
+                <span class="tag tag-rose">🔥🔥 Module 3 • 20 درجة في امتحان 2024/2025 (Q2 — ثلث الامتحان!)</span>
+                <span class="tag tag-blue">Lecture 8</span>
+                <span class="tag tag-emerald">Assignment 5 (7 أسئلة) + 5 إضافي</span>
+                <span class="tag tag-teal">⏱️ 2.5 ساعة</span>
+              </div>
+              <h2>Lecture 8: Addressing Modes, Effective Address (EA), Stack &amp; Instruction Types</h2>
+              <p>أعلى وحدة درجات في الفاينال! كلها قواعد واضحة جداً — لو حفظت الجدول وفهمت الفرق بين <code>(R)+</code> و <code>-(R)</code> والـ Stack، هتقفل الـ 20 درجة في 10 دقايق!</p>
+            </div>
+            <label class="done-toggle">
+              <input type="checkbox" data-check="mod3" onchange="saveProgress()" />
+              خلصت Module 3
+            </label>
+          </div>
+
+          <div class="card">
+            <h3>1) يعني إيه <span class="en">Addressing Modes</span> و <span class="en">Effective Address (EA)</span>؟</h3>
+            <p>
+              الـ <strong>Addressing Mode</strong> هو "الطريقة اللي الأمر بيوصف بيها مكان الـ Operand (البيانات)".
+              والـ <strong>Effective Address (EA)</strong> هو "العنوان الفعلي النهائي اللي البروسيسور هيروح يجيب منه البيانات في الـ Memory (أو الـ Register)".
+              ده الجدول الكامل من سلايد 29 في Lec 8 — <strong>لازم يتحفظ عن ظهر قلب:</strong>
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الـ Addressing Mode</th>
+                    <th>الشكل (<span class="en">Syntax</span>)</th>
+                    <th>قانون الـ <span class="en">EA</span></th>
+                    <th>عدد قراءات الـ Memory للبيانات</th>
+                    <th>افهمها بالمصري</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong class="en">Immediate</strong></td>
+                    <td class="mono">#Value (e.g. #200)</td>
+                    <td class="mono">Operand = Value</td>
+                    <td><strong>0</strong> (سريع جداً)</td>
+                    <td>علامة <code>#</code> معناها: الرقم ده هو <strong>القيمة نفسها</strong> جوا الأمر، مش عنوان!</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="en">Register</strong></td>
+                    <td class="mono">Ri (e.g. R1)</td>
+                    <td class="mono">EA = Ri</td>
+                    <td><strong>0</strong></td>
+                    <td>البيانات موجودة مباشرة جوا الـ Register <code>Ri</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="en">Direct (Absolute)</strong></td>
+                    <td class="mono">LOC (e.g. A or 20)</td>
+                    <td class="mono">EA = LOC</td>
+                    <td><strong>1</strong></td>
+                    <td>اسم أو رقم بدون أقواس = <strong>قفزة واحدة</strong>: روح عنوان <code>LOC</code> في الـ Memory وهات اللي جواه.</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="en">Memory Indirect</strong></td>
+                    <td class="mono">(LOC) (e.g. (A))</td>
+                    <td class="mono">EA = [LOC]</td>
+                    <td><strong>2</strong></td>
+                    <td>أقواس حول عنوان = <strong>قفزتين (Pointer)!</strong> روح لـ <code>LOC</code>، اقرأ الرقم اللي جواه واعتبره عنوان جديد، وروح هات القيمة منه!</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="en">Register Indirect</strong></td>
+                    <td class="mono">(Ri) (e.g. (R5))</td>
+                    <td class="mono">EA = [Ri]</td>
+                    <td><strong>1</strong></td>
+                    <td>الـ Register <code>Ri</code> شغال كـ Pointer: الرقم اللي جواه هو عنوان في الـ Memory!</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="en">Indexed</strong> 🔥</td>
+                    <td class="mono">X(Ri) (e.g. 20(R1))</td>
+                    <td class="mono">EA = X + [Ri]</td>
+                    <td><strong>1</strong></td>
+                    <td>اجمع الرقم اللي برّه (<code>X</code> = Offset) على محتوى الـ Register <code>[Ri]</code>! ممتاز للـ Arrays.</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="en">Base with Index</strong></td>
+                    <td class="mono">(Ri, Rj)</td>
+                    <td class="mono">EA = [Ri] + [Rj]</td>
+                    <td><strong>1</strong></td>
+                    <td>مجموع محتوى Register-ين (للـ 2D Arrays).</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="en">Base + Index + Offset</strong> 🔥</td>
+                    <td class="mono">X(Ri, Rj) (e.g. 30(R1,R2))</td>
+                    <td class="mono">EA = X + [Ri] + [Rj]</td>
+                    <td><strong>1</strong></td>
+                    <td>اجمع التلاتة: <code>Offset + [R1] + [R2]</code>! (للـ 3D Arrays).</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="en">Relative (PC-Relative)</strong></td>
+                    <td class="mono">X(PC)</td>
+                    <td class="mono">EA = [PC] + X</td>
+                    <td><strong>1</strong></td>
+                    <td>زي Indexed بس بدل <code>Ri</code> بنستخدم <code>PC</code> (بتستخدم في الـ Branching!).</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="en">Autoincrement</strong> 🔥</td>
+                    <td class="mono">(Ri)+</td>
+                    <td class="mono">EA = [Ri]; then Ri ← [Ri] + W</td>
+                    <td><strong>1</strong></td>
+                    <td><strong>استخدم الأول، بعدين زوّد!</strong> الـ EA هو القيمة الحالية لـ <code>Ri</code>، وبعدها نزوّد <code>Ri</code> بحجم الـ Word (عادة <code>+4</code>).</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="en">Autodecrement</strong> 🔥</td>
+                    <td class="mono">-(Ri)</td>
+                    <td class="mono">Ri ← [Ri] − W; then EA = [Ri]</td>
+                    <td><strong>1</strong></td>
+                    <td><strong>نقّص الأول، بعدين استخدم!</strong> اطرح حجم الـ Word (عادة <code>−4</code>) من <code>Ri</code> الأول، والناتج الجديد هو الـ EA!</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="en">Stack</strong></td>
+                    <td class="mono">Implicit (TOS)</td>
+                    <td class="mono">Top of Stack (SP)</td>
+                    <td>ضمني</td>
+                    <td>العمليات زي <code>ADD</code> بتسحب أعلى عنصرين من الـ Stack وترجع الناتج فوق.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout trick">
+              <div class="callout-title">⚡ تريكة فورية لتفرقة <code>(Ri)+</code> و <code>-(Ri)</code></div>
+              بص على مكان الإشارة!<br>
+              • <code><strong>−</strong>(R2)</code>: علامة الناقص <strong>قبل</strong> القوس ⇐ <strong>اطرح قبل</strong> ما تاخد العنوان! (<code>EA = R2 − 4</code>)<br>
+              • <code>(R1)<strong>+</strong></code>: علامة الزائد <strong>بعد</strong> القوس ⇐ <strong>خد العنوان الأول</strong> وبعدين زوّد! (<code>EA = R1</code>، وبعدها <code>R1 = R1 + 4</code>)<br>
+              <strong>دايماً شوف حجم الـ Word في السؤال:</strong> لو قال 32-bit processor أو Word length = 4 bytes ⇒ الزيادة/النقصان بمقدار <strong>4</strong>! (لو 8 bytes ⇒ بمقدار 8!).
+            </div>
+
+            <h4>مثال سلايد Lec 8 &amp; Lec 12 (الفرق بين <code>#</code> و <code>A</code> و <code>(A)</code>):</h4>
+            <p>افترض الـ Memory فيها: <code>M[20] = 40</code> (اسمها A)، <code>M[30] = 50</code> (B)، <code>M[40] = 60</code> (C)، <code>M[50] = 70</code> (D). هيتحمل إيه في <code>AC</code>؟</p>
+            <div class="grid-3">
+              <div class="mini-card mono"><strong>LOAD #20</strong> (Immediate)<br>→ AC = <strong>20</strong></div>
+              <div class="mini-card mono"><strong>LOAD A</strong> (Direct, A=20)<br>→ AC = M[20] = <strong>40</strong></div>
+              <div class="mini-card mono"><strong>LOAD (A)</strong> (Indirect)<br>→ AC = M[M[20]] = M[40] = <strong>60</strong></div>
+            </div>
+            <p style="font-size:14px; margin-top:6px;">ولو نفذنا بعدهم <code>LOAD (B)</code> ← <code>AC = M[M[30]] = M[50] = 70</code>، وبعدها <code>ADD A</code> ← <code>AC = 70 + M[20] = 70 + 40 = <strong>110</strong></code>!</p>
+          </div>
+
+          <div class="card">
+            <h3>2) الـ Stack وعمليات <span class="en">PUSH</span> و <span class="en">POP</span></h3>
+            <p>
+              الـ <strong>Stack</strong> هو قائمة من نوع <strong>LIFO (Last-In, First-Out)</strong>، بيتم الإضافة والسحب من طرف واحد فقط بيشاور عليه الـ <strong>Stack Pointer (<code>SP</code>)</strong>.
+              في منهجنا، الـ Stack بينمو <strong>لتحت (نحو العناوين الأقل — Downwards)</strong>، وكل عنصر حجمه <strong>4 bytes</strong> (32-bit word):
+            </p>
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>PUSH (إضافة عنصر جديد للـ Stack)</h4>
+                <pre style="margin:6px 0;"><span class="cm">; خطوتين:</span>
+Subtract #4, SP
+Move     NEWITEM, (SP)
+
+<span class="cm">; أو بـ Autodecrement في سطر واحد:</span>
+<span class="hi">Move     NEWITEM, -(SP)</span></pre>
+              </div>
+              <div class="mini-card">
+                <h4>POP (سحب العنصر اللي فوق)</h4>
+                <pre style="margin:6px 0;"><span class="cm">; خطوتين:</span>
+Move     (SP), ITEM
+Add      #4, SP
+
+<span class="cm">; أو بـ Autoincrement في سطر واحد:</span>
+<span class="hi">Move     (SP)+, ITEM</span></pre>
+              </div>
+            </div>
+            <div class="callout info">
+              <div class="callout-title">📐 قاعدة الوصول للعنصر رقم k في الـ Stack (مهمة جداً لـ Assignment 5 Q6!)</div>
+              بما إن <code>SP</code> بيشاور على العنصر الأول (Top) والـ Stack بيزيد لفوق بالعناوين (كل عنصر بـ 4 bytes):<br>
+              • العنصر الـ 1 (Top) = <code>0(SP)</code> &nbsp;|&nbsp; الـ 2 = <code>4(SP)</code> &nbsp;|&nbsp; الـ 3 = <code>8(SP)</code> &nbsp;|&nbsp; الـ 4 = <code>12(SP)</code> &nbsp;|&nbsp; <strong>العنصر الـ k = <code>4×(k−1)(SP)</code></strong>!<br>
+              • ولو عايز تشيل <code>m</code> عناصر من فوق الـ Stack مرة واحدة من غير ما تقرأهم: اعمل <code>Add #(4×m), SP</code> (مثلاً 10 عناصر ← <code>Add #40, SP</code>)!
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>3) أنواع الأوامر والـ Assembly Language (ملخص آخر Lec 8 للنظري و الـ MCQ)</h3>
+            <div class="grid-3">
+              <div class="mini-card">
+                <h4>Data Transfer</h4>
+                <p style="margin:0; font-size:13.5px;"><code>LD, ST, MOV, XCH, IN, OUT, PUSH, POP</code> (بتنقل البيانات بدون تغيير قيمتها).</p>
+              </div>
+              <div class="mini-card">
+                <h4>Data Manipulation</h4>
+                <p style="margin:0; font-size:13.5px;">
+                  • <strong>Arithmetic:</strong> <code>INC, DEC, ADD, SUB, MUL, DIV, NEG</code><br>
+                  • <strong>Logical:</strong> <code>AND</code> (Mask/Clear), <code>OR</code> (Set bits), <code>XOR</code> (Toggle/Compare), <code>COM</code><br>
+                  • <strong>Shift vs Rotate:</strong> الـ <code>Shift</code> بيرمي البت اللي برّه ويدخل 0؛ الـ <code>Rotate</code> بيلفه ويرجعه الناحية التانية!
+                </p>
+              </div>
+              <div class="mini-card">
+                <h4>Program Control</h4>
+                <p style="margin:0; font-size:13.5px;">
+                  • <strong>Unconditional:</strong> <code>BR, JMP, CALL, RET</code><br>
+                  • <strong>CMP:</strong> بيطرح <code>A − B</code> لتحديث الـ Flags بدون حفظ الناتج.<br>
+                  • <strong>TST:</strong> بيعمل <code>AND</code> بـ Mask لفحص bit معين.<br>
+                  • <strong>Conditional Branches:</strong> <code>BZ (Z=1), BNZ (Z=0), BC (C=1), BNC (C=0), BP (S=0), BM (S=1), BV (V=1), BNV (V=0)</code>.
+                </p>
+              </div>
+            </div>
+            <p style="font-size:14px; margin:10px 0 0;">
+              <strong>Assembly Translation:</strong> الكود المكتوب بالـ Assembly اسمه <strong>Source Program</strong>، بيترجمه برنامج اسمه <strong>Assembler</strong> إلى لغة الآلة (0s &amp; 1s) اللي اسمها <strong>Object Program</strong>.
+            </p>
+          </div>
+
+          <!-- INTERACTIVE LAB 2: EFFECTIVE ADDRESS TESTER -->
+          <div class="lab-box no-print">
+            <div class="lab-title">🧪 Interactive Lab: احسب كل الـ Effective Addresses (EA) لأي قيم Registers!</div>
+            <p style="margin:0 0 10px; font-size:14px;">غيّر قيم <code>R1</code> و <code>R2</code> و <code>Offset</code> و <code>Word Size</code> وشوف كل أوامر الامتحان و Assignment 5 بتتحسب إزاي فوراً!</p>
+            <div class="lab-controls">
+              <label>R1: <input id="eaR1" type="number" value="1200" style="width:85px;"></label>
+              <label>R2: <input id="eaR2" type="number" value="4600" style="width:85px;"></label>
+              <label>Offset X: <input id="eaX" type="number" value="20" style="width:70px;"></label>
+              <label>Word (bytes):
+                <select id="eaW"><option value="2">2</option><option value="4" selected>4 (32-bit)</option><option value="8">8 (64-bit)</option></select>
+              </label>
+              <button class="btn btn-primary" onclick="runEaLab()">احسب EA</button>
+              <button class="btn" onclick="setEaPreset(1200,4600,20,4)">Final 2024/25</button>
+              <button class="btn" onclick="setEaPreset(1800,3800,100,4)">Ass 5 Q3</button>
+              <button class="btn" onclick="setEaPreset(2900,3300,55,4)">Lec 8 Ex 2</button>
+            </div>
+            <div class="lab-output" id="eaOut"></div>
+          </div>
+
+          <!-- ASSIGNMENT 5 -->
+          <div class="assignment-section" id="ass5">
+            <div class="assignment-banner">
+              <h3>📝 Assignment 5 — Addressing Modes (All 7 Official Solutions)</h3>
+              <span class="tag tag-rose">🔥 Q3 + Q5 + Q7 جم بـ 20 درجة كاملة في Final 2024/2025!</span>
+            </div>
+            <div class="assignment-body">
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-blue">Assignment 5 • Q1 &amp; Q2 (MCQ)</span></div>
+                <div class="q-en">
+                  1) In the following indexed addressing mode instruction, <code>MOV 5(R1), LOC</code> the effective address is …………….
+                  &nbsp; a) EA = 5+R1 &nbsp; b) EA = R1 &nbsp; c) EA = [R1] &nbsp; d) EA = 5+[R1]<br>
+                  2) The effective address of the instruction <code>MUL 5(R1, R2)</code> is ………….
+                  &nbsp; a) 5+R1+R2 &nbsp; b) 5+(R1*R2) &nbsp; c) 5+[R1]+[R2] &nbsp; d) 5*([R1]+[R2])
+                </div>
+                <details class="sol">
+                  <summary>الحل الرسمي (Q1 &amp; Q2)</summary>
+                  <div class="sol-body">
+                    <div class="exam-ans">
+                      <strong>Q1:</strong> <strong>d) EA = 5 + [R1]</strong><br>
+                      <strong>Q2:</strong> <strong>c) 5 + [R1] + [R2]</strong>
+                    </div>
+                    <p style="font-size:14px; margin:0;"><strong>⚠️ خد بالك من الفخ:</strong> لازم الأقواس المربعة <code>[R1]</code> لأننا بنجمع <strong>محتويات</strong> الـ Register مش اسمه!</p>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head">
+                  <span class="tag tag-blue">Assignment 5 • Q3</span>
+                  <span class="tag tag-rose">🔥 SAME STYLE AS FINAL 2024/2025 Q2(a) [10 Marks]</span>
+                </div>
+                <div class="q-en">Register R1 and R2 contain values <code>1800</code> and <code>3800</code> respectively. The word length of the processor is <code>4 bytes</code>. What is the effective address of the memory operand in each one of the following cases?<br>
+                a) <code>ADD 100(R2), R6</code> &nbsp;&nbsp; b) <code>LOAD R6, 20(R1, R2)</code> &nbsp;&nbsp; c) <code>STORE -(R2), R6</code> &nbsp;&nbsp; d) <code>SUBTRACT (R2)+, R6</code></div>
+                <details class="sol">
+                  <summary>الحل الرسمي والشرح (Assignment 5 • Q3)</summary>
+                  <div class="sol-body">
+                    <div class="exam-ans">
+                      <span class="exam-ans-label">Official Model Answer</span>
+                      <strong>a) Indexed Mode:</strong> EA = 100 + [R2] = 100 + 3800 = <strong>3900</strong>.<br>
+                      <strong>b) Base with Index &amp; Offset:</strong> EA = 20 + [R1] + [R2] = 20 + 1800 + 3800 = <strong>5620</strong>.<br>
+                      <strong>c) Autodecrement Mode:</strong> Decrement R2 first by 4 bytes → EA = [R2] − 4 = 3800 − 4 = <strong>3796</strong>.<br>
+                      <strong>d) Autoincrement Mode:</strong> Use R2 first → EA = [R2] = <strong>3800</strong> (then R2 becomes 3800 + 4 = 3804).
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-blue">Assignment 5 • Q4</span><span class="tag tag-amber">سؤال مهم جداً (Symbolic EA)</span></div>
+                <div class="q-en">Let the address stored in the program counter be designated by the symbol <code>X1</code>. The instruction stored in <code>X1</code> has an address part (operand reference) <code>X2</code>. The operand needed to execute the instruction is stored in the memory word with address <code>X3</code>. An index register contains the value <code>X4</code>. What is the relationship between these various quantities if the addressing mode of the instruction is:<br>
+                a) Direct &nbsp;&nbsp; b) Indirect &nbsp;&nbsp; c) PC Relative &nbsp;&nbsp; d) Indexed</div>
+                <details class="sol">
+                  <summary>الحل الرسمي والشرح (Assignment 5 • Q4)</summary>
+                  <div class="sol-body">
+                    <div class="exam-ans mono">
+                      a) Direct:       X3 = X2<br>
+                      b) Indirect:     X3 = (X2)   [contents of memory location X2]<br>
+                      c) PC Relative:  X3 = X1 + X2 + 1<br>
+                      d) Indexed:      X3 = X2 + X4
+                    </div>
+                    <p style="font-size:14px; margin:0;"><strong>ليه في (c) كتبنا <code>+ 1</code>؟</strong> لأن الأمر متخزن في العنوان <code>X1</code> (Word-addressable، كل أمر بـ 1 word). أول ما البروسيسور يعمل Fetch للأمر ده، الـ <code>PC</code> بيزيد تلقائياً عشان يشاور على الأمر اللي بعده فيبقى <code>PC = X1 + 1</code>، وبعدين نجمع عليه الـ Offset <code>X2</code> فيطلع <code>X3 = (X1 + 1) + X2</code>!</p>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head">
+                  <span class="tag tag-blue">Assignment 5 • Q5</span>
+                  <span class="tag tag-rose">🔥 CAME VERBATIM IN FINAL 2024/2025 Q2(b) [5 Marks]</span>
+                </div>
+                <div class="q-en">An address field in an instruction contains decimal value <code>14</code>. Where is the corresponding operand located for:<br>
+                a) Immediate addressing? &nbsp; b) Direct addressing? &nbsp; c) Indirect addressing? &nbsp; d) Register addressing? &nbsp; e) Register indirect addressing?</div>
+                <details class="sol">
+                  <summary>الحل الرسمي (Assignment 5 • Q5 = Final Exam Q2b!)</summary>
+                  <div class="sol-body">
+                    <div class="exam-ans">
+                      <span class="exam-ans-label">Official Model Answer (احفظ الصياغة دي بالنص!)</span>
+                      a) <strong>Immediate:</strong> the address field (the value 14 itself is in the instruction).<br>
+                      b) <strong>Direct:</strong> memory location 14.<br>
+                      c) <strong>Indirect:</strong> the memory location whose address is in memory location 14.<br>
+                      d) <strong>Register:</strong> register 14.<br>
+                      e) <strong>Register indirect:</strong> the memory location whose address is in register 14.
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-blue">Assignment 5 • Q6</span><span class="tag tag-purple">Stack with R5 Pointer</span></div>
+                <div class="q-en">Register <code>R5</code> is used in a program to point to the top of a stack (assume 32-bit / 4-byte words). Write a sequence of instructions using the Indexed, Autoincrement, and Autodecrement addressing modes to perform each of the following tasks:<br>
+                a) Pop the top two items off the stack, add them, and then push the result onto the stack.<br>
+                b) Copy the fifth item from the top into register R3.<br>
+                c) Remove the top ten items from the stack.</div>
+                <details class="sol">
+                  <summary>الحل الرسمي والشرح (Assignment 5 • Q6)</summary>
+                  <div class="sol-body">
+<pre><span class="kw">a) Pop top 2, Add, Push result:</span>
+Move (R5)+, R0      <span class="cm">; Pop 1st item into R0, then R5 ← R5 + 4</span>
+Add  (R5)+, R0      <span class="cm">; Pop 2nd item &amp; add to R0, then R5 ← R5 + 4</span>
+Move R0, -(R5)      <span class="cm">; Decrement R5 by 4, then Push sum back on top</span>
+
+<span class="kw">b) Copy 5th item from top into R3:</span>
+Move 16(R5), R3     <span class="cm">; 1st=0, 2nd=4, 3rd=8, 4th=12, 5th=16! → 4×(5-1) = 16</span>
+
+<span class="kw">c) Remove top 10 items from stack:</span>
+Add  #40, R5        <span class="cm">; 10 items × 4 bytes = 40 bytes (moving SP up frees them!)</span></pre>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head">
+                  <span class="tag tag-blue">Assignment 5 • Q7</span>
+                  <span class="tag tag-rose">🔥 CAME VERBATIM IN FINAL 2024/2025 Q2(c) [5 Marks]</span>
+                </div>
+                <div class="q-en">Assume a stack-oriented processor that includes the stack operations PUSH and POP. Arithmetic operations automatically involve the top one or two stack elements. Begin with an empty stack. What stack elements remain after the following instructions are executed?<br>
+                <code>PUSH 4</code> → <code>PUSH 7</code> → <code>PUSH 8</code> → <code>ADD</code> → <code>PUSH 10</code> → <code>SUB</code> → <code>MUL</code></div>
+                <div class="q-hint">💡 <strong>⚠️ أهم غلطة بيقع فيها الطلبة في <code>SUB</code>:</strong> لما الـ Stack يكون فيه <code>10, 15, 4</code> (حيث <code>10</code> هو الـ Top)، عملية <code>SUB</code> بتطرح <strong>اللي تحت ناقص اللي فوق</strong> = <code>15 − 10 = 5</code> (مش <code>10 − 15</code>!!).</div>
+                <details class="sol">
+                  <summary>الحل الرسمي بالجدول (Assignment 5 • Q7 = Final Exam Q2c!)</summary>
+                  <div class="sol-body">
+                    <div class="table-wrap">
+                      <table class="ltr-table">
+                        <thead>
+                          <tr><th>Instruction</th><th>Stack (Top on left)</th><th>العملية اللي حصلت</th></tr>
+                        </thead>
+                        <tbody class="mono">
+                          <tr><td>PUSH 4</td><td>4</td><td style="font-family:var(--font-ar); direction:rtl; text-align:right;">حطينا 4</td></tr>
+                          <tr><td>PUSH 7</td><td>7, 4</td><td style="font-family:var(--font-ar); direction:rtl; text-align:right;">حطينا 7 فوق الـ 4</td></tr>
+                          <tr><td>PUSH 8</td><td>8, 7, 4</td><td style="font-family:var(--font-ar); direction:rtl; text-align:right;">حطينا 8 فوقهم</td></tr>
+                          <tr><td>ADD</td><td><strong>15, 4</strong></td><td style="font-family:var(--font-ar); direction:rtl; text-align:right;">سحبنا 8 و 7 ⇒ 7 + 8 = 15</td></tr>
+                          <tr><td>PUSH 10</td><td>10, 15, 4</td><td style="font-family:var(--font-ar); direction:rtl; text-align:right;">حطينا 10 فوقهم</td></tr>
+                          <tr><td>SUB</td><td><strong>5, 4</strong></td><td style="font-family:var(--font-ar); direction:rtl; text-align:right;">سحبنا 10 (فوق) و 15 (تحت) ⇒ <strong>15 − 10 = 5</strong>!</td></tr>
+                          <tr><td>MUL</td><td><strong>20</strong></td><td style="font-family:var(--font-ar); direction:rtl; text-align:right;">سحبنا 5 و 4 ⇒ 4 × 5 = <strong>20</strong> (العنصر الوحيد المتبقي!)</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+
+          <!-- EXTRA PRACTICE FOR ASS 5 -->
+          <div class="assignment-section extra">
+            <div class="assignment-banner">
+              <h3>💪 أسئلة إضافية بنفس أسلوب Assignment 5 (5 مسائل مضمونة)</h3>
+              <span class="tag tag-teal">Extra Practice</span>
+            </div>
+            <div class="assignment-body">
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-teal">Extra 5.1</span><span class="tag tag-amber">فخ الـ 8-byte word!</span></div>
+                <div class="q-en">Registers R1 = <code>1500</code> and R2 = <code>4200</code>. The word length of the processor is <strong>8 bytes (64-bit)</strong>. Find the effective address (EA) of the memory operand in:<br>
+                1) <code>Load 40(R1), R3</code> &nbsp; 2) <code>Move #500, R4</code> &nbsp; 3) <code>Store R4, 12(R1, R2)</code> &nbsp; 4) <code>Add -(R2), R3</code> &nbsp; 5) <code>Subtract (R1)+, R3</code></div>
+                <details class="sol">
+                  <summary>اعرض الحل</summary>
+                  <div class="sol-body">
+                    <div class="exam-ans">
+                      1) Indexed: EA = 40 + 1500 = <strong>1540</strong><br>
+                      2) Immediate: Operand = <strong>500</strong> (no memory address; slide convention writes EA = 500)<br>
+                      3) Double-Indexed: EA = 12 + 1500 + 4200 = <strong>5712</strong><br>
+                      4) Autodecrement (step = 8!): R2 = 4200 − 8 = 4192 → EA = <strong>4192</strong><br>
+                      5) Autoincrement (step = 8!): EA = <strong>1500</strong> (afterward R1 = 1500 + 8 = 1508)
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-teal">Extra 5.2</span></div>
+                <div class="q-en">Given memory locations: <code>M[100] = 200</code> (A), <code>M[200] = 300</code> (B), <code>M[300] = 450</code> (C), and register <code>R1 = 200</code>. On an accumulator machine, what value is loaded into AC by:<br>
+                a) <code>LOAD #100</code> &nbsp; b) <code>LOAD A</code> &nbsp; c) <code>LOAD (A)</code> &nbsp; d) <code>LOAD (R1)</code> &nbsp; e) <code>LOAD 100(R1)</code></div>
+                <details class="sol">
+                  <summary>اعرض الحل</summary>
+                  <div class="sol-body">
+                    <div class="exam-ans mono">
+                      a) Immediate:         AC = 100<br>
+                      b) Direct (A=100):    AC = M[100] = 200<br>
+                      c) Indirect ((A)):    AC = M[M[100]] = M[200] = 300<br>
+                      d) Register Indirect: AC = M[R1] = M[200] = 300<br>
+                      e) Indexed 100(R1):   EA = 100 + 200 = 300 → AC = M[300] = 450
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-teal">Extra 5.3</span></div>
+                <div class="q-en">Register <code>R6</code> points to the top of a stack (4-byte words). Write single/short instructions to:<br>
+                a) Copy the 3rd item from the top into <code>R2</code>.<br>
+                b) Remove the top 6 items from the stack.<br>
+                c) Push the contents of <code>R4</code> onto the stack.</div>
+                <details class="sol">
+                  <summary>اعرض الحل</summary>
+                  <div class="sol-body">
+<pre>a) Move 8(R6), R2      <span class="cm">; 3rd item → offset = 4 × (3 - 1) = 8</span>
+b) Add  #24, R6        <span class="cm">; 6 items × 4 bytes = 24</span>
+c) Move R4, -(R6)      <span class="cm">; Autodecrement SP by 4, then store R4</span></pre>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-teal">Extra 5.4</span></div>
+                <div class="q-en">Begin with an empty stack. Trace the stack contents (top on left) after each instruction:<br>
+                <code>PUSH 6</code> → <code>PUSH 5</code> → <code>PUSH 2</code> → <code>MUL</code> → <code>ADD</code> → <code>PUSH 4</code> → <code>SUB</code> → <code>PUSH 3</code> → <code>DIV</code></div>
+                <details class="sol">
+                  <summary>اعرض الحل</summary>
+                  <div class="sol-body">
+<pre>PUSH 6  → 6
+PUSH 5  → 5, 6
+PUSH 2  → 2, 5, 6
+MUL     → 10, 6       <span class="cm">(5 × 2 = 10)</span>
+ADD     → 16          <span class="cm">(6 + 10 = 16)</span>
+PUSH 4  → 4, 16
+SUB     → 12          <span class="cm">(16 - 4 = 12)</span>
+PUSH 3  → 3, 12
+DIV     → <span class="hi">4</span>           <span class="cm">(12 / 3 = 4 — Final remaining element!)</span></pre>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-teal">Extra 5.5</span></div>
+                <div class="q-en">An instruction at byte address <code>2000</code> (instruction length = 4 bytes) uses PC-Relative addressing with a displacement of <code>+24</code>. What is the Effective Address (target address)? Also, if an address field contains decimal <code>25</code>, where is the operand for Direct vs Indirect vs Register Indirect?</div>
+                <details class="sol">
+                  <summary>اعرض الحل</summary>
+                  <div class="sol-body">
+                    <div class="exam-ans">
+                      • After fetching the 4-byte instruction at 2000, updated <code>PC = 2000 + 4 = 2004</code>.<br>
+                      • <code>EA = [PC] + Displacement = 2004 + 24 = <strong>2028</strong></code>.<br>
+                      • For address field = 25:<br>
+                        – Direct: memory location 25.<br>
+                        – Indirect: memory location whose address is in memory location 25.<br>
+                        – Register indirect: memory location whose address is in register 25.
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </section>
+
 
         <!-- SLOT:MODULE_4 -->
 
@@ -2453,13 +2924,46 @@ Result:  <span class="${C ? 'err' : 'cm'}">${C}</span> <span class="hi">${resStr
         </div>
       `;
     }
+    
+    // === Lab 2: Effective Address (EA) Simulator ===
+    function setEaPreset(r1, r2, x, w) {
+      document.getElementById('eaR1').value = r1;
+      document.getElementById('eaR2').value = r2;
+      document.getElementById('eaX').value = x;
+      document.getElementById('eaW').value = w;
+      runEaLab();
+    }
+    function runEaLab() {
+      const out = document.getElementById('eaOut');
+      if (!out) return;
+      const r1 = parseInt(document.getElementById('eaR1').value, 10) || 0;
+      const r2 = parseInt(document.getElementById('eaR2').value, 10) || 0;
+      const x = parseInt(document.getElementById('eaX').value, 10) || 0;
+      const w = parseInt(document.getElementById('eaW').value, 10) || 4;
+      out.innerHTML = `
+        <div class="table-wrap" style="margin:0;">
+          <table class="ltr-table mono" style="font-size:13.5px;">
+            <thead><tr><th>Instruction Example</th><th>Mode</th><th>Formula &amp; EA</th><th>Register Side Effect</th></tr></thead>
+            <tbody>
+              <tr><td>Load ${x}(R1), R5</td><td>Indexed</td><td>${x} + ${r1} = <strong>${x + r1}</strong></td><td>None</td></tr>
+              <tr><td>Load ${x}(R2), R5</td><td>Indexed</td><td>${x} + ${r2} = <strong>${x + r2}</strong></td><td>None</td></tr>
+              <tr><td>Store R5, ${x}(R1, R2)</td><td>Base+Index+Offset</td><td>${x} + ${r1} + ${r2} = <strong>${x + r1 + r2}</strong></td><td>None</td></tr>
+              <tr><td>Add -(R2), R5</td><td>Autodecrement</td><td>${r2} − ${w} = <strong>${r2 - w}</strong></td><td>R2 ← ${r2 - w} (BEFORE)</td></tr>
+              <tr><td>Subtract (R1)+, R5</td><td>Autoincrement</td><td>EA = <strong>${r1}</strong></td><td>R1 ← ${r1 + w} (AFTER)</td></tr>
+              <tr><td>Move #3000, R5</td><td>Immediate</td><td>Operand = <strong>3000</strong></td><td>No memory read</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
     /* SLOT:LAB_SCRIPTS */
+
 
 
     initTheme();
     window.addEventListener('DOMContentLoaded', () => {
       loadProgress();
-      runAluLab(); /* SLOT:INIT_LABS */
+      runAluLab(); runEaLab(); /* SLOT:INIT_LABS */
     });
   </script>
 </body>
