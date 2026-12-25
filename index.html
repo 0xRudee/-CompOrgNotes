@@ -1797,6 +1797,78 @@
             </ul>
           </div>
 
+
+          <div class="card">
+            <h3>4) المقارنة الكاملة + الرسومات + خطوات الحل (<span class="en">Lec 4: Diagrams, Comparison &amp; Steps</span>)</h3>
+
+            <h4>📐 رسمة تقسيم الـ 32-bit Memory Word (سلايد آخر Lec 4):</h4>
+            <div class="diagram-box">
+              <svg viewBox="0 0 700 175" width="660" height="165" xmlns="http://www.w3.org/2000/svg" dir="ltr">
+                <!-- Signed Integer -->
+                <text x="350" y="18" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="12" fill="#1e3a8a">(a) 32-bit Signed Integer</text>
+                <rect x="40" y="28" width="64" height="36" rx="4" fill="#fee2e2" stroke="#e11d48" stroke-width="1.8"/>
+                <text x="72" y="44" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="11" fill="#be123c">b31</text>
+                <text x="72" y="58" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="700" font-size="10" fill="#be123c">Sign (0+/1-)</text>
+                <rect x="104" y="28" width="556" height="36" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+                <text x="382" y="51" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12" fill="#1e3a8a">b30   b29   • • •   b2   b1   b0   (31 Magnitude / Value Bits)</text>
+
+                <!-- 4 ASCII Characters -->
+                <text x="350" y="96" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="12" fill="#115e59">(b) Four 8-bit ASCII Characters in One 32-bit Word</text>
+                <rect x="40" y="106" width="155" height="44" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+                <text x="117" y="125" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="11.5" fill="#115e59">Byte 0 (8 bits)</text>
+                <text x="117" y="142" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#0f766e">ASCII Char 1</text>
+
+                <rect x="195" y="106" width="155" height="44" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.8"/>
+                <text x="272" y="125" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="11.5" fill="#065f46">Byte 1 (8 bits)</text>
+                <text x="272" y="142" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#047857">ASCII Char 2</text>
+
+                <rect x="350" y="106" width="155" height="44" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+                <text x="427" y="125" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="11.5" fill="#115e59">Byte 2 (8 bits)</text>
+                <text x="427" y="142" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#0f766e">ASCII Char 3</text>
+
+                <rect x="505" y="106" width="155" height="44" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.8"/>
+                <text x="582" y="125" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="11.5" fill="#065f46">Byte 3 (8 bits)</text>
+                <text x="582" y="142" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#047857">ASCII Char 4</text>
+              </svg>
+              <div class="diagram-caption">شكل 1.1 — نفس الـ 32-bit Word ممكن تتخزن فيها رقم Signed واحد أو 4 حروف ASCII (كل حرف = 1 Byte = 8 bits)</div>
+            </div>
+
+            <h4>📋 خطوات الحل المضمونة لـ 2's Complement Subtraction &amp; Overflow (<span class="en">Step-by-Step</span>):</h4>
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>خطوات تحويل أي رقم سالب لـ n-bit 2's Complement:</h4>
+                <ol style="margin:4px 0 0; padding-right:18px; font-size:13.8px;">
+                  <li>اكتب القيمة الموجبة للرقم بالـ Binary في <strong>n bits بالظبط</strong> (كمّل بأصفار على الشمال).</li>
+                  <li><strong>الطريقة 1:</strong> اقلب كل الـ bits (<code>1's Comp</code>) واجمع <code>+1</code> على أقصى اليمين.</li>
+                  <li><strong>الطريقة 2 (الأسرع):</strong> امشي من اليمين انسخ كل الـ bits لحد أول <code>1</code> (بما فيه الـ <code>1</code> نفسه)، واقلب كل اللي على شماله!</li>
+                </ol>
+              </div>
+              <div class="mini-card">
+                <h4>خطوات طرح <code>A − B</code> وفحص الـ Overflow:</h4>
+                <ol style="margin:4px 0 0; padding-right:18px; font-size:13.8px;">
+                  <li>حوّل <code>A</code> و <code>B</code> لنفس عدد الـ bits (مثلاً 5-bit أو 8-bit).</li>
+                  <li>هات <code>−B = 2's Complement(B)</code>.</li>
+                  <li>اجمع <code>A + (−B)</code> كجمع Binary عادي، ولو طلع Carry-out زيادة بعد الـ MSB سجّله في <code>C</code> وارميه من الناتج.</li>
+                  <li>قارن إشارة <code>A</code> وإشارة <code>(−B)</code> بإشارة الناتج: لو الاتنين زي بعض والناتج عكسهم ⇐ <strong>Overflow (V = 1)</strong>!</li>
+                </ol>
+              </div>
+            </div>
+
+            <h4>📊 جدول مقارنة التمثيلات التلاتة في 4-bit (سلايد Lec 4 &amp; Lec 7):</h4>
+            <div class="table-wrap">
+              <table class="ltr-table mono" style="font-size:12.5px;">
+                <thead><tr><th>4-bit Pattern</th><th>Sign &amp; Magnitude</th><th>1's Complement</th><th>2's Complement</th><th>ملاحظة مهمة</th></tr></thead>
+                <tbody>
+                  <tr><td>0111 .. 0001</td><td>+7 .. +1</td><td>+7 .. +1</td><td>+7 .. +1</td><td style="font-family:var(--font-ar);direction:rtl;text-align:right;">الموجب متطابق في الـ 3 طرق!</td></tr>
+                  <tr><td>0000</td><td>+0</td><td>+0</td><td><strong>0</strong></td><td style="font-family:var(--font-ar);direction:rtl;text-align:right;">الصفر الموجب</td></tr>
+                  <tr><td>1000</td><td><strong>−0</strong></td><td>−7</td><td><strong>−8</strong></td><td style="font-family:var(--font-ar);direction:rtl;text-align:right;">في 2's مفيش −0 فكسبنا −8!</td></tr>
+                  <tr><td>1001 .. 1110</td><td>−1 .. −6</td><td>−6 .. −1</td><td>−7 .. −2</td><td style="font-family:var(--font-ar);direction:rtl;text-align:right;">الأرقام السالبة</td></tr>
+                  <tr><td>1111</td><td>−7</td><td><strong>−0</strong></td><td><strong>−1</strong></td><td style="font-family:var(--font-ar);direction:rtl;text-align:right;"><code>1111...1</code> في 2's دايماً = <strong>−1</strong>!</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
           <!-- ASSIGNMENT 3 -->
           <div class="assignment-section" id="ass3">
             <div class="assignment-banner">
@@ -2179,6 +2251,134 @@ PUSH C | PUSH D | ADD | MUL | POP X</pre>
               <button class="btn" onclick="setAluPreset('10010110','10100011','ADD')">Lec6 Overflow</button>
             </div>
             <div class="lab-output" id="aluOut"></div>
+          </div>
+
+
+          <div class="card">
+            <h3>4) المقارنات والرسومات وخطوات تحويل المعادلات (<span class="en">Lec 5 &amp; 6: Comparisons, Diagrams &amp; Steps</span>)</h3>
+
+            <h4>📐 رسمة دورة الأمر والفرق بين <span class="en">Straight-Line Sequencing vs Branching (Loop)</span> (سلايدات Lec 6):</h4>
+            <div class="diagram-box">
+              <svg viewBox="0 0 740 235" width="700" height="225" xmlns="http://www.w3.org/2000/svg" dir="ltr">
+                <defs>
+                  <marker id="m2-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+                  </marker>
+                  <marker id="m2-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
+                  </marker>
+                </defs>
+                <!-- Top: Basic Instruction Cycle -->
+                <rect x="30" y="10" width="74" height="30" rx="15" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+                <text x="67" y="29" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="11" fill="#0c4a6e">START</text>
+                <line x1="104" y1="25" x2="152" y2="25" stroke="#1d4ed8" stroke-width="2" marker-end="url(#m2-a)"/>
+
+                <rect x="155" y="8" width="165" height="34" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+                <text x="237" y="29" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="12" fill="#14532d">Fetch Instruction</text>
+                <line x1="320" y1="25" x2="375" y2="25" stroke="#1d4ed8" stroke-width="2" marker-end="url(#m2-a)"/>
+
+                <rect x="378" y="8" width="175" height="34" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+                <text x="465" y="29" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="12" fill="#14532d">Execute Instruction</text>
+                <line x1="553" y1="25" x2="615" y2="25" stroke="#1d4ed8" stroke-width="2" marker-end="url(#m2-a)"/>
+
+                <rect x="618" y="10" width="80" height="30" rx="15" fill="#fee2e2" stroke="#e11d48" stroke-width="1.6"/>
+                <text x="658" y="29" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="11" fill="#be123c">HALT</text>
+                <!-- Loop back arrow -->
+                <path d="M 465 42 L 465 56 L 237 56 L 237 44" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#m2-a)"/>
+                <text x="351" y="53" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#1d4ed8">Next Instruction (PC ← PC+4)</text>
+
+                <!-- Left Bottom: Straight-Line -->
+                <rect x="28" y="72" width="310" height="154" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="183" y="92" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="12" fill="#1e3a8a">Straight-Line Sequencing (Add n numbers)</text>
+                <text x="52" y="114" font-family="JetBrains Mono,monospace" font-size="11" fill="#64748b">i</text>
+                <rect x="85" y="100" width="230" height="22" rx="4" fill="#eff6ff" stroke="#3b82f6"/>
+                <text x="200" y="115" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#1d4ed8">Move NUM1, R0</text>
+                <text x="48" y="140" font-family="JetBrains Mono,monospace" font-size="11" fill="#64748b">i+4</text>
+                <rect x="85" y="126" width="230" height="22" rx="4" fill="#eff6ff" stroke="#3b82f6"/>
+                <text x="200" y="141" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#1d4ed8">Add  NUM2, R0</text>
+                <text x="200" y="164" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#64748b">⋮  (n instructions! — برنامج طويل جداً)</text>
+                <text x="42" y="186" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#64748b">i+4n-4</text>
+                <rect x="85" y="172" width="230" height="22" rx="4" fill="#eff6ff" stroke="#3b82f6"/>
+                <text x="200" y="187" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#1d4ed8">Add  NUMn, R0</text>
+                <rect x="85" y="198" width="230" height="22" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+                <text x="200" y="213" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#14532d">Move R0, SUM</text>
+
+                <!-- Right Bottom: Branching / Loop -->
+                <rect x="366" y="72" width="346" height="154" rx="10" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.5"/>
+                <text x="539" y="92" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="12" fill="#be123c">Branching / Program Loop (أقصر وأذكى!)</text>
+                <rect x="445" y="100" width="248" height="21" rx="4" fill="#fff" stroke="#fb7185"/>
+                <text x="569" y="114" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#0f172a">Move N, R1  ; Clear R0</text>
+                <rect x="445" y="125" width="248" height="24" rx="4" fill="#fef3c7" stroke="#f59e0b"/>
+                <text x="569" y="141" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#92400e">LOOP: Add "Next" num to R0</text>
+                <rect x="445" y="153" width="248" height="21" rx="4" fill="#fff" stroke="#fb7185"/>
+                <text x="569" y="167" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#0f172a">Decrement R1</text>
+                <rect x="445" y="178" width="248" height="21" rx="4" fill="#fee2e2" stroke="#e11d48"/>
+                <text x="569" y="192" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="11" fill="#be123c">Branch&gt;0 LOOP</text>
+                <rect x="445" y="202" width="248" height="19" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+                <text x="569" y="215" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#14532d">Move R0, SUM</text>
+                <!-- Loop arrow -->
+                <path d="M 445 188 C 398 188, 398 137, 442 137" fill="none" stroke="#e11d48" stroke-width="2.2" marker-end="url(#m2-r)"/>
+                <text x="403" y="166" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="10" fill="#be123c">Loop</text>
+              </svg>
+              <div class="diagram-caption">شكل 2.1 — دورة الأمر الأساسية + مقارنة Straight-Line Sequencing مقابل Branching (Loop) (من سلايدات Lec 6)</div>
+            </div>
+
+            <h4>⚖️ أهم 3 مقارنات في Lectures 5 &amp; 6:</h4>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>المقارنة</th><th>النوع / الطرف</th><th>المميزات (<span class="en">Advantages</span>)</th><th>العيوب (<span class="en">Disadvantages</span>)</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td rowspan="3"><strong>CPU Organizations</strong></td>
+                    <td><strong class="en">Single Accumulator</strong></td>
+                    <td>أوامر قصيرة جداً (1-Address) وهاردوير بسيط.</td>
+                    <td>لازم تحفظ <code>AC</code> في Memory (<code>STORE T</code>) كتير ← Memory traffic عالي.</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="en">General Register</strong></td>
+                    <td>Registers كتير بتقلل الرجوع للـ Memory وبتسرّع التنفيذ.</td>
+                    <td>محتاج Register bookkeeping وأوامر أطول شوية.</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="en">Stack Organization</strong></td>
+                    <td>أوامر العمليات الحسابية 0-Address (قصيرة جداً بدون operands).</td>
+                    <td>الوصول محصور في أعلى الـ Stack (<code>TOS</code>) فقط.</td>
+                  </tr>
+                  <tr>
+                    <td rowspan="2"><strong>Instruction Length</strong></td>
+                    <td><strong class="en">Fixed-Length (RISC)</strong></td>
+                    <td>Decoding سريع وبسيط وسهل تعمل Pipelining.</td>
+                    <td>ممكن يضيع مساحة في الـ Memory لو فيه fields فاضية.</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="en">Variable-Length (CISC)</strong></td>
+                    <td>مرونة في Addressing Modes، أوفر في مساحة البرنامج، بيقلل Fetch cycles.</td>
+                    <td>CPU أعقد والـ Decoding أصعب بكتير.</td>
+                  </tr>
+                  <tr>
+                    <td rowspan="2"><strong>Number of Addresses</strong></td>
+                    <td><strong class="en">More Addresses (3-Addr)</strong></td>
+                    <td>أوامر أقوى ⇐ <strong>عدد سطور أقل</strong> في البرنامج.</td>
+                    <td>الأمر الواحد طويل جداً + بيحتاج Registers وهاردوير أعقد.</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="en">Fewer Addresses (1/0-Addr)</strong></td>
+                    <td>الأمر قصير ⇐ <strong>Fetch &amp; Execute أسرع</strong> لكل أمر.</td>
+                    <td><strong>عدد سطور أكتر</strong> في البرنامج للقيام بنفس المهمة.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4>📋 خطوات كتابة أي معادلة بـ 5 طرق من غير لخبطة (<span class="en">Step-by-Step Recipe</span>):</h4>
+            <ol style="font-size:14px; margin:6px 0 0; padding-right:20px;">
+              <li><strong>قسّم المعادلة</strong> حسب أولوية العمليات (الأقواس ➔ الضرب/القسمة ➔ الجمع/الطرح).</li>
+              <li><strong>في 3-Address:</strong> كل عملية في سطر واحد <code>OP Dest, Src1, Src2</code> (استخدم <code>R1, R2, R3</code> للنتايج الوسطية).</li>
+              <li><strong>في 2-Address:</strong> اعمل <code>MOV R1, FirstOperand</code> الأول، وبعدين نفّذ العمليات على <code>R1</code> (لأنه بيكتب الناتج فوق أول Operand!).</li>
+              <li><strong>في 1-Address (Accumulator):</strong> لو فيه كسر <code>البسط / المقام</code> ابدأ <strong>بالمقام وخزّنه في <code>T</code></strong>، وبعدين احسب البسط في <code>AC</code> وفي الآخر <code>DIV T</code> ثم <code>STORE X</code>!</li>
+              <li><strong>في 0-Address (Stack):</strong> حوّلها لـ <strong>Postfix</strong> (كل متغير <code>PUSH</code>، كل عملية لوحدها بدون operands، وفي الآخر <code>POP X</code>).</li>
+              <li><strong>في RISC:</strong> أولاً <code>LOAD</code> لكل المتغيرات في Registers، ثانياً نفّذ كل الحسابات 3-Address بين الـ Registers فقط، أخيراً <code>STORE X, R1</code>!</li>
+            </ol>
           </div>
 
           <!-- ASSIGNMENT 4 -->
@@ -2794,6 +2994,124 @@ Add      #4, SP
               <button class="btn" onclick="setEaPreset(2900,3300,55,4)">Lec 8 Ex 2</button>
             </div>
             <div class="lab-output" id="eaOut"></div>
+          </div>
+
+
+          <div class="card">
+            <h3>4) الرسومات البصرية للـ Addressing Modes والـ Stack + جداول المقارنة (<span class="en">Lec 8 Diagrams &amp; Tables</span>)</h3>
+
+            <h4>📐 رسمة حركة المؤشرات (Hops) لأشهر 5 Addressing Modes + رسمة الـ Stack:</h4>
+            <div class="diagram-box">
+              <svg viewBox="0 0 740 245" width="700" height="232" xmlns="http://www.w3.org/2000/svg" dir="ltr">
+                <defs>
+                  <marker id="m3-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+                  </marker>
+                  <marker id="m3-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
+                  </marker>
+                </defs>
+                <!-- Left panel: Addressing Modes Hops -->
+                <rect x="10" y="8" width="465" height="228" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="242" y="28" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="12" fill="#1e3a8a">How CPU Finds Operand (Memory Hops)</text>
+
+                <!-- 1. Immediate -->
+                <text x="20" y="54" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#0f766e">1. Immediate (#20):</text>
+                <rect x="165" y="40" width="118" height="22" rx="4" fill="#ccfbf1" stroke="#0f766e"/>
+                <text x="224" y="55" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#115e59">Op | Value = 20</text>
+                <text x="300" y="55" font-family="Cairo,sans-serif" font-weight="700" font-size="11" fill="#0f766e">← 0 Memory reads!</text>
+
+                <!-- 2. Direct -->
+                <text x="20" y="92" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#1d4ed8">2. Direct (A=20):</text>
+                <rect x="165" y="78" width="95" height="22" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+                <text x="212" y="93" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#1e3a8a">Op | Addr 20</text>
+                <line x1="260" y1="89" x2="298" y2="89" stroke="#2563eb" stroke-width="2" marker-end="url(#m3-a)"/>
+                <rect x="302" y="78" width="102" height="22" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+                <text x="353" y="93" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#14532d">M[20] = Data</text>
+                <text x="412" y="93" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#1d4ed8">1 hop</text>
+
+                <!-- 3. Memory Indirect -->
+                <text x="20" y="132" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#be123c">3. Indirect ((A)):</text>
+                <rect x="165" y="118" width="80" height="22" rx="4" fill="#ffe4e6" stroke="#e11d48"/>
+                <text x="205" y="133" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#be123c">Addr 20</text>
+                <line x1="245" y1="129" x2="269" y2="129" stroke="#e11d48" stroke-width="2" marker-end="url(#m3-r)"/>
+                <rect x="273" y="118" width="76" height="22" rx="4" fill="#fef3c7" stroke="#d97706"/>
+                <text x="311" y="133" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#92400e">M[20]=40</text>
+                <line x1="349" y1="129" x2="371" y2="129" stroke="#e11d48" stroke-width="2" marker-end="url(#m3-r)"/>
+                <rect x="375" y="118" width="90" height="22" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+                <text x="420" y="133" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#14532d">M[40]=Data</text>
+
+                <!-- 4. Register Indirect -->
+                <text x="20" y="172" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#6d28d9">4. Reg Indir (R5):</text>
+                <rect x="165" y="158" width="72" height="22" rx="4" fill="#ede9fe" stroke="#7c3aed"/>
+                <text x="201" y="173" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#4c1d95">Reg R5</text>
+                <line x1="237" y1="169" x2="269" y2="169" stroke="#2563eb" stroke-width="2" marker-end="url(#m3-a)"/>
+                <rect x="273" y="158" width="78" height="22" rx="4" fill="#e0f2fe" stroke="#0284c7"/>
+                <text x="312" y="173" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0c4a6e">R5 = Ptr</text>
+                <line x1="351" y1="169" x2="375" y2="169" stroke="#2563eb" stroke-width="2" marker-end="url(#m3-a)"/>
+                <rect x="379" y="158" width="86" height="22" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+                <text x="422" y="173" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#14532d">M[Ptr]=Data</text>
+
+                <!-- 5. Indexed -->
+                <text x="20" y="212" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#b45309">5. Indexed X(R1):</text>
+                <rect x="165" y="198" width="110" height="22" rx="4" fill="#fef3c7" stroke="#d97706"/>
+                <text x="220" y="213" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#92400e">EA = X + [R1]</text>
+                <line x1="275" y1="209" x2="313" y2="209" stroke="#2563eb" stroke-width="2" marker-end="url(#m3-a)"/>
+                <rect x="317" y="198" width="145" height="22" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+                <text x="389" y="213" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#14532d">M[X + [R1]] = Data</text>
+
+                <!-- Right panel: Stack Downward Growth -->
+                <rect x="490" y="8" width="240" height="228" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5"/>
+                <text x="610" y="28" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="11.5" fill="#92400e">Stack (Grows Downward!)</text>
+                <text x="540" y="52" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#b45309">Low Addr</text>
+                <rect x="595" y="42" width="115" height="22" rx="3" fill="#fff" stroke="#f59e0b" stroke-dasharray="3,2"/>
+                <text x="652" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#94a3b8">← PUSH: -(SP)</text>
+
+                <rect x="595" y="68" width="115" height="24" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+                <text x="652" y="84" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="10.5" fill="#14532d">1st (Top) 0(SP)</text>
+                <text x="536" y="84" font-family="JetBrains Mono,monospace" font-weight="800" font-size="11" fill="#e11d48">SP →</text>
+
+                <rect x="595" y="96" width="115" height="22" rx="3" fill="#e0f2fe" stroke="#0284c7"/>
+                <text x="652" y="111" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#0c4a6e">2nd item  4(SP)</text>
+                <rect x="595" y="122" width="115" height="22" rx="3" fill="#e0f2fe" stroke="#0284c7"/>
+                <text x="652" y="137" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#0c4a6e">3rd item  8(SP)</text>
+                <rect x="595" y="148" width="115" height="22" rx="3" fill="#e0f2fe" stroke="#0284c7"/>
+                <text x="652" y="163" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#0c4a6e">4th item 12(SP)</text>
+                <rect x="595" y="174" width="115" height="22" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+                <text x="652" y="189" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="10" fill="#92400e">5th item 16(SP)</text>
+                <text x="536" y="218" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#b45309">High Addr</text>
+                <text x="652" y="218" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#1d4ed8">POP: (SP)+ (SP+4)</text>
+              </svg>
+              <div class="diagram-caption">شكل 3.1 — خريطة القفزات (Hops) للـ Addressing Modes + اتجاه نمو الـ Stack ومسافات العناصر <code>0, 4, 8, 12, 16(SP)</code></div>
+            </div>
+
+            <h4>⚖️ جدول مقارنة: <span class="en">Bitwise (AND/OR/XOR) + Shift vs Rotate + Conditional Branches</span> (سلايدات آخر Lec 8):</h4>
+            <div class="grid-2">
+              <div class="table-wrap" style="margin:0;">
+                <table>
+                  <thead><tr><th>العملية</th><th>القاعدة</th><th>الاستخدام الأشهر</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>AND</code></td><td><code>1</code> فقط لو الاتنين <code>1</code></td><td><strong>Masking / Clearing</strong> (تصفير bits معينة)</td></tr>
+                    <tr><td><code>OR</code></td><td><code>1</code> لو واحد على الأقل <code>1</code></td><td><strong>Setting</strong> (تفعيل bits لـ 1)</td></tr>
+                    <tr><td><code>XOR</code></td><td><code>1</code> لو مختلفين</td><td><strong>Toggling</strong> (قلب bits) / مقارنة التساوي</td></tr>
+                    <tr><td><code>Shift</code></td><td>يرمي البت الخارج ويدخل 0</td><td>ضرب/قسمة على قوى 2</td></tr>
+                    <tr><td><code>Rotate</code></td><td>يلف البت الخارج للطرف التاني</td><td>تدوير الـ bits بدون فقدان بيانات</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-wrap" style="margin:0;">
+                <table class="ltr-table mono" style="font-size:12.5px;">
+                  <thead><tr><th>Mnemonic</th><th>Branch Condition</th><th>Flag Tested</th></tr></thead>
+                  <tbody>
+                    <tr><td>BZ / BNZ</td><td>Zero / Not Zero</td><td>Z = 1 / Z = 0</td></tr>
+                    <tr><td>BC / BNC</td><td>Carry / No Carry</td><td>C = 1 / C = 0</td></tr>
+                    <tr><td>BP / BM</td><td>Plus / Minus</td><td>S = 0 / S = 1</td></tr>
+                    <tr><td>BV / BNV</td><td>Overflow / No Overflow</td><td>V = 1 / V = 0</td></tr>
+                    <tr><td>CMP / TST</td><td>Subtract / AND (no store)</td><td>Updates Flags!</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
 
           <!-- ASSIGNMENT 5 -->
