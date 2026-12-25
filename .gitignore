@@ -1,0 +1,14 @@
+# Raw course source files (keep local, don't bloat static web deploy)
+Lectures/
+Assignments &Model Answer/
+exam example/
+solving tips.pdf
+solving tips 2.pdf
+lecture 1-8 quiz.pdf
+lectures 4-8 quesitons.pdf
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~

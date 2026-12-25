@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS 222 — Computer Organization | الدليل الشامل لليلة الامتحان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-code: #0f172a;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --accent-border: #99f6e4;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+      --sidebar-w: 295px;
+      --font-ar: 'Cairo', 'Segoe UI', Tahoma, system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --surface-code: #020617;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --primary: #60a5fa;
+      --primary-soft: rgba(37, 99, 235, 0.16);
+      --primary-border: rgba(96, 165, 250, 0.35);
+      --accent: #2dd4bf;
+      --accent-soft: rgba(20, 184, 166, 0.14);
+      --accent-border: rgba(45, 212, 191, 0.32);
+      --amber: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(251, 191, 36, 0.32);
+      --rose: #fb7185;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --rose-border: rgba(251, 113, 133, 0.32);
+      --emerald: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(52, 211, 153, 0.32);
+      --purple: #a78bfa;
+      --purple-soft: rgba(139, 92, 246, 0.16);
+      --purple-border: rgba(167, 139, 250, 0.35);
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-ar);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 16px;
+    }
+
+    /* BiDi safety helpers */
+    .en, code, pre, .formula, .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .en {
+      display: inline;
+      font-weight: 600;
+    }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--primary-border);
+      font-weight: 600;
+    }
+    pre {
+      font-family: var(--font-mono);
+      background: var(--surface-code);
+      color: #e2e8f0;
+      padding: 16px 18px;
+      border-radius: 12px;
+      overflow-x: auto;
+      line-height: 1.65;
+      font-size: 13.5px;
+      margin: 12px 0;
+      border: 1px solid #1e293b;
+      text-align: left;
+    }
+    pre .cm { color: #94a3b8; }
+    pre .kw { color: #38bdf8; font-weight: 700; }
+    pre .num { color: #fbbf24; }
+    pre .hi { color: #34d399; font-weight: 700; }
+    pre .err { color: #fb7185; font-weight: 700; }
+
+    /* App Layout */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      transition: transform 0.25s ease;
+      box-shadow: var(--shadow);
+    }
+    .sidebar-header {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .brand-title {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      margin-top: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .progress-bar {
+      height: 7px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #2563eb);
+      transition: width 0.3s ease;
+    }
+
+    /* Search box */
+    .search-box {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .search-box input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: var(--font-ar);
+      font-size: 13.5px;
+      outline: none;
+    }
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    /* Nav list */
+    .nav-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 10px 18px;
+      list-style: none;
+      margin: 0;
+    }
+    .nav-group {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 10px 10px 4px;
+      letter-spacing: 0.4px;
+    }
+    .nav-item a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-item a:hover, .nav-item a.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .nav-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .nav-pill.hot {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+      color: var(--rose);
+    }
+    .nav-pill.done {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    /* Sidebar footer actions */
+    .sidebar-actions {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      background: var(--surface-2);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-ar);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff !important;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      opacity: 0.92;
+      color: #fff;
+    }
+    .btn-emerald {
+      background: var(--emerald);
+      color: #fff !important;
+      border-color: var(--emerald);
+    }
+    .btn-full { grid-column: 1 / -1; }
+
+    /* Mobile topbar */
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 95;
+    }
+    .overlay.show { display: block; }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      margin-right: var(--sidebar-w);
+      padding: 28px 32px 80px;
+      max-width: 100%;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0f766e 100%);
+      color: #ffffff;
+      padding: 32px 30px;
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(29, 78, 216, 0.22);
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .hero-badge {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 700;
+      backdrop-filter: blur(4px);
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.6vw, 34px);
+      font-weight: 900;
+      line-height: 1.3;
+    }
+    .hero p {
+      margin: 0 0 18px;
+      font-size: 15.5px;
+      color: rgba(255,255,255,0.92);
+      max-width: 760px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat-num {
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .stat-label {
+      font-size: 12.5px;
+      opacity: 0.9;
+    }
+
+    /* Section & Module Headers */
+    .module {
+      margin-top: 44px;
+      scroll-margin-top: 24px;
+    }
+    .module-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 6px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .module-header.exam-hot { border-right-color: var(--rose); }
+    .module-header.prereq { border-right-color: var(--amber); }
+    .module-header.revision { border-right-color: var(--purple); }
+    .module-header.cheat { border-right-color: var(--emerald); }
+
+    .module-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 99px;
+      border: 1px solid transparent;
+    }
+    .tag-blue { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .tag-rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .tag-emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+    .tag-purple { background: var(--purple-soft); color: var(--purple); border-color: var(--purple-border); }
+    .tag-teal { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+
+    .module-header h2 {
+      margin: 0;
+      font-size: clamp(20px, 2.5vw, 25px);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+    .module-header p {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 700;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .done-toggle input {
+      width: 17px;
+      height: 17px;
+      accent-color: #10b981;
+      cursor: pointer;
+    }
+
+    /* Cards & Callouts */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h4 {
+      margin: 16px 0 8px;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .callout {
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      border: 1px solid var(--border);
+      border-right-width: 4px;
+    }
+    .callout-title {
+      font-weight: 800;
+      font-size: 14.5px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .callout.trick {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      border-right-color: var(--amber);
+    }
+    .callout.trick .callout-title { color: var(--amber); }
+
+    .callout.trap {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+      border-right-color: var(--rose);
+    }
+    .callout.trap .callout-title { color: var(--rose); }
+
+    .callout.info {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      border-right-color: var(--primary);
+    }
+    .callout.info .callout-title { color: var(--primary); }
+
+    .callout.success {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      border-right-color: var(--emerald);
+    }
+    .callout.success .callout-title { color: var(--emerald); }
+
+    /* Formulas */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .formula-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+    .formula-box .f-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .formula-box .f-eq {
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--primary);
+      direction: ltr;
+      text-align: left;
+      background: var(--surface);
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px dashed var(--primary-border);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--primary-soft); }
+    table.ltr-table th, table.ltr-table td { text-align: left; direction: ltr; }
+    .mono { font-family: var(--font-mono); font-size: 0.9em; direction: ltr; unicode-bidi: isolate; }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .mini-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .mini-card h4 { margin: 0 0 6px; color: var(--primary); font-size: 15.5px; }
+
+    /* Assignments & Questions */
+    .assignment-section {
+      margin: 26px 0;
+      border-radius: 16px;
+      border: 2px solid var(--primary-border);
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .assignment-section.extra {
+      border-color: var(--accent-border);
+    }
+    .assignment-section.past-exam {
+      border-color: var(--rose-border);
+    }
+    .assignment-banner {
+      background: var(--primary-soft);
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--primary-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .assignment-section.extra .assignment-banner {
+      background: var(--accent-soft);
+      border-bottom-color: var(--accent-border);
+    }
+    .assignment-section.past-exam .assignment-banner {
+      background: var(--rose-soft);
+      border-bottom-color: var(--rose-border);
+    }
+    .assignment-banner h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .assignment-section.extra .assignment-banner h3 { color: var(--accent); }
+    .assignment-section.past-exam .assignment-banner h3 { color: var(--rose); }
+    .assignment-body { padding: 16px 20px; }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      background: var(--surface-2);
+      break-inside: avoid;
+    }
+    .q-card:last-child { margin-bottom: 0; }
+    .q-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .q-en {
+      direction: ltr;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--surface);
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      line-height: 1.65;
+    }
+    .q-hint {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    details.sol {
+      margin-top: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--emerald-border);
+      background: var(--surface);
+      overflow: hidden;
+    }
+    details.sol summary {
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    details.sol summary::-webkit-details-marker { display: none; }
+    details.sol summary::after { content: '▼ اعرض الحل'; font-size: 12px; }
+    details.sol[open] summary::after { content: '▲ إخفاء الحل'; }
+    .sol-body {
+      padding: 14px 16px;
+      border-top: 1px solid var(--emerald-border);
+    }
+    .exam-ans {
+      direction: ltr;
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--emerald);
+      border-radius: 8px;
+      padding: 11px 14px;
+      margin: 8px 0 12px;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+    .exam-ans-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--emerald);
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* Diagrams */
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 16px 0;
+      text-align: center;
+      overflow-x: auto;
+      break-inside: avoid;
+    }
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .diagram-caption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* Interactive Lab */
+    .lab-box {
+      background: var(--surface);
+      border: 2px dashed var(--purple-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin: 18px 0;
+      break-inside: avoid;
+    }
+    .lab-title {
+      font-weight: 900;
+      font-size: 16px;
+      color: var(--purple);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .lab-controls input, .lab-controls select {
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 14px;
+    }
+    .lab-output {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 14.5px;
+    }
+
+    /* Roadmap Timeline */
+    .roadmap-table td:first-child { font-weight: 800; white-space: nowrap; color: var(--primary); }
+    .roadmap-check { width: 17px; height: 17px; accent-color: #10b981; cursor: pointer; }
+
+    /* MCQ Quiz styling */
+    .mcq-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: var(--surface-2);
+      break-inside: avoid;
+    }
+    .mcq-opts {
+      display: grid;
+      gap: 7px;
+      margin-top: 10px;
+      direction: ltr;
+      text-align: left;
+    }
+    .mcq-opt {
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+      color: var(--text);
+      font-family: var(--font-ar);
+      transition: all 0.15s;
+    }
+    .mcq-opt:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .mcq-opt.correct { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald); }
+    .mcq-opt.wrong { background: var(--rose-soft); border-color: var(--rose); color: var(--rose); }
+    .mcq-feedback { margin-top: 8px; font-size: 13.5px; font-weight: 700; display: none; }
+    .mcq-feedback.show { display: block; }
+
+    /* Highlighted search hit */
+    .search-hit { outline: 3px solid #f59e0b; border-radius: 10px; }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .mobile-bar { display: flex; }
+      .sidebar { transform: translateX(100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-right: 0; padding: 18px 14px 70px; }
+    }
+
+    /* Print / PDF Styling */
+    @media print {
+      :root, [data-theme="dark"] {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-2: #f8fafc;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --border: #cbd5e1;
+        --border-strong: #94a3b8;
+        --shadow: none;
+      }
+      body { font-size: 12.5pt; line-height: 1.6; background: #fff !important; color: #0f172a !important; }
+      .sidebar, .mobile-bar, .overlay, .done-toggle, .no-print, .lab-controls { display: none !important; }
+      .main { margin-right: 0 !important; padding: 0 !important; }
+      .container { max-width: 100% !important; }
+      .hero { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .module { page-break-before: always; margin-top: 0; }
+      .module:first-of-type { page-break-before: auto; }
+      .card, .q-card, .diagram-box, .callout, .formula-box, .mcq-item { break-inside: avoid; box-shadow: none; }
+      pre { white-space: pre-wrap; word-break: break-word; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .tag, .callout, .assignment-banner, th, .exam-ans { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      details.sol summary::after { content: ''; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Mobile Topbar -->
+  <div class="mobile-bar no-print">
+    <button class="btn" onclick="toggleSidebar()">☰ الفهرس</button>
+    <strong style="color: var(--primary); font-size: 14.5px;">CS 222 — Computer Organization</strong>
+    <div style="display:flex; gap:6px;">
+      <button class="btn" onclick="toggleTheme()" title="تغيير الوضع">🌓</button>
+      <button class="btn btn-primary" onclick="printGuide(true)">🖨️ PDF</button>
+    </div>
+  </div>
+  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+  <div class="layout">
+    <!-- Sticky Sidebar TOC -->
+    <aside class="sidebar no-print" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div>
+            <div class="brand-title">CS 222 • CompOrg</div>
+            <div class="brand-sub">مذكرة ليلة الامتحان الشاملة (16 ساعة)</div>
+          </div>
+          <button class="btn" onclick="toggleTheme()" id="themeBtn" title="الوضع الليلي / النهاري">🌙</button>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-top">
+            <span>تقدمك في المنهج</span>
+            <span id="progressText">0 / 9 وحدات (0%)</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحث عن مصطلح (مثال: WMFC, Overflow, DMA)..." oninput="searchTopics(this.value)" />
+      </div>
+
+      <ul class="nav-list" id="navList">
+        <li class="nav-group">خطة الإنقاذ</li>
+        <li class="nav-item"><a href="#roadmap">⏱️ خطة الـ 16 ساعة وتوزيع الدرجات <span class="nav-pill hot">مهم</span></a></li>
+        <li class="nav-item"><a href="#mod0" data-mod="mod0">0. أساسيات Lec 1-3 (الملغيين) <span class="nav-pill">20 د</span></a></li>
+
+        <li class="nav-group">النصف الأول (Lec 4 – Lec 7)</li>
+        <li class="nav-item"><a href="#mod1" data-mod="mod1">1. Lec 4 + Assignment 3 <span class="nav-pill">1.5 س</span></a></li>
+        <li class="nav-item"><a href="#mod2" data-mod="mod2">2. Lec 5 &amp; 6 + Assignment 4 <span class="nav-pill hot">10 درجات</span></a></li>
+        <li class="nav-item"><a href="#chk1">📌 Lec 7 Revision Recap <span class="nav-pill">15 د</span></a></li>
+
+        <li class="nav-group">النصف الثاني (Lec 8 – Lec 12)</li>
+        <li class="nav-item"><a href="#mod3" data-mod="mod3">3. Lec 8 + Assignment 5 <span class="nav-pill hot">20 درجة!</span></a></li>
+        <li class="nav-item"><a href="#mod4" data-mod="mod4">4. Lec 9 &amp; 10 + Assignment 6 <span class="nav-pill hot">15 درجة</span></a></li>
+        <li class="nav-item"><a href="#mod5" data-mod="mod5">5. Lec 11 + Assignment 7 <span class="nav-pill hot">15 درجة</span></a></li>
+
+        <li class="nav-group">المراجعة النهائية والامتحان</li>
+        <li class="nav-item"><a href="#mod6" data-mod="mod6">6. Lec 12 + بنك النظري + Quiz <span class="nav-pill">1.5 س</span></a></li>
+        <li class="nav-item"><a href="#mod7" data-mod="mod7">7. امتحان السنة اللي فاتت (2024/25) <span class="nav-pill hot">60/60</span></a></li>
+        <li class="nav-item"><a href="#cheatsheet" data-mod="cheatsheet">⚡ ورقة ليلة الامتحان (Cheat Sheet) <span class="nav-pill">ملخص</span></a></li>
+      </ul>
+
+      <div class="sidebar-actions">
+        <button class="btn" onclick="toggleAllSolutions(true)">👁️ إظهار كل الحلول</button>
+        <button class="btn" onclick="toggleAllSolutions(false)">🙈 إخفاء الحلول</button>
+        <button class="btn btn-primary" onclick="printGuide(true)">🖨️ طباعة / PDF</button>
+        <a class="btn btn-emerald" href="./CompOrg_Complete_Study_Guide.pdf" download>⬇️ تحميل PDF جاهز</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <div class="container">
+
+        <!-- HERO -->
+        <header class="hero">
+          <div class="hero-badges">
+            <span class="hero-badge">🎓 CS 222 — Computer Organization</span>
+            <span class="hero-badge">⏱️ خطة الإنقاذ في 16 ساعة</span>
+            <span class="hero-badge">🔥 شاملة كل الـ Assignments + أسئلة إضافية + امتحان 2024/2025</span>
+          </div>
+          <h1>المذكرة الشاملة لمادة Computer Organization</h1>
+          <p>
+            كل اللي محتاجه عشان تدخل الامتحان فاهم كل فكرة ومضمّن حل كل الـ <strong>Assignments</strong> والأسئلة المتوقعة —
+            بشرح عربي واضح من غير تعريب حرفي، وبمصطلحات <strong>English</strong> ونماذج إجابة مطابقة 100% لسلايدات الدكتور والـ <strong>Model Answers</strong> الرسمية.
+          </p>
+          <div class="hero-stats">
+            <div class="stat-card">
+              <div class="stat-num">100%</div>
+              <div class="stat-label">من امتحان 2024/2025 جه بالنص من Assignments 4, 5, 6, 7!</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">5 وحدات</div>
+              <div class="stat-label">أساسية (Lec 4 → Lec 12) + 20 دقيقة أساسيات من Lec 1–3</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">75+ سؤال</div>
+              <div class="stat-label">كل الـ Assignments + 24 سؤال إضافي بنفس الأسلوب + MCQ + امتحان سابق</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">60 درجة</div>
+              <div class="stat-label">الفاينال في ساعتين — 4 أسئلة رئيسية مضمونة بالتدريب</div>
+            </div>
+          </div>
+        </header>
+
+        <!-- 16-HOUR ROADMAP -->
+        <section class="card" id="roadmap">
+          <h3>⏱️ خريطة الإنقاذ في 16 ساعة (وتحليل امتحان السنة اللي فاتت)</h3>
+          <p>
+            قبل ما تبدأ، اطمئن: مادة <strong>Computer Organization</strong> مسائلها بتتكرر بنفس النمط بالظبط!
+            بص على تحليل امتحان فاينال <strong>2024/2025 (60 درجة)</strong>:
+          </p>
+          <div class="callout success">
+            <div class="callout-title">🔥 الاكتشاف الذهبي من امتحان السنة اللي فاتت (أ.م.د/ هشام أبو السعود محمد)</div>
+            <ul style="margin: 6px 0 0; padding-right: 20px;">
+              <li><strong>Question 1 (10 Marks):</strong> جه بالنص من <strong>Assignment 4 (Q3 + Q4)</strong> — Accumulator program + 8-bit Flags (Carry, Zero, Overflow).</li>
+              <li><strong>Question 2 (20 Marks — ثلث الامتحان!):</strong> جه بالنص من <strong>Assignment 5 (Q3 + Q5 + Q7)</strong> — Effective Address + Location of Operand + Stack Trace!</li>
+              <li><strong>Question 3 (15 Marks):</strong> جه بالنص من <strong>Assignment 6 (Q11 + Q13)</strong> — Single-Bus Control Sequence لـ <code>Add #NUM, R1</code> و <code>Add NUM, R1</code> و <code>Add (NUM), R1</code> و <code>Add R1, R2</code>!</li>
+              <li><strong>Question 4 (15 Marks):</strong> جه بالنص من <strong>Assignment 7 (Q6 + Q9)</strong> — Word Addressing (4 GB, 16-byte word) + Instruction Format (24-bit word, 157 operations)!</li>
+            </ul>
+          </div>
+
+          <div class="table-wrap">
+            <table class="roadmap-table">
+              <thead>
+                <tr>
+                  <th>الساعة</th>
+                  <th>الوحدة / المحتوى</th>
+                  <th>الـ Assignment والتمارين</th>
+                  <th>الوزن في الفاينال</th>
+                  <th>أهم نصيحة</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>ساعة 0:00 – 0:25</td>
+                  <td><a href="#mod0">Module 0: أساسيات Lec 1–3 (ملغيين)</a></td>
+                  <td>قراءة سريعة فقط (لا تحفظ)</td>
+                  <td><span class="tag tag-amber">ملغي • أساسي للفهم</span></td>
+                  <td>افهم الـ Registers الأساسية والـ Fetch-Execute Cycle فقط</td>
+                </tr>
+                <tr>
+                  <td>ساعة 0:25 – 2:00</td>
+                  <td><a href="#mod1">Module 1: Lecture 4</a> (Number Systems &amp; 2's Comp)</td>
+                  <td>Assignment 3 + 4 أسئلة إضافية</td>
+                  <td><span class="tag tag-blue">أساس Flags &amp; Binary</span></td>
+                  <td>أتقن الـ 2's Complement وقاعدة الـ Overflow عشان سؤال الـ Flags</td>
+                </tr>
+                <tr>
+                  <td>ساعة 2:00 – 4:30</td>
+                  <td><a href="#mod2">Module 2: Lectures 5 &amp; 6</a> (Instruction Formats &amp; Flags)</td>
+                  <td>Assignment 4 (7 أسئلة) + 5 إضافي</td>
+                  <td><span class="tag tag-rose">🔥 10 درجات (Q1)</span></td>
+                  <td>اكتب برامج 3/2/1/0-Address بإيدك وحل مسائل الـ Flags التلاتة</td>
+                </tr>
+                <tr>
+                  <td>ساعة 4:30 – 5:00</td>
+                  <td><a href="#chk1">Checkpoint 1: Lec 7 Revision + بريك 15 د</a></td>
+                  <td>مراجعة سريعة للنصف الأول</td>
+                  <td><span class="tag tag-purple">تثبيت</span></td>
+                  <td>اشرب مية وراجع الـ Flags و الـ Accumulator بسرعة</td>
+                </tr>
+                <tr>
+                  <td>ساعة 5:00 – 7:30</td>
+                  <td><a href="#mod3">Module 3: Lecture 8</a> (Addressing Modes &amp; Stack)</td>
+                  <td>Assignment 5 (7 أسئلة) + 5 إضافي</td>
+                  <td><span class="tag tag-rose">🔥🔥 20 درجة (Q2)</span></td>
+                  <td>أكبر سؤال في الامتحان! احفظ جدول الـ EA وتدرب على Stack و <code>-(R)</code> / <code>(R)+</code></td>
+                </tr>
+                <tr>
+                  <td>ساعة 7:30 – 10:30</td>
+                  <td><a href="#mod4">Module 4: Lectures 9 &amp; 10</a> (Single/Two/Three-Bus)</td>
+                  <td>Assignment 6 (13 سؤال) + 5 إضافي</td>
+                  <td><span class="tag tag-rose">🔥 15 درجة (Q3)</span></td>
+                  <td>احفظ الـ 3 خطوات الثابتة للـ Fetch وافهم ازاي تبني Execute لأي أمر!</td>
+                </tr>
+                <tr>
+                  <td>ساعة 10:30 – 12:30</td>
+                  <td><a href="#mod5">Module 5: Lecture 11</a> (Memory &amp; I/O Organization)</td>
+                  <td>Assignment 7 (9 أسئلة) + 5 إضافي</td>
+                  <td><span class="tag tag-rose">🔥 15 درجة (Q4)</span></td>
+                  <td>مسائل الـ Address Bits و Endianness و Opcode/Memory مضمونة 100%!</td>
+                </tr>
+                <tr>
+                  <td>ساعة 12:30 – 14:00</td>
+                  <td><a href="#mod6">Module 6: Lec 12 Final Revision + النظري + Quiz</a></td>
+                  <td>الـ 7 أسئلة المقالية + MCQ Drill</td>
+                  <td><span class="tag tag-teal">مراجعة الدكتور</span></td>
+                  <td>لو الدكتور جاب سؤال نظري هيبقى من الـ 7 أسئلة دول</td>
+                </tr>
+                <tr>
+                  <td>ساعة 14:00 – 16:00</td>
+                  <td><a href="#mod7">Module 7: حل امتحان 2024/2025 + ورقة المراجعة</a></td>
+                  <td>محاكاة كاملة (إخفاء الحلول)</td>
+                  <td><span class="tag tag-emerald">الامتحان الكامل</span></td>
+                  <td>اخفي كل الحلول وحل امتحان 2024/2025 في ورقة خارجية كأنك في اللجنة!</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout info">
+            <div class="callout-title">💡 إزاي تستخدم الصفحة دي بأكبر استفادة؟</div>
+            <ol style="margin: 6px 0 0; padding-right: 20px;">
+              <li>اقرأ شرح الـ Lecture الأول (فيه أمثلة السلايدات + رسومات توضيحية + <strong>Interactive Labs</strong> تجرب فيها بإيدك).</li>
+              <li>بعد كل Lecture، هتلاقي الـ <strong>Assignment</strong> بتاعها فوراً — <strong>الحلول مخفية افتراضياً</strong> عشان تحاول تحل بنفسك الأول، وبعدها تضغط <strong>"اعرض الحل"</strong> وتقارن!</li>
+              <li>بعد كل Assignment هتلاقي <strong>4–5 أسئلة إضافية بنفس أسلوب الدكتور بالظبط</strong> عشان تثبت إيدك.</li>
+              <li>علّم علامة الصح ✅ فوق كل Module تخلصه عشان تتابع تقدمك في الـ Sidebar.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ==================== MODULE 0 ==================== -->
+        <section class="module" id="mod0">
+          <div class="module-header prereq">
+            <div>
+              <div class="module-meta">
+                <span class="tag tag-amber">Module 0 • التمهيد السريع</span>
+                <span class="tag tag-blue">من Lec 1, 2, 3 (الملغيين)</span>
+                <span class="tag tag-teal">⏱️ 20 دقيقة بس</span>
+              </div>
+              <h2>الأساسيات اللي محتاجها من أول 3 محاضرات (الملغيين)</h2>
+              <p>المحاضرات 1 و 2 و 3 مش داخلة في الفاينال مباشرة، بس فيهم 4 مفاهيم لو مفهمتهاش مش هتفهم Lec 5 و 8 و 9 و 10 و 11!</p>
+            </div>
+            <label class="done-toggle">
+              <input type="checkbox" data-check="mod0" onchange="saveProgress()" />
+              خلصت Module 0
+            </label>
+          </div>
+
+          <div class="card">
+            <h3>1) مكونات الكمبيوتر الأساسية (<span class="en">Functional Units</span>)</h3>
+            <p>
+              أي كمبيوتر متكوّن من 5 وحدات أساسية: <strong>Input</strong>، <strong>Output</strong>، <strong>Memory</strong>، وداخل الـ <strong>CPU (Processor)</strong> حاجتين:
+              <strong>ALU (Arithmetic &amp; Logic Unit)</strong> اللي بتعمل الحسابات والعمليات المنطقية، و <strong>Control Unit (CU)</strong> اللي بتدير كل حاجة وتبعت الـ <strong>Control Signals</strong>.
+            </p>
+            <div class="diagram-box">
+              <svg viewBox="0 0 760 225" width="740" height="220" xmlns="http://www.w3.org/2000/svg" dir="ltr">
+                <defs>
+                  <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+                  </marker>
+                  <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+                  </marker>
+                </defs>
+                <!-- CPU Box -->
+                <rect x="20" y="18" width="290" height="145" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+                <text x="165" y="42" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="800" font-size="15" fill="#1e3a8a">CPU (Processor)</text>
+                <rect x="36" y="54" width="120" height="44" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+                <text x="96" y="73" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="13" fill="#1d4ed8">ALU</text>
+                <text x="96" y="89" text-anchor="middle" font-family="Cairo,sans-serif" font-size="11" fill="#475569">Add, Sub, Logic</text>
+                <rect x="174" y="54" width="120" height="44" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+                <text x="234" y="73" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="13" fill="#1d4ed8">Control Unit</text>
+                <text x="234" y="89" text-anchor="middle" font-family="Cairo,sans-serif" font-size="11" fill="#475569">Control Signals</text>
+                <rect x="36" y="108" width="258" height="42" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="165" y="127" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12" fill="#1e3a8a">Registers: PC, IR, MAR, MDR, AC, R0..Rn-1</text>
+                <text x="165" y="143" text-anchor="middle" font-family="Cairo,sans-serif" font-size="11" fill="#1e40af">تخزين فائق السرعة داخل البروسيسور</text>
+
+                <!-- Memory Box -->
+                <rect x="395" y="18" width="165" height="145" rx="14" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+                <text x="477" y="46" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="14" fill="#115e59">Main Memory</text>
+                <rect x="413" y="58" width="129" height="24" rx="4" fill="#fff" stroke="#14b8a6"/>
+                <text x="477" y="74" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#0f172a">Instructions (Code)</text>
+                <rect x="413" y="88" width="129" height="24" rx="4" fill="#fff" stroke="#14b8a6"/>
+                <text x="477" y="104" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#0f172a">Data (Operands)</text>
+                <rect x="413" y="118" width="129" height="30" rx="4" fill="#ccfbf1" stroke="#0f766e"/>
+                <text x="477" y="137" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#115e59">Addressable Words</text>
+
+                <!-- I/O Box -->
+                <rect x="610" y="18" width="130" height="145" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+                <text x="675" y="50" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="14" fill="#92400e">I/O Units</text>
+                <rect x="625" y="65" width="100" height="36" rx="6" fill="#fff" stroke="#f59e0b"/>
+                <text x="675" y="87" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" fill="#78350f">Input (KB)</text>
+                <rect x="625" y="112" width="100" height="36" rx="6" fill="#fff" stroke="#f59e0b"/>
+                <text x="675" y="134" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" fill="#78350f">Output (Scr)</text>
+
+                <!-- System Bus -->
+                <rect x="20" y="184" width="720" height="28" rx="7" fill="#1e293b"/>
+                <text x="380" y="203" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12.5" fill="#f8fafc">System Bus  =  Address Bus (Unidirectional)  +  Data Bus (Bidirectional)  +  Control Bus</text>
+
+                <!-- Connectors -->
+                <line x1="165" y1="163" x2="165" y2="184" stroke="#2563eb" stroke-width="3" marker-start="url(#arr-b)" marker-end="url(#arr-b)"/>
+                <line x1="477" y1="163" x2="477" y2="184" stroke="#0f766e" stroke-width="3" marker-start="url(#arr-t)" marker-end="url(#arr-t)"/>
+                <line x1="675" y1="163" x2="675" y2="184" stroke="#d97706" stroke-width="3"/>
+              </svg>
+              <div class="diagram-caption">شكل 0.1 — الصورة الكبيرة: الـ CPU والـ Memory والـ I/O كلهم بيتكلموا مع بعض عبر الـ System Bus</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>2) أهم 6 Registers لازم تحفظ وظيفتهم زي اسمك!</h3>
+            <p>الـ <strong>Registers</strong> دي هي اللي هتشوفها في كل محاضرة من Lec 5 لحد Lec 11 (خصوصاً في مسائل Control Sequence في Lec 9 &amp; 10!):</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الـ Register</th>
+                    <th>الاسم الكامل</th>
+                    <th>الوظيفة بالـ English (للامتحان)</th>
+                    <th>افهمها بالمصري</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>PC</code></td>
+                    <td class="en">Program Counter</td>
+                    <td class="en">Holds the address of the <strong>next instruction</strong> to be fetched from memory.</td>
+                    <td>العنوان اللي عليه الدور يتقرأ من الـ Memory. بعد كل Fetch بنزوّده (عادة <code>+4</code> لو 32-bit byte-addressable).</td>
+                  </tr>
+                  <tr>
+                    <td><code>IR</code></td>
+                    <td class="en">Instruction Register</td>
+                    <td class="en">Holds the <strong>current instruction</strong> being decoded/executed by the Control Unit.</td>
+                    <td>الأمر اللي البروسيسور شغال فيه دلوقتي حالاً، والـ Control Unit بتفكه وتفهمه منه.</td>
+                  </tr>
+                  <tr>
+                    <td><code>MAR</code></td>
+                    <td class="en">Memory Address Register</td>
+                    <td class="en">Holds the <strong>address</strong> of the memory location to be read from or written to.</td>
+                    <td>البوابة اللي بنحط فيها العنوان (Address) قبل ما نقول للـ Memory "اقرئي" أو "اكتبي" — <strong>اتجاه واحد فقط (Single-directional)</strong> للـ Memory!</td>
+                  </tr>
+                  <tr>
+                    <td><code>MDR / MBR</code></td>
+                    <td class="en">Memory Data (Buffer) Register</td>
+                    <td class="en">Holds the <strong>data word</strong> being transferred to or from memory.</td>
+                    <td>البوابة اللي بتعدي منها البيانات (أو الأمر نفسه) رايح جاي بين الـ CPU والـ Memory (<strong>Bidirectional</strong>).</td>
+                  </tr>
+                  <tr>
+                    <td><code>AC</code></td>
+                    <td class="en">Accumulator</td>
+                    <td class="en">A special register holding operands and results in a single-accumulator CPU.</td>
+                    <td>الـ Register الأساسي اللي بتتجمع فيه الحسابات في الـ <strong>One-Address</strong> machines (زي Q1a في امتحان 2024/2025!).</td>
+                  </tr>
+                  <tr>
+                    <td><code>R0 .. Rn-1</code></td>
+                    <td class="en">General-Purpose Registers</td>
+                    <td class="en">Fast internal CPU storage for operands and intermediate results.</td>
+                    <td>مخازن سريعة جوا الـ CPU عشان نقلل الروحة والرجعة البطيئة للـ Memory.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>3) دورة تنفيذ أي أمر (<span class="en">Instruction Cycle: Fetch → Decode → Execute</span>)</h3>
+            <p>أي برنامج هو عبارة عن شوية <strong>Machine Instructions</strong> متخزنة في الـ Memory. الـ CPU بيكرر نفس الـ 3 خطوات لكل أمر:</p>
+            <div class="grid-3">
+              <div class="mini-card">
+                <h4>1. Fetch (جلب الأمر)</h4>
+                <p style="margin:0; font-size:14px;">
+                  1) نبعت عنوان الأمر من <code>PC → MAR</code><br>
+                  2) نبعت إشارة <code>Read</code> للـ Memory فترجّع الأمر في <code>MDR</code><br>
+                  3) ننقل الأمر <code>MDR → IR</code> ونزوّد <code>PC</code> عشان يشاور على الأمر اللي بعده.
+                </p>
+              </div>
+              <div class="mini-card">
+                <h4>2. Decode (فك الشفرة)</h4>
+                <p style="margin:0; font-size:14px;">
+                  الـ <strong>Control Unit</strong> تقرأ الـ <code>Opcode</code> من <code>IR</code> عشان تعرف: ده <code>ADD</code> ولا <code>LOAD</code> ولا <code>STORE</code>؟ وفين الـ <code>Operands</code>؟
+                </p>
+              </div>
+              <div class="mini-card">
+                <h4>3. Execute (التنفيذ)</h4>
+                <p style="margin:0; font-size:14px;">
+                  نجيب الـ Operands (من Registers أو Memory)، ننفذ العملية في الـ <code>ALU</code>، ونخزن الناتج في المكان المطلوب (Register أو Memory).
+                </p>
+              </div>
+            </div>
+
+            <div class="callout trick">
+              <div class="callout-title">⚡ تريكة هتوفر عليك حفظ في Lec 9 &amp; 10!</div>
+              الـ <strong>Fetch Cycle ثابتة</strong> لكل الأوامر! يعني أول 3 خطوات في أي مسألة Control Sequence في Assignment 6 و Q3 في الامتحان هي حرفياً تطبيق للـ Fetch ده:
+              <span class="en"><code>PC → MAR, Read, PC+4</code> → <code>WMFC</code> → <code>MDR → IR</code></span>.
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>4) الـ System Bus والفرق بين Binary / Hex / Powers of 2</h3>
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>3 خطوط في الـ System Bus</h4>
+                <ul style="margin:0; padding-right:18px; font-size:14px;">
+                  <li><strong>Address Bus:</strong> شايل العناوين من <code>MAR</code> للـ Memory (اتجاه واحد). لو عرضه <code>k</code> bits يعنون <code>2^k</code> مكان.</li>
+                  <li><strong>Data Bus:</strong> شايل البيانات والأوامر بين <code>MDR</code> والـ Memory (رايح جاي). عرضه = الـ Word length <code>n</code> bits.</li>
+                  <li><strong>Control Bus:</strong> شايل أوامر التحكم زي <code>Read</code> و <code>Write</code> و <code>MFC</code> و <code>Interrupt</code>.</li>
+                </ul>
+              </div>
+              <div class="mini-card">
+                <h4>قوى الاتنين اللي هتحتاجها في كل حتة</h4>
+                <div class="ltr mono" style="font-size:13px; line-height:1.8;">
+                  2^0 = 1 &nbsp;|&nbsp; 2^3 = 8 &nbsp;|&nbsp; 2^4 = 16 &nbsp;|&nbsp; 2^5 = 32<br>
+                  2^6 = 64 | 2^7 = 128 | 2^8 = 256 | 2^10 = 1K (1024)<br>
+                  1 KB = 2^10 B &nbsp;|&nbsp; 1 MB = 2^20 B<br>
+                  1 GB = 2^30 B &nbsp;|&nbsp; 1 TB = 2^40 B
+                </div>
+              </div>
+            </div>
+
+            <details class="sol" style="margin-top:14px; border-color: var(--amber-border);">
+              <summary style="background: var(--amber-soft); color: var(--amber);">
+                📂 للاطلاع السريع فقط (ملغي من الفاينال): ملخص Lec 1–3 و قوانين Performance من Ass 1 &amp; 2
+              </summary>
+              <div class="sol-body" style="font-size:14px;">
+                <p><strong>تنبيه:</strong> ده ملخص اختياري سريع لو حبيت تعرف كان فيهم إيه — <strong>متضيعش وقتك فيه لو وقتك ضيق</strong> لأنهم ملغيين!</p>
+                <ul>
+                  <li><strong>Computer Architecture vs Organization (Lec 1):</strong> الـ Architecture هي الحاجات اللي بيشوفها المبرمج (ISA, addressing modes, data types)، أما الـ Organization فهي التنفيذ الهاردوير الفعلي (control signals, memory technology, bus structure).</li>
+                  <li><strong>Performance Equations (Lec 3 / Ass 2):</strong>
+                    <span class="en"><code>T = (N × S) / R = (IC × CPI) / Clock Rate</code></span>،
+                    <span class="en"><code>CPI = Σ(CPI_i × I_i) / IC</code></span>،
+                    <span class="en"><code>MIPS = IC / (T × 10^6) = Clock Rate / (CPI × 10^6)</code></span>.
+                    (ملحوظة: MIPS الأعلى مش دايماً يعني الأسرع لو عدد الـ instructions مختلف!).
+                  </li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- SLOT:MODULE_1_2 -->
+
+        <!-- SLOT:MODULE_3 -->
+
+        <!-- SLOT:MODULE_4 -->
+
+        <!-- SLOT:MODULE_5 -->
+
+        <!-- SLOT:MODULE_6_7 -->
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // ==================== CORE UI ENGINE ====================
+    const STORAGE_KEY_THEME = 'comporg_theme_v1';
+    const STORAGE_KEY_PROGRESS = 'comporg_progress_v1';
+
+    function initTheme() {
+      const saved = localStorage.getItem(STORAGE_KEY_THEME);
+      if (saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        const btn = document.getElementById('themeBtn');
+        if (btn) btn.textContent = '☀️';
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const next = isDark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem(STORAGE_KEY_THEME, next);
+      const btn = document.getElementById('themeBtn');
+      if (btn) btn.textContent = next === 'dark' ? '☀️' : '🌙';
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('show');
+    }
+
+    // Close mobile sidebar on link click
+    document.querySelectorAll('.nav-item a').forEach(a => {
+      a.addEventListener('click', () => {
+        if (window.innerWidth <= 980) {
+          document.getElementById('sidebar').classList.remove('open');
+          document.getElementById('overlay').classList.remove('show');
+        }
+      });
+    });
+
+    // Progress tracking
+    function loadProgress() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_PROGRESS) || '{}');
+      document.querySelectorAll('input[data-check]').forEach(cb => {
+        cb.checked = !!saved[cb.dataset.check];
+      });
+      updateProgressUI();
+    }
+
+    function saveProgress() {
+      const data = {};
+      document.querySelectorAll('input[data-check]').forEach(cb => {
+        data[cb.dataset.check] = cb.checked;
+      });
+      localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(data));
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const checks = Array.from(document.querySelectorAll('input[data-check]'));
+      const total = checks.length || 1;
+      const done = checks.filter(c => c.checked).length;
+      const pct = Math.round((done / total) * 100);
+      const txt = document.getElementById('progressText');
+      const fill = document.getElementById('progressFill');
+      if (txt) txt.textContent = `${done} / ${total} وحدات (${pct}%)`;
+      if (fill) fill.style.width = `${pct}%`;
+
+      checks.forEach(c => {
+        const link = document.querySelector(`.nav-item a[data-mod="${c.dataset.check}"]`);
+        if (!link) return;
+        const pill = link.querySelector('.nav-pill');
+        if (pill) {
+          if (c.checked) {
+            if (!pill.dataset.orig) pill.dataset.orig = pill.textContent;
+            pill.textContent = '✓ تم';
+            pill.classList.add('done');
+          } else if (pill.dataset.orig) {
+            pill.textContent = pill.dataset.orig;
+            pill.classList.remove('done');
+          }
+        }
+      });
+    }
+
+    // Toggle all solutions
+    function toggleAllSolutions(openState) {
+      document.querySelectorAll('details.sol').forEach(d => {
+        d.open = openState;
+      });
+    }
+
+    // Print guide
+    function printGuide(withSolutions) {
+      const prevStates = [];
+      document.querySelectorAll('details.sol').forEach(d => {
+        prevStates.push([d, d.open]);
+        d.open = !!withSolutions;
+      });
+      window.print();
+      setTimeout(() => {
+        prevStates.forEach(([d, st]) => d.open = st);
+      }, 500);
+    }
+
+    // Search topics
+    let searchTimer = null;
+    function searchTopics(query) {
+      clearTimeout(searchTimer);
+      document.querySelectorAll('.search-hit').forEach(el => el.classList.remove('search-hit'));
+      const q = query.trim().toLowerCase();
+      if (q.length < 2) return;
+      searchTimer = setTimeout(() => {
+        const targets = document.querySelectorAll('.card, .q-card, .module-header, .mcq-item');
+        let first = null;
+        targets.forEach(el => {
+          if (el.textContent.toLowerCase().includes(q)) {
+            el.classList.add('search-hit');
+            if (!first) first = el;
+          }
+        });
+        if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 250);
+    }
+
+    // MCQ handler
+    function checkMCQ(btn, isCorrect, explanation) {
+      const parent = btn.closest('.mcq-item');
+      const opts = parent.querySelectorAll('.mcq-opt');
+      opts.forEach(o => {
+        o.disabled = true;
+        if (o.dataset.correct === 'true') o.classList.add('correct');
+      });
+      if (!isCorrect) btn.classList.add('wrong');
+      const fb = parent.querySelector('.mcq-feedback');
+      if (fb) {
+        fb.innerHTML = (isCorrect ? '✅ إجابة صحيحة! ' : '❌ غلط — الإجابة الصح متعلمة بالأخضر. ') + explanation;
+        fb.style.color = isCorrect ? 'var(--emerald)' : 'var(--rose)';
+        fb.classList.add('show');
+      }
+      updateQuizScore();
+    }
+
+    function updateQuizScore() {
+      const scoreEl = document.getElementById('quizScore');
+      if (!scoreEl) return;
+      const answered = document.querySelectorAll('.mcq-item .mcq-feedback.show').length;
+      const correct = document.querySelectorAll('.mcq-item .mcq-opt.correct:not(.wrong)').length;
+      let rightCount = 0;
+      document.querySelectorAll('.mcq-item').forEach(item => {
+        const fb = item.querySelector('.mcq-feedback');
+        if (fb && fb.classList.contains('show') && fb.textContent.includes('✅')) rightCount++;
+      });
+      const total = document.querySelectorAll('.mcq-item').length;
+      scoreEl.textContent = `النتيجة: ${rightCount} / ${answered} (إجمالي الأسئلة: ${total})`;
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll('.mcq-item').forEach(item => {
+        item.querySelectorAll('.mcq-opt').forEach(o => {
+          o.disabled = false;
+          o.classList.remove('correct', 'wrong');
+        });
+        const fb = item.querySelector('.mcq-feedback');
+        if (fb) { fb.classList.remove('show'); fb.innerHTML = ''; }
+      });
+      updateQuizScore();
+    }
+
+    /* SLOT:LAB_SCRIPTS */
+
+    initTheme();
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      if (typeof initLabs === 'function') initLabs();
+    });
+  </script>
+</body>
+</html>
