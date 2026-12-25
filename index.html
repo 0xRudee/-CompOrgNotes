@@ -841,6 +841,144 @@
     .roadmap-table td:first-child { font-weight: 800; white-space: nowrap; color: var(--primary); }
     .roadmap-check { width: 17px; height: 17px; accent-color: #10b981; cursor: pointer; }
 
+    /* Visual Interactive Course Roadmap */
+    .rm-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin: 14px 0 18px;
+    }
+    .rm-track {
+      position: relative;
+      padding-right: 34px;
+      margin: 16px 0 22px;
+    }
+    .rm-track::before {
+      content: '';
+      position: absolute;
+      right: 13px;
+      top: 12px;
+      bottom: 12px;
+      width: 4px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #f59e0b 0%, #2563eb 25%, #e11d48 55%, #0f766e 82%, #10b981 100%);
+      opacity: 0.35;
+    }
+    .rm-step {
+      position: relative;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s, transform 0.15s, background 0.2s;
+      break-inside: avoid;
+    }
+    .rm-step:hover {
+      border-color: var(--primary);
+      transform: translateX(-2px);
+    }
+    .rm-step.is-done {
+      border-color: var(--emerald-border);
+      background: var(--emerald-soft);
+    }
+    .rm-step.is-cancelled {
+      border-style: dashed;
+      border-color: var(--amber-border);
+    }
+    .rm-node {
+      position: absolute;
+      right: -33px;
+      top: 14px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 900;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid var(--surface);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+    }
+    .rm-step.is-cancelled .rm-node { background: #d97706; }
+    .rm-step.is-hot .rm-node { background: #e11d48; }
+    .rm-step.is-rev .rm-node { background: #7c3aed; }
+    .rm-step.is-done .rm-node { background: #10b981; }
+
+    .rm-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .rm-title {
+      font-weight: 800;
+      font-size: 15.5px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rm-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 6px 0;
+    }
+    .rm-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1px solid var(--primary-border);
+      background: var(--surface);
+      color: var(--primary);
+      direction: ltr;
+      transition: all 0.15s;
+    }
+    .rm-chip:hover { background: var(--primary); color: #fff; }
+    .rm-chip.ass { border-color: var(--emerald-border); color: var(--emerald); }
+    .rm-chip.ass:hover { background: var(--emerald); color: #fff; }
+    .rm-chip.extra { border-color: var(--accent-border); color: var(--accent); }
+    .rm-chip.extra:hover { background: var(--accent); color: #fff; }
+    .rm-chip.strike {
+      border-color: var(--border-strong);
+      color: var(--text-muted);
+      text-decoration: line-through;
+      opacity: 0.72;
+      pointer-events: none;
+    }
+    .rm-arrow { color: var(--text-muted); font-weight: 900; font-size: 13px; }
+    .rm-desc { font-size: 13.5px; color: var(--text-muted); margin: 4px 0 0; }
+    .rm-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--text-muted);
+      user-select: none;
+    }
+    .rm-check-label input { width: 16px; height: 16px; accent-color: #10b981; cursor: pointer; }
+
     /* MCQ Quiz styling */
     .mcq-item {
       border: 1px solid var(--border);
@@ -940,6 +1078,9 @@
       #cheatsheet ul { font-size: 8.6pt !important; line-height: 1.45; }
       #cheatsheet pre { font-size: 7.5pt !important; line-height: 1.38; padding: 7px 9px; }
       #cheatsheet .callout { padding: 9px 12px !important; margin-top: 6px; }
+      .rm-check-label { display: none !important; }
+      .rm-step { padding: 8px 11px; margin-bottom: 7px; }
+      .rm-chip { padding: 2px 7px; font-size: 8.5pt; }
     }
   </style>
 </head>
@@ -1049,11 +1190,192 @@
 
         <!-- 16-HOUR ROADMAP -->
         <section class="card" id="roadmap">
-          <h3>⏱️ خريطة الإنقاذ في 16 ساعة (وتحليل امتحان السنة اللي فاتت)</h3>
+          <h3>🗺️ الـ Roadmap الكاملة لخطة المذاكرة (من الصفر لحد اللجنة في 16 ساعة)</h3>
           <p>
-            قبل ما تبدأ، اطمئن: مادة <strong>Computer Organization</strong> مسائلها بتتكرر بنفس النمط بالظبط!
-            بص على تحليل امتحان فاينال <strong>2024/2025 (60 درجة)</strong>:
+            دي خريطة الطريق بتاعتنا بالظبط — كل محاضرة وراها الـ <strong>Assignment</strong> بتاعها + الأسئلة الإضافية + الـ <strong>Labs</strong>.
+            اضغط على أي مربع عشان تنط للجزء بتاعه مباشرة، وعلّم ✅ على كل خطوة تخلصها عشان تشوف فاضلك قد إيه بالظبط!
           </p>
+
+          <div class="rm-summary">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <strong style="color:var(--primary); font-size:15px;">🧭 حالتك على الـ Roadmap:</strong>
+              <span class="tag tag-emerald" id="rmDoneCount">0 / 9 مراحل خلصت</span>
+              <span class="tag tag-amber" id="rmHoursLeft">⏱️ المتبقي: 16.0 ساعة</span>
+            </div>
+            <div style="font-size:13px; color:var(--text-muted); font-weight:700;">
+              القاعدة الذهبية: <span style="color:var(--rose);">Ass 4 + Ass 5 + Ass 6 + Ass 7 = 60/60 درجة في امتحان 2024/2025!</span>
+            </div>
+          </div>
+
+          <div class="rm-track" id="roadmapTrack">
+            <!-- Step 0 -->
+            <div class="rm-step is-cancelled" data-rm="mod0" data-hours="0.4">
+              <div class="rm-node">0</div>
+              <div class="rm-top">
+                <div class="rm-title">
+                  <span>المرحلة 0: الأساسيات السريعة من أول 3 محاضرات (الملغيين)</span>
+                  <span class="tag tag-amber">ملغي • 25 دقيقة بس</span>
+                </div>
+                <label class="rm-check-label no-print"><input type="checkbox" data-rm-sync="mod0" onchange="syncRoadmapCheck('mod0', this.checked)"> تم</label>
+              </div>
+              <div class="rm-flow">
+                <span class="rm-chip strike">Lec 1</span><span class="rm-arrow">←</span>
+                <span class="rm-chip strike">Lec 2</span><span class="rm-arrow">←</span>
+                <span class="rm-chip strike">Ass 1</span><span class="rm-arrow">←</span>
+                <span class="rm-chip strike">Lec 3</span><span class="rm-arrow">←</span>
+                <span class="rm-chip strike">Ass 2</span><span class="rm-arrow">←</span>
+                <a class="rm-chip" href="#mod0">⚡ ملخص الأساسيات فقط (Module 0)</a>
+              </div>
+              <div class="rm-desc">مش هتحفظهم! بس هتفهم منهم 4 حاجات لازمين للي بعدهم: <code>CPU/ALU/CU</code>، الـ 6 <code>Registers (PC, IR, MAR, MDR, AC)</code>، الـ <code>Fetch-Decode-Execute</code>، و <code>Powers of 2</code>.</div>
+            </div>
+
+            <!-- Step 1 -->
+            <div class="rm-step" data-rm="mod1" data-hours="1.6">
+              <div class="rm-node">1</div>
+              <div class="rm-top">
+                <div class="rm-title">
+                  <span>المرحلة 1: نظام الأرقام والـ 2's Complement والـ Overflow</span>
+                  <span class="tag tag-blue">1.5 ساعة • أساس الـ Flags</span>
+                </div>
+                <label class="rm-check-label no-print"><input type="checkbox" data-rm-sync="mod1" onchange="syncRoadmapCheck('mod1', this.checked)"> تم</label>
+              </div>
+              <div class="rm-flow">
+                <a class="rm-chip" href="#mod1">📘 Lec 4</a><span class="rm-arrow">←</span>
+                <a class="rm-chip ass" href="#ass3">📝 Ass 3 (5 Qs)</a><span class="rm-arrow">←</span>
+                <a class="rm-chip extra" href="#ass3">💪 +4 Extra</a>
+              </div>
+              <div class="rm-desc">Sign &amp; Magnitude, 1's/2's Complement، الجمع والطرح والـ Overflow في الـ Binary، والـ Sign Extension.</div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="rm-step is-hot" data-rm="mod2" data-hours="2.5">
+              <div class="rm-node">2</div>
+              <div class="rm-top">
+                <div class="rm-title">
+                  <span>المرحلة 2: Instruction Formats (3/2/1/0-Addr) والـ Flags</span>
+                  <span class="tag tag-rose">🔥 2.5 ساعة • 10 درجات (Q1)</span>
+                </div>
+                <label class="rm-check-label no-print"><input type="checkbox" data-rm-sync="mod2" onchange="syncRoadmapCheck('mod2', this.checked)"> تم</label>
+              </div>
+              <div class="rm-flow">
+                <a class="rm-chip" href="#mod2">📘 Lec 5</a><span class="rm-arrow">+</span>
+                <a class="rm-chip" href="#mod2">📘 Lec 6</a><span class="rm-arrow">←</span>
+                <a class="rm-chip ass" href="#ass4">📝 Ass 4 (7 Qs)</a><span class="rm-arrow">←</span>
+                <a class="rm-chip extra" href="#ass4">💪 +5 Extra</a><span class="rm-arrow">←</span>
+                <a class="rm-chip" href="#aluOut">🧪 ALU Flags Lab</a>
+              </div>
+              <div class="rm-desc">كتابة المعادلات على Accumulator / Stack / 2-Addr / 3-Addr / RISC + حساب <code>Carry, Zero, Negative, Overflow</code> (جم بالنص في Q1!).</div>
+            </div>
+
+            <!-- Checkpoint 1 -->
+            <div class="rm-step is-rev" data-hours="0.5">
+              <div class="rm-node">★</div>
+              <div class="rm-top">
+                <div class="rm-title">
+                  <span>محطة تثبيت النصف الأول + بريك 15 دقيقة ☕</span>
+                  <span class="tag tag-purple">30 دقيقة</span>
+                </div>
+              </div>
+              <div class="rm-flow">
+                <a class="rm-chip" href="#chk1">📌 Lec 7 — Revision Recap</a>
+              </div>
+              <div class="rm-desc">تجميع سريع لـ Lec 4–6 قبل ما ندخل في النصف الثاني اللي عليه 50 درجة من 60!</div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="rm-step is-hot" data-rm="mod3" data-hours="2.5">
+              <div class="rm-node">3</div>
+              <div class="rm-top">
+                <div class="rm-title">
+                  <span>المرحلة 3: Addressing Modes &amp; Stack (أضخم سؤال في الامتحان!)</span>
+                  <span class="tag tag-rose">🔥🔥 2.5 ساعة • 20 درجة (Q2!)</span>
+                </div>
+                <label class="rm-check-label no-print"><input type="checkbox" data-rm-sync="mod3" onchange="syncRoadmapCheck('mod3', this.checked)"> تم</label>
+              </div>
+              <div class="rm-flow">
+                <a class="rm-chip" href="#mod3">📘 Lec 8</a><span class="rm-arrow">←</span>
+                <a class="rm-chip ass" href="#ass5">📝 Ass 5 (7 Qs)</a><span class="rm-arrow">←</span>
+                <a class="rm-chip extra" href="#ass5">💪 +5 Extra</a><span class="rm-arrow">←</span>
+                <a class="rm-chip" href="#eaOut">🧪 EA Simulator</a>
+              </div>
+              <div class="rm-desc">حساب Effective Address لـ Indexed و <code>-(R)</code> و <code>(R)+</code> + مكان الـ Operand + تتبع الـ Stack (<code>PUSH/POP/ADD/SUB/MUL</code>).</div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="rm-step is-hot" data-rm="mod4" data-hours="3.0">
+              <div class="rm-node">4</div>
+              <div class="rm-top">
+                <div class="rm-title">
+                  <span>المرحلة 4: Basic Processing Unit (Single / Two / Three-Bus)</span>
+                  <span class="tag tag-rose">🔥 3 ساعات • 15 درجة (Q3)</span>
+                </div>
+                <label class="rm-check-label no-print"><input type="checkbox" data-rm-sync="mod4" onchange="syncRoadmapCheck('mod4', this.checked)"> تم</label>
+              </div>
+              <div class="rm-flow">
+                <a class="rm-chip" href="#mod4">📘 Lec 9</a><span class="rm-arrow">+</span>
+                <a class="rm-chip" href="#mod4">📘 Lec 10</a><span class="rm-arrow">←</span>
+                <a class="rm-chip ass" href="#ass6">📝 Ass 6 (13 Qs)</a><span class="rm-arrow">←</span>
+                <a class="rm-chip extra" href="#ass6">💪 +5 Extra</a><span class="rm-arrow">←</span>
+                <a class="rm-chip" href="#singleBusDiagramBox">🧪 Single-Bus Tracer</a>
+              </div>
+              <div class="rm-desc">كتابة Control Sequences لأوامر <code>Add #NUM, R1</code> و <code>Add NUM, R1</code> و <code>Add (NUM), R1</code> و <code>Add R1, R2</code> + الـ MCQs المؤكدة!</div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="rm-step is-hot" data-rm="mod5" data-hours="2.0">
+              <div class="rm-node">5</div>
+              <div class="rm-top">
+                <div class="rm-title">
+                  <span>المرحلة 5: Memory &amp; I/O Organization (أسهل 15 درجة!)</span>
+                  <span class="tag tag-rose">🔥 2 ساعة • 15 درجة (Q4)</span>
+                </div>
+                <label class="rm-check-label no-print"><input type="checkbox" data-rm-sync="mod5" onchange="syncRoadmapCheck('mod5', this.checked)"> تم</label>
+              </div>
+              <div class="rm-flow">
+                <a class="rm-chip" href="#mod5">📘 Lec 11</a><span class="rm-arrow">←</span>
+                <a class="rm-chip ass" href="#ass7">📝 Ass 7 (9 Qs)</a><span class="rm-arrow">←</span>
+                <a class="rm-chip extra" href="#ass7">💪 +5 Extra</a><span class="rm-arrow">←</span>
+                <a class="rm-chip" href="#endOut">🧪 Endianness Lab</a>
+              </div>
+              <div class="rm-desc">مسائل <code>Word/Byte Address Bits</code> + <code>Opcode/Max Memory</code> + <code>Big/Little-Endian</code> + <code>RAM/ROM/Cache/Virtual</code> + <code>Polling/Interrupt/DMA</code>.</div>
+            </div>
+
+            <!-- Step 6 -->
+            <div class="rm-step is-rev" data-rm="mod6" data-hours="1.5">
+              <div class="rm-node">6</div>
+              <div class="rm-top">
+                <div class="rm-title">
+                  <span>المرحلة 6: المراجعة النهائية والنظري واختبار الـ MCQ</span>
+                  <span class="tag tag-purple">1.5 ساعة</span>
+                </div>
+                <label class="rm-check-label no-print"><input type="checkbox" data-rm-sync="mod6" onchange="syncRoadmapCheck('mod6', this.checked)"> تم</label>
+              </div>
+              <div class="rm-flow">
+                <a class="rm-chip" href="#mod6">📘 Lec 12 Final Revision (7 Qs)</a><span class="rm-arrow">←</span>
+                <a class="rm-chip ass" href="#mcqQuiz">🎯 18 MCQ Self-Test</a>
+              </div>
+              <div class="rm-desc">الـ 7 أسئلة المقالية الرسمية في سلايد Lec 12 + جدول المقارنات السريعة + اختبار 18 MCQ بتصحيح فوري.</div>
+            </div>
+
+            <!-- Step 7 -->
+            <div class="rm-step" data-rm="mod7" data-hours="1.5">
+              <div class="rm-node">7</div>
+              <div class="rm-top">
+                <div class="rm-title">
+                  <span>المرحلة 7: محاكاة امتحان السنة اللي فاتت (60/60) + ورقة ليلة الامتحان</span>
+                  <span class="tag tag-emerald">🏆 2 ساعة • الفينيش</span>
+                </div>
+                <label class="rm-check-label no-print"><input type="checkbox" data-rm-sync="mod7" onchange="syncRoadmapCheck('mod7', this.checked)"> تم</label>
+              </div>
+              <div class="rm-flow">
+                <a class="rm-chip ass" href="#mod7">📄 Final Exam 2024/2025 (60 Marks)</a><span class="rm-arrow">←</span>
+                <a class="rm-chip extra" href="#cheatsheet">⚡ 1-Page Cheat Sheet</a>
+              </div>
+              <div class="rm-desc">اخفي كل الحلول، حل الامتحان كامل في ورقة خارجية، راجع أخطاءك، واقرأ ورقة الـ Cheat Sheet قبل النوم وقبل اللجنة!</div>
+            </div>
+          </div>
+
+          <h4 style="margin-top:18px;">📊 توزيع الدرجات من فاينال 2024/2025 + الجدول الزمني بالساعة</h4>
           <div class="callout success">
             <div class="callout-title">🔥 الاكتشاف الذهبي من امتحان السنة اللي فاتت (أ.م.د/ هشام أبو السعود محمد)</div>
             <ul style="margin: 6px 0 0; padding-right: 20px;">
@@ -4419,6 +4741,12 @@ MUX reg=Y | Switches | Complete signal=MFC</span></pre>
       updateProgressUI();
     }
 
+    function syncRoadmapCheck(modKey, checked) {
+      const target = document.querySelector(`input[data-check="${modKey}"]`);
+      if (target) target.checked = checked;
+      saveProgress();
+    }
+
     function updateProgressUI() {
       const checks = Array.from(document.querySelectorAll('input[data-check]'));
       const total = checks.length || 1;
@@ -4429,21 +4757,46 @@ MUX reg=Y | Switches | Complete signal=MFC</span></pre>
       if (txt) txt.textContent = `${done} / ${total} وحدات (${pct}%)`;
       if (fill) fill.style.width = `${pct}%`;
 
+      let hoursDone = 0;
+      const totalHours = 16.0;
       checks.forEach(c => {
-        const link = document.querySelector(`.nav-item a[data-mod="${c.dataset.check}"]`);
-        if (!link) return;
-        const pill = link.querySelector('.nav-pill');
-        if (pill) {
-          if (c.checked) {
-            if (!pill.dataset.orig) pill.dataset.orig = pill.textContent;
-            pill.textContent = '✓ تم';
-            pill.classList.add('done');
-          } else if (pill.dataset.orig) {
-            pill.textContent = pill.dataset.orig;
-            pill.classList.remove('done');
+        const key = c.dataset.check;
+        const link = document.querySelector(`.nav-item a[data-mod="${key}"]`);
+        if (link) {
+          const pill = link.querySelector('.nav-pill');
+          if (pill) {
+            if (c.checked) {
+              if (!pill.dataset.orig) pill.dataset.orig = pill.textContent;
+              pill.textContent = '✓ تم';
+              pill.classList.add('done');
+            } else if (pill.dataset.orig) {
+              pill.textContent = pill.dataset.orig;
+              pill.classList.remove('done');
+            }
           }
         }
+        // Sync Visual Roadmap cards & checkboxes
+        const rmCard = document.querySelector(`.rm-step[data-rm="${key}"]`);
+        const rmCb = document.querySelector(`input[data-rm-sync="${key}"]`);
+        if (rmCb) rmCb.checked = c.checked;
+        if (rmCard) {
+          rmCard.classList.toggle('is-done', c.checked);
+          const node = rmCard.querySelector('.rm-node');
+          if (node) {
+            if (!node.dataset.orig) node.dataset.orig = node.textContent;
+            node.textContent = c.checked ? '✓' : node.dataset.orig;
+          }
+          if (c.checked) hoursDone += parseFloat(rmCard.dataset.hours || '0');
+        }
       });
+
+      const rmDoneEl = document.getElementById('rmDoneCount');
+      const rmHrsEl = document.getElementById('rmHoursLeft');
+      if (rmDoneEl) rmDoneEl.textContent = `${done} / ${total} مراحل خلصت (${pct}%)`;
+      if (rmHrsEl) {
+        const left = Math.max(0, totalHours - hoursDone).toFixed(1);
+        rmHrsEl.textContent = done === total ? '🎉 جاهز للامتحان 100%!' : `⏱️ المتبقي تقريباً: ${left} ساعة`;
+      }
     }
 
     // Toggle all solutions
