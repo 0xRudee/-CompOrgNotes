@@ -3284,7 +3284,440 @@ DIV     → <span class="hi">4</span>           <span class="cm">(12 / 3 = 4 —
         </section>
 
 
-        <!-- SLOT:MODULE_5 -->
+                <!-- ==================== MODULE 5: LECTURE 11 + ASS 7 ==================== -->
+        <section class="module" id="mod5">
+          <div class="module-header exam-hot">
+            <div>
+              <div class="module-meta">
+                <span class="tag tag-rose">🔥 Module 5 • 15 درجة في امتحان 2024/2025 (Q4)</span>
+                <span class="tag tag-blue">Lecture 11</span>
+                <span class="tag tag-emerald">Assignment 7 (9 أسئلة) + 5 إضافي</span>
+                <span class="tag tag-teal">⏱️ 2 ساعة</span>
+              </div>
+              <h2>Lecture 11: Memory Organization, Endianness, Hierarchy &amp; I/O (Interrupts / DMA)</h2>
+              <p>أسهل 15 درجة مضمونين في الامتحان! شوية قوانين <code>log₂</code> وقوى الـ 2، مع Big/Little-Endian، ومقارنات الـ Memory و الـ I/O (Polling vs Interrupt vs DMA)!</p>
+            </div>
+            <label class="done-toggle">
+              <input type="checkbox" data-check="mod5" onchange="saveProgress()" />
+              خلصت Module 5
+            </label>
+          </div>
+
+          <div class="card">
+            <h3>1) قوانين حساب الـ Memory Address Bits و الـ Instruction Format (15 درجة مضمونة!)</h3>
+            <div class="formula-grid">
+              <div class="formula-box">
+                <div class="f-label">Byte-Addressable Memory Bits</div>
+                <div class="f-eq">Bits = log₂(Total Bytes)</div>
+                <div style="font-size:13px; margin-top:5px;">حوّل السعة لـ <code>2^N Bytes</code> → الإجابة = <code>N</code> bits!</div>
+              </div>
+              <div class="formula-box">
+                <div class="f-label">Word-Addressable Memory Bits 🔥</div>
+                <div class="f-eq">Words = Total Bytes / Word Size<br>Bits = log₂(Words)</div>
+                <div style="font-size:13px; margin-top:5px;">اقسم السعة بالبايت على حجم الـ Word بالبايت الأول!</div>
+              </div>
+              <div class="formula-box">
+                <div class="f-label">Opcode &amp; Address Bits 🔥</div>
+                <div class="f-eq">Opcode bits = ⌈log₂(Num Ops)⌉<br>Addr bits = WordBits − Opcode</div>
+                <div style="font-size:13px; margin-top:5px;">Max Memory = <code>2^(Addr bits)</code> words!</div>
+              </div>
+              <div class="formula-box">
+                <div class="f-label">Largest Unsigned in n-bit Word 🔥</div>
+                <div class="f-eq">Max Unsigned = 2^n − 1</div>
+                <div style="font-size:13px; margin-top:5px;">مثال 24-bit word ⇒ <code>2^24 − 1</code>.</div>
+              </div>
+            </div>
+
+            <div class="callout trick">
+              <div class="callout-title">⚡ جدول قوى الاتنين السريع (احفظه زي اسمك للامتحان!)</div>
+              <div class="ltr mono" style="font-size:13.5px; line-height:1.8;">
+                <strong>Units:</strong> 1 KB = 2¹⁰ B &nbsp;|&nbsp; 1 MB = 2²⁰ B &nbsp;|&nbsp; 1 GB = 2³⁰ B &nbsp;|&nbsp; 1 TB = 2⁴⁰ B<br>
+                <strong>Multipliers:</strong> 2=2¹, 4=2², 8=2³, 16=2⁴, 32=2⁵, 64=2⁶, 128=2⁷, 256=2⁸, 512=2⁹<br>
+                <strong>Quick Check:</strong> 157 operations → 2⁷=128 (مش كفاية!) → 2⁸=256 (كفاية!) ⇒ <strong>8 bits</strong>!
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>2) توصيل البروسيسور بالـ Main Memory (سؤال الرسم في Ass 7 Q2 و Lec 12 Q6!)</h3>
+            <div class="diagram-box">
+              <svg viewBox="0 0 680 195" width="640" height="185" xmlns="http://www.w3.org/2000/svg" dir="ltr">
+                <defs>
+                  <marker id="pm-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+                  </marker>
+                  <marker id="pm-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+                  </marker>
+                </defs>
+                <rect x="20" y="18" width="165" height="158" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+                <text x="102" y="42" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="14" fill="#1e3a8a">Processor</text>
+                <rect x="48" y="56" width="108" height="32" rx="6" fill="#fff" stroke="#2563eb" stroke-width="1.8"/>
+                <text x="102" y="77" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="13" fill="#1d4ed8">MAR</text>
+                <rect x="48" y="102" width="108" height="32" rx="6" fill="#fff" stroke="#0f766e" stroke-width="1.8"/>
+                <text x="102" y="123" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="13" fill="#0f766e">MDR</text>
+
+                <rect x="470" y="18" width="190" height="158" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+                <text x="565" y="44" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="14" fill="#115e59">Main Memory</text>
+                <text x="565" y="92" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12.5" fill="#0f172a">Up to 2^k addressable</text>
+                <text x="565" y="110" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12.5" fill="#0f172a">locations</text>
+                <text x="565" y="142" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#0f766e">Word length = n bits</text>
+
+                <!-- Address Bus (1-way!) -->
+                <line x1="156" y1="72" x2="466" y2="72" stroke="#1d4ed8" stroke-width="3" marker-end="url(#pm-a)"/>
+                <text x="312" y="62" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12" fill="#1d4ed8">k-bit Address Bus (Unidirectional →)</text>
+
+                <!-- Data Bus (2-way!) -->
+                <line x1="160" y1="118" x2="466" y2="118" stroke="#0f766e" stroke-width="3" marker-start="url(#pm-t)" marker-end="url(#pm-t)"/>
+                <text x="312" y="109" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12" fill="#0f766e">n-bit Data Bus (Bidirectional ↔)</text>
+
+                <!-- Control Lines (2-way!) -->
+                <line x1="190" y1="156" x2="466" y2="156" stroke="#b45309" stroke-width="2.5" marker-start="url(#pm-a)" marker-end="url(#pm-a)"/>
+                <text x="328" y="176" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11.5" fill="#b45309">Control Lines (R/W, MFC, etc.)</text>
+              </svg>
+              <div class="diagram-caption">شكل 5.1 — Connection between Processor &amp; Main Memory (احفظ اتجاه الأسهم للرسم في الامتحان!)</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>3) ترتيب البايتات: <span class="en">Big-Endian vs Little-Endian</span></h3>
+            <p>
+              في الـ <strong>Byte-Addressable Memory</strong>، كل Byte ليه عنوان (<code>0, 1, 2, 3, 4, ...</code>). ولو الـ Word طولها 32-bit (= 4 bytes)، عناوين الـ Words بتكون <code>0, 4, 8, ...</code>. طب نحط الـ 4 bytes جوا الـ Word بأي ترتيب؟
+            </p>
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>Big-Endian (الكبير في العنوان الأصغر)</h4>
+                <p style="font-size:14px; margin:0;">
+                  الـ <strong>Most Significant Byte (MSB — البايت الشمال)</strong> بيتحط في <strong>أقل Byte Address</strong> (<code>1000</code>).<br>
+                  يعني الكلمة بتتقرأ من اليمين للشمال زي ما هي متخزنة! مثلاً <code>0x12345678</code>: <code>1000→12, 1001→34, 1002→56, 1003→78</code>.
+                </p>
+              </div>
+              <div class="mini-card">
+                <h4>Little-Endian (الصغير في العنوان الأصغر)</h4>
+                <p style="font-size:14px; margin:0;">
+                  الـ <strong>Least Significant Byte (LSB — البايت اليمين)</strong> بيتحط في <strong>أقل Byte Address</strong> (<code>1000</code>).<br>
+                  يعني لو كتبت الكلمة كـ 32-bit hex (من MSB لـ LSB) بتعكس ترتيب الـ 4 bytes! فـ <code>0x12345678</code>: <code>1000→78, 1001→56, 1002→34, 1003→12</code>.
+                </p>
+              </div>
+            </div>
+
+            <!-- Interactive Lab 4: Endianness Visualizer -->
+            <div class="lab-box no-print">
+              <div class="lab-title">🧪 Interactive Lab: محاكي Big-Endian و Little-Endian (جرّب "Johnson" أو أي Hex!)</div>
+              <div class="lab-controls">
+                <label>ASCII Text: <input id="endText" type="text" value="Johnson" maxlength="8" style="width:120px;"></label>
+                <button class="btn btn-primary" onclick="runEndianText()">اعرض Bytes و Words</button>
+                <button class="btn" onclick="document.getElementById('endText').value='Johnson';runEndianText();">Ass 7 Q7/Q8 ("Johnson")</button>
+                <button class="btn" onclick="document.getElementById('endText').value='HELLO';runEndianText();">"HELLO"</button>
+                <button class="btn" onclick="document.getElementById('endText').value='CS222';runEndianText();">"CS222"</button>
+              </div>
+              <div class="lab-output" id="endOut"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>4) قياس سرعة الـ Memory، تصنيفها، الـ Hierarchy، و Cache vs Virtual Memory</h3>
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>Measures of Memory Speed</h4>
+                <ul style="margin:0; padding-right:18px; font-size:14px;">
+                  <li><strong>Memory Access Time:</strong> الوقت من بداية عملية قراءة/كتابة لحد ما تخلص.</li>
+                  <li><strong>Memory Cycle Time:</strong> أقل زمن فاصل مسموح بين بداية عمليتين memory ورا بعض (دايماً ≥ Access Time).</li>
+                </ul>
+                <h4 style="margin-top:12px;">Memory Classification</h4>
+                <ul style="margin:0; padding-right:18px; font-size:14px;">
+                  <li><strong>RAM (Volatile, Read/Write):</strong> <code>SRAM</code> (أسرع، للـ Cache) و <code>DRAM</code> (أرخص، للـ Main Memory — sync &amp; async).</li>
+                  <li><strong>ROM (Non-volatile, Read-only):</strong> <code>PROM</code>, <code>EPROM</code>, <code>EEPROM</code>.</li>
+                </ul>
+              </div>
+              <div class="diagram-box" style="margin:0;">
+                <svg viewBox="0 0 320 185" width="300" height="175" xmlns="http://www.w3.org/2000/svg" dir="ltr">
+                  <polygon points="160,12 118,62 202,62" fill="#38bdf8" stroke="#0284c7" stroke-width="1.8"/>
+                  <text x="160" y="50" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="11" fill="#0c4a6e">Registers</text>
+                  <polygon points="118,64 202,64 234,112 86,112" fill="#a3e635" stroke="#4d7c0f" stroke-width="1.8"/>
+                  <text x="160" y="93" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="12" fill="#1a2e05">Cache Memory</text>
+                  <polygon points="86,114 234,114 268,166 52,166" fill="#bae6fd" stroke="#0369a1" stroke-width="1.8"/>
+                  <text x="160" y="145" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="12" fill="#0c4a6e">Main Memory (RAM)</text>
+                  <text x="14" y="34" font-family="Cairo,sans-serif" font-weight="800" font-size="11" fill="#be123c">أغلى ↑</text>
+                  <text x="14" y="160" font-family="Cairo,sans-serif" font-weight="800" font-size="11" fill="#047857">أرخص ↓</text>
+                  <text x="262" y="34" font-family="Cairo,sans-serif" font-weight="800" font-size="11" fill="#1d4ed8">أسرع ↑</text>
+                  <text x="262" y="160" font-family="Cairo,sans-serif" font-weight="800" font-size="11" fill="#64748b">أبطأ ↓</text>
+                </svg>
+                <div class="diagram-caption">شكل 5.2 — Memory Hierarchy Pyramid</div>
+              </div>
+            </div>
+            <div class="callout info" style="margin-bottom:0;">
+              <div class="callout-title">⚡ Cache Memory vs Virtual Memory في سطرين</div>
+              • <strong>Cache Memory:</strong> معمولة لزيادة <strong>السرعة الفعلية (Effective Speed)</strong> — ذاكرة صغيرة وسريعة بين الـ CPU والـ Main Memory بتخزن نسخ من أكتر بيانات بتتكرر.<br>
+              • <strong>Virtual Memory:</strong> معمولة لزيادة <strong>الحجم الفعلي (Effective Size)</strong> — وحدة الـ <strong>MMU (Memory Management Unit)</strong> بترجم الـ Virtual Address إلى Physical Address، ولو البيانات مش في الـ RAM الـ OS بيجيبها من الـ Disk Storage!
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>5) تنظيم الإدخال والإخراج (<span class="en">I/O Organization: Polling vs Interrupts vs DMA</span>)</h3>
+            <p>
+              <strong>طريقتين لعنونة أجهزة الـ I/O:</strong>
+              (1) <strong>Memory-Mapped I/O:</strong> الـ I/O والـ Memory بيشاركوا نفس الـ Address Space، فأي أمر Memory عادي (<code>Move, Load</code>) يكلم الـ I/O (سوفتوير أبسط).
+              (2) <strong>Isolated / Separate Address Space I/O:</strong> أوامر مخصصة (<code>IN, OUT</code>) وخط Control يفرق هل العنوان لـ Memory ولا I/O.
+            </p>
+            <p><strong>ولأن أجهزة الـ I/O أبطأ بكتير من الـ CPU، بنستخدم 3 آليات للمزامنة (<span class="en">I/O Synchronization Mechanisms</span>):</strong></p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>الآلية</th><th>إزاي بتشتغل؟</th><th>دور الـ CPU</th><th>أفضل استخدام</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Program-Controlled I/O (Polling)</strong></td>
+                    <td>الـ CPU يلف في Loop يسأل الجهاز باستمرار: "جاهز؟ جاهز؟" (بيفحص Status Flag).</td>
+                    <td><strong>100% مشغول (Busy-waiting)</strong> — بيضيع وقت الـ CPU!</td>
+                    <td>أنظمة بسيطة جداً فقط.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Interrupt-Driven I/O</strong></td>
+                    <td>الـ CPU شغال في حاله، ولما الجهاز يجهز يبعت إشارة <strong>Interrupt</strong> على خط الـ <code>Interrupt-Request</code>! الـ CPU يحفظ عنوان الرجوع (<code>PC = i+1</code>) على الـ Stack وينفذ الـ <strong>ISR (Interrupt-Service Routine)</strong> ويرجع تاني.</td>
+                    <td>يتدخل بس لحظة وصول الـ Interrupt.</td>
+                    <td>أجهزة متوسطة/بطيئة زي Keyboard و Mouse.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Direct Memory Access (DMA)</strong> 🔥</td>
+                    <td>وحدة خاصة اسمها <strong>DMA Controller</strong> بتنقل Block كامل من البيانات <strong>مباشرة بين الـ I/O والـ Main Memory</strong> بدون مرور بالـ CPU! الـ CPU بس يديها 3 حاجات في البداية: <strong>(1) Starting Address</strong>، <strong>(2) Word Count</strong>، <strong>(3) Direction of Transfer</strong> — ولما تخلص تبعتله Interrupt!</td>
+                    <td><strong>أقل تدخل ممكن</strong> (في البداية والنهاية بس!).</td>
+                    <td>نقل الملفات الضخمة والأجهزة السريعة (Hard Disk, Network).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ASSIGNMENT 7 -->
+          <div class="assignment-section" id="ass7">
+            <div class="assignment-banner">
+              <h3>📝 Assignment 7 — Memory &amp; I/O Organization (All 9 Complete Solutions)</h3>
+              <span class="tag tag-rose">🔥 Q6 &amp; Q9 جم بالنص بـ 15 درجة في Final 2024/2025!</span>
+            </div>
+            <div class="assignment-body">
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-blue">Assignment 7 • Q1</span></div>
+                <div class="q-en">What is the difference between: a) Random Access Memory (RAM) and Read-Only Memory (ROM), &nbsp; b) Cache Memory and Virtual Memory.</div>
+                <details class="sol">
+                  <summary>الحل الرسمي المثالي (Assignment 7 • Q1)</summary>
+                  <div class="sol-body">
+                    <div class="exam-ans">
+                      <strong>a) RAM vs ROM:</strong><br>
+                      • <strong>RAM:</strong> Readable and writable, volatile (loses data on power off), used for general-purpose temporary storage (types: SRAM, DRAM).<br>
+                      • <strong>ROM:</strong> Readable only, permanent and non-volatile, used for special-purpose storage like firmware/boot instructions (types: PROM, EPROM, EEPROM).<br><br>
+                      <strong>b) Cache Memory vs Virtual Memory:</strong><br>
+                      • <strong>Cache Memory:</strong> Architectural solution to increase the <strong>effective speed</strong> of memory; a small, fast memory between CPU and Main Memory storing copies of frequently used data.<br>
+                      • <strong>Virtual Memory:</strong> Architectural solution to increase the <strong>effective size</strong> of memory; uses MMU to map virtual addresses to physical addresses and swaps blocks with secondary disk storage.
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-blue">Assignment 7 • Q2, Q3, Q4 (Essay — في Lec 12!)</span></div>
+                <div class="q-en">
+                  2) Explain with the help of diagram the connections between processor and main memory.<br>
+                  3) Explain the techniques used to measure the speed of memory.<br>
+                  4) Explain the three major mechanisms used to synchronize data transfers between I/O devices and the processor.
+                </div>
+                <details class="sol">
+                  <summary>الحل الرسمي المثالي (Assignment 7 • Q2, Q3, Q4)</summary>
+                  <div class="sol-body">
+                    <div class="exam-ans">
+                      <strong>Q2:</strong> Draw <strong>Figure 5.1</strong> above (Processor with MAR &amp; MDR connected to Memory of 2<sup>k</sup> locations × n-bit words via: (1) k-bit unidirectional Address Bus from MAR, (2) n-bit bidirectional Data Bus to/from MDR, (3) Control lines: R/W and MFC).<br><br>
+                      <strong>Q3:</strong> Two measures of memory speed:<br>
+                      • <strong>Memory Access Time:</strong> Time elapsed between initiation of an operation and its completion.<br>
+                      • <strong>Memory Cycle Time:</strong> Minimum time delay required between initiations of two successive memory operations.<br><br>
+                      <strong>Q4:</strong> Three I/O synchronization mechanisms:<br>
+                      1. <strong>Program-Controlled I/O (Polling):</strong> CPU repeatedly checks device status flag (wastes CPU time).<br>
+                      2. <strong>Interrupt-Driven I/O:</strong> Device sends an interrupt request when ready; CPU saves PC on stack and executes the Interrupt-Service Routine (ISR).<br>
+                      3. <strong>Direct Memory Access (DMA):</strong> DMA controller transfers blocks directly between high-speed I/O and main memory after CPU initializes starting address, word count, and direction; DMA signals completion via interrupt.
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-blue">Assignment 7 • Q5</span></div>
+                <div class="q-en">A computer has <code>2 GB</code> of memory. How many bits are needed to address any single <strong>byte</strong> in memory?</div>
+                <details class="sol">
+                  <summary>الحل الرسمي (Assignment 7 • Q5)</summary>
+                  <div class="sol-body">
+                    <div class="exam-ans mono">
+                      Memory size = 2 GB = 2¹ × 2³⁰ bytes = 2³¹ bytes.<br>
+                      Address bits required = log₂(2³¹) = <strong>31 bits</strong>.
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head">
+                  <span class="tag tag-blue">Assignment 7 • Q6</span>
+                  <span class="tag tag-rose">🔥 CAME VERBATIM IN FINAL 2024/2025 Q4(a) [5 Marks!]</span>
+                </div>
+                <div class="q-en">A computer has <code>4 GB</code> of memory. Each word in this computer is <code>16 bytes</code>. How many bits are needed to address any single <strong>word</strong> in memory?</div>
+                <details class="sol">
+                  <summary>الحل الرسمي (Assignment 7 • Q6 = Final Exam Q4a!)</summary>
+                  <div class="sol-body">
+                    <div class="exam-ans mono">
+                      Total memory = 4 GB = 2² × 2³⁰ = 2³² bytes.<br>
+                      Word size    = 16 bytes = 2⁴ bytes.<br>
+                      Total words  = 2³² / 2⁴ = 2²⁸ words.<br>
+                      Address bits = log₂(2²⁸) = <strong>28 bits</strong>.
+                    </div>
+                    <p style="font-size:14px; margin:0;"><strong>⚠️ انتبه للفخ:</strong> متكتبش 32! الـ 32 ده عشان تعنون Byte، لكن السؤال طلب <strong>Word</strong> (والـ Word = 16 byte = 2⁴)، فنطرح <code>32 − 4 = 28 bits</code>!</p>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-blue">Assignment 7 • Q7 &amp; Q8</span><span class="tag tag-purple">Big-Endian vs Little-Endian ("Johnson")</span></div>
+                <div class="q-en">
+                  Suppose ASCII hex codes for J, o, h, n, s are <code>4A, 6F, 68, 6E, 73</code> respectively. A byte-addressable memory is organized in 32-bit words. The name <strong>"Johnson"</strong> is stored in successive bytes starting at address <code>1000</code>. Show the contents of the two 32-bit memory words at locations <code>1000</code> and <code>1004</code> for:<br>
+                  <strong>Q7)</strong> Big-Endian scheme &nbsp;&nbsp; <strong>Q8)</strong> Little-Endian scheme.
+                </div>
+                <details class="sol">
+                  <summary>الحل الرسمي مع جدول التوضيح (Assignment 7 • Q7 &amp; Q8)</summary>
+                  <div class="sol-body">
+                    <p style="font-size:14px;">أول خطوة: رُص حروف <code>J-o-h-n-s-o-n</code> في الـ Bytes من <code>1000</code> لـ <code>1007</code> (نفس البايتات في الحالتين!):</p>
+                    <div class="table-wrap">
+                      <table class="ltr-table mono" style="font-size:13px;">
+                        <thead><tr><th>Byte Addr</th><th>1000</th><th>1001</th><th>1002</th><th>1003</th><th>1004</th><th>1005</th><th>1006</th><th>1007</th></tr></thead>
+                        <tbody><tr><td>Char / Hex</td><td>J (4A)</td><td>o (6F)</td><td>h (68)</td><td>n (6E)</td><td>s (73)</td><td>o (6F)</td><td>n (6E)</td><td>XX (unchanged)</td></tr></tbody>
+                      </table>
+                    </div>
+                    <div class="exam-ans mono">
+                      <strong>Q7 (Big-Endian — low addr on LEFT):</strong><br>
+                      Word 1000 = <strong>4A6F686E</strong> &nbsp; (1000 | 1001 | 1002 | 1003)<br>
+                      Word 1004 = <strong>736F6EXX</strong> &nbsp; (1004 | 1005 | 1006 | 1007)<br><br>
+                      <strong>Q8 (Little-Endian — low addr on RIGHT):</strong><br>
+                      Word 1000 = <strong>6E686F4A</strong> &nbsp; (1003 | 1002 | 1001 | 1000)<br>
+                      Word 1004 = <strong>XX6E6F73</strong> &nbsp; (1007 | 1006 | 1005 | 1004)
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head">
+                  <span class="tag tag-blue">Assignment 7 • Q9</span>
+                  <span class="tag tag-rose">🔥 CAME VERBATIM IN FINAL 2024/2025 Q4(b) [10 Marks!!]</span>
+                </div>
+                <div class="q-en">A digital computer has a memory unit with <code>24 bits per word</code>. The instruction set consists of <code>157 different operations</code>. All instructions have an operation code part (opcode) and an address part (allowing for only one address). Each instruction is stored in one word of memory.<br>
+                a) How many bits are needed for the opcode?<br>
+                b) How many bits are left for the address part of the instruction?<br>
+                c) What is the maximum allowable size for memory?<br>
+                d) What is the largest unsigned binary number that can be accommodated in one word of memory?</div>
+                <details class="sol">
+                  <summary>الحل الرسمي الكامل (Assignment 7 • Q9 = Final Exam Q4b — 10 Marks!)</summary>
+                  <div class="sol-body">
+                    <div class="exam-ans">
+                      <span class="exam-ans-label">Official Model Answer (10 درجات مضمونة في دقيقتين!)</span>
+                      <strong>a) Opcode bits:</strong> ⌈log₂(157)⌉ = <strong>8 bits</strong> &nbsp; (since 2⁷ = 128 &lt; 157 ≤ 2⁸ = 256).<br>
+                      <strong>b) Address bits left:</strong> 24 − 8 = <strong>16 bits</strong>.<br>
+                      <strong>c) Maximum allowable size for memory:</strong> <strong>2<sup>16</sup> words</strong> (= 65,536 words = 64K words).<br>
+                      <strong>d) Largest unsigned binary number in one word:</strong> <strong>2<sup>24</sup> − 1</strong> (= 16,777,215).
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+
+          <!-- EXTRA PRACTICE FOR ASS 7 -->
+          <div class="assignment-section extra">
+            <div class="assignment-banner">
+              <h3>💪 أسئلة إضافية بنفس أسلوب Assignment 7 (5 مسائل للتثبيت)</h3>
+              <span class="tag tag-teal">Extra Practice</span>
+            </div>
+            <div class="assignment-body">
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-teal">Extra 7.1</span><span class="tag tag-rose">توقع عالي جداً!</span></div>
+                <div class="q-en">A digital computer has a memory unit with <code>32 bits per word</code> and <code>200 different operations</code>. Each 1-address instruction fits in one word. Find:<br>
+                a) Opcode bits &nbsp; b) Address bits &nbsp; c) Maximum memory size (in words) &nbsp; d) Largest unsigned number in one word &nbsp; e) Largest positive 2's-complement signed number in one word.</div>
+                <details class="sol">
+                  <summary>اعرض الحل</summary>
+                  <div class="sol-body">
+                    <div class="exam-ans">
+                      a) 2⁷=128 &lt; 200 ≤ 2⁸=256 ⇒ <strong>8 bits</strong><br>
+                      b) 32 − 8 = <strong>24 bits</strong><br>
+                      c) <strong>2<sup>24</sup> words</strong> (= 16M words)<br>
+                      d) <strong>2<sup>32</sup> − 1</strong><br>
+                      e) <strong>2<sup>31</sup> − 1</strong> (لأن الـ MSB محجوزة للإشارة 0!)
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-teal">Extra 7.2</span></div>
+                <div class="q-en">A computer has <code>8 GB</code> of memory with a word size of <code>32 bytes</code>. How many bits are needed to address (a) any single byte, and (b) any single word?</div>
+                <details class="sol">
+                  <summary>اعرض الحل</summary>
+                  <div class="sol-body">
+                    <div class="exam-ans mono">
+                      8 GB = 2³ × 2³⁰ = 2³³ bytes.<br>
+                      a) Byte address bits = log₂(2³³) = <strong>33 bits</strong>.<br>
+                      b) Words = 2³³ / 2⁵ = 2²⁸ words → Word address bits = <strong>28 bits</strong>.
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-teal">Extra 7.3</span></div>
+                <div class="q-en">Show how the 32-bit hex word <code>0x12345678</code> is stored at byte addresses <code>1000..1003</code> under Big-Endian and Little-Endian assignments.</div>
+                <details class="sol">
+                  <summary>اعرض الحل</summary>
+                  <div class="sol-body">
+                    <div class="table-wrap">
+                      <table class="ltr-table mono">
+                        <thead><tr><th>Byte Address</th><th>1000</th><th>1001</th><th>1002</th><th>1003</th></tr></thead>
+                        <tbody>
+                          <tr><td>Big-Endian (MSB at 1000)</td><td><strong>12</strong></td><td>34</td><td>56</td><td>78</td></tr>
+                          <tr><td>Little-Endian (LSB at 1000)</td><td><strong>78</strong></td><td>56</td><td>34</td><td>12</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-teal">Extra 7.4</span></div>
+                <div class="q-en">ASCII codes: <code>H=48, E=45, L=4C, O=4F</code>. Store <strong>"HELLO"</strong> starting at byte address <code>2000</code> in a 32-bit word memory. Write the hex contents of words <code>2000</code> and <code>2004</code> for Big-Endian and Little-Endian.</div>
+                <details class="sol">
+                  <summary>اعرض الحل</summary>
+                  <div class="sol-body">
+                    <div class="exam-ans mono">
+                      Bytes: 2000=48(H), 2001=45(E), 2002=4C(L), 2003=4C(L), 2004=4F(O), 2005..2007=XX.<br>
+                      • Big-Endian:    Word 2000 = <strong>48454C4C</strong>,  Word 2004 = <strong>4FXXXXXX</strong><br>
+                      • Little-Endian: Word 2000 = <strong>4C4C4548</strong>,  Word 2004 = <strong>XXXXXX4F</strong>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-teal">Extra 7.5</span></div>
+                <div class="q-en">Compare Memory-Mapped I/O vs Isolated I/O, and list the three pieces of information the processor must provide to initiate a DMA transfer.</div>
+                <details class="sol">
+                  <summary>اعرض الحل</summary>
+                  <div class="sol-body">
+                    <div class="exam-ans">
+                      • <strong>Memory-Mapped I/O:</strong> I/O and memory share the same address space; standard memory instructions (Load/Store/Move) access I/O → simpler software.<br>
+                      • <strong>Isolated (Separate) I/O:</strong> Separate address spaces using special I/O instructions (IN/OUT) and a control signal distinguishing memory vs I/O.<br>
+                      • <strong>3 DMA Initialization Parameters:</strong> (1) Starting memory address, (2) Number of words in the block (word count), (3) Direction of transfer (I/O → Memory or Memory → I/O).
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </section>
+
 
         <!-- SLOT:MODULE_6_7 -->
 
@@ -3673,7 +4106,53 @@ Result:  <span class="${C ? 'err' : 'cm'}">${C}</span> <span class="hi">${resStr
         <div>${listHtml}</div>
       `;
     }
+    
+    // === Lab 4: Big-Endian & Little-Endian Visualizer ===
+    function runEndianText() {
+      const inp = document.getElementById('endText');
+      const out = document.getElementById('endOut');
+      if (!inp || !out) return;
+      const txt = inp.value.slice(0, 8);
+      const bytes = [];
+      for (let i = 0; i < 8; i++) {
+        if (i < txt.length) {
+          const code = txt.charCodeAt(i).toString(16).toUpperCase().padStart(2, '0');
+          bytes.push({ addr: 1000 + i, ch: txt[i], hex: code });
+        } else {
+          bytes.push({ addr: 1000 + i, ch: '—', hex: 'XX' });
+        }
+      }
+      const w1Big = bytes.slice(0, 4).map(b => b.hex).join('');
+      const w2Big = bytes.slice(4, 8).map(b => b.hex).join('');
+      const w1Lit = bytes.slice(0, 4).reverse().map(b => b.hex).join('');
+      const w2Lit = bytes.slice(4, 8).reverse().map(b => b.hex).join('');
+
+      out.innerHTML = `
+        <div class="table-wrap" style="margin:0 0 10px;">
+          <table class="ltr-table mono" style="font-size:13px;">
+            <thead><tr><th>Byte Addr</th>${bytes.map(b => `<th>${b.addr}</th>`).join('')}</tr></thead>
+            <tbody>
+              <tr><td><strong>Char</strong></td>${bytes.map(b => `<td>${b.ch}</td>`).join('')}</tr>
+              <tr><td><strong>ASCII Hex</strong></td>${bytes.map(b => `<td><strong>${b.hex}</strong></td>`).join('')}</tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-2" style="margin:0;">
+          <div class="mini-card ltr mono" style="font-size:13.5px;">
+            <strong style="color:var(--primary);">Big-Endian (1000 → 1003):</strong><br>
+            Word 1000 = <strong>${w1Big}</strong><br>
+            Word 1004 = <strong>${w2Big}</strong>
+          </div>
+          <div class="mini-card ltr mono" style="font-size:13.5px;">
+            <strong style="color:var(--accent);">Little-Endian (1003 → 1000):</strong><br>
+            Word 1000 = <strong>${w1Lit}</strong><br>
+            Word 1004 = <strong>${w2Lit}</strong>
+          </div>
+        </div>
+      `;
+    }
     /* SLOT:LAB_SCRIPTS */
+
 
 
 
@@ -3681,7 +4160,7 @@ Result:  <span class="${C ? 'err' : 'cm'}">${C}</span> <span class="hi">${resStr
     initTheme();
     window.addEventListener('DOMContentLoaded', () => {
       loadProgress();
-      runAluLab(); runEaLab(); renderSbTrace(); /* SLOT:INIT_LABS */
+      runAluLab(); runEaLab(); renderSbTrace(); runEndianText(); /* SLOT:INIT_LABS */
     });
   </script>
 </body>
