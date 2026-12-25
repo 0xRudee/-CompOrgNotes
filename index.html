@@ -1455,7 +1455,7 @@
 
         <li class="nav-group">المراجعة النهائية والامتحان</li>
         <li class="nav-item"><a href="#mod6" data-mod="mod6" onclick="goToSection('mod6'); return false;">6. Lec 12 + بنك النظري + Quiz <span class="nav-pill">1.5 س</span></a></li>
-        <li class="nav-item"><a href="#mod7" data-mod="mod7" onclick="goToSection('mod7'); return false;">7. امتحان 2024/2025 (60 درجة) <span class="nav-pill hot">60/60</span></a></li>
+        <li class="nav-item"><a href="#mod7" data-mod="mod7" onclick="goToSection('mod7'); return false;">7. امتحانات 24/25 + 25/26 <span class="nav-pill hot">امتحانين!</span></a></li>
         <li class="nav-item"><a href="#cheatsheet" data-mod="cheatsheet" onclick="goToSection('cheatsheet'); return false;">⚡ ورقة ليلة الامتحان (Cheat Sheet) <span class="nav-pill">ملخص</span></a></li>
       </ul>
 
@@ -1496,7 +1496,7 @@
           <div class="hero-badges">
             <span class="hero-badge">🎓 CS 222 — Computer Organization</span>
             <span class="hero-badge">⏱️ خطة الإنقاذ في 16 ساعة</span>
-            <span class="hero-badge">🔥 شاملة كل الـ Assignments + أسئلة إضافية + امتحان 2024/2025</span>
+            <span class="hero-badge">🔥 شاملة كل الـ Assignments + أسئلة إضافية + امتحانات 24/25 &amp; 25/26</span>
           </div>
           <h1>المذكرة الشاملة لمادة Computer Organization</h1>
           <p>
@@ -1560,9 +1560,9 @@
               <div class="ass-hub-stat"><span>9 رسمي + 5 إضافي</span><span data-hub-stat="ass7">0/9</span></div>
             </a>
             <a class="ass-hub-card hot" href="#mod7" onclick="goToSection('mod7'); return false;" style="background:var(--rose-soft);">
-              <div class="ass-hub-top"><span class="ass-hub-title">Final Exam 2024/25</span><span class="tag tag-rose">60 Marks</span></div>
-              <div class="ass-hub-sub">امتحان السنة اللي فاتت بالكامل (محاكاة)</div>
-              <div class="ass-hub-stat"><span>4 أسئلة رئيسية</span><span data-hub-stat="mod7">0/4</span></div>
+              <div class="ass-hub-top"><span class="ass-hub-title">Final Exams 24/25 + 25/26</span><span class="tag tag-rose">امتحانين</span></div>
+              <div class="ass-hub-sub">امتحان 2024/25 + امتحان الصيفي 2025/26 بالكامل</div>
+              <div class="ass-hub-stat"><span>6 أسئلة رئيسية (120 درجة)</span><span data-hub-stat="mod7">0/6</span></div>
             </a>
           </div>
         </section>
@@ -5465,25 +5465,155 @@ DIV     → <span class="hi">4</span>           <span class="cm">(12 / 3 = 4 —
           </div>
         </section>
 
-        <!-- ==================== MODULE 7: LAST YEAR FINAL EXAM 2024/2025 ==================== -->
+        <!-- ==================== MODULE 7: PAST FINAL EXAMS (2024/2025 + SUMMER 2025/2026) ==================== -->
         <section class="module view-pane" id="mod7" data-pane="mod7">
           <div class="module-header exam-hot">
             <div>
               <div class="module-meta">
-                <span class="tag tag-rose">🔥 Module 7 • امتحان الفاينال الحقيقي (2024/2025)</span>
-                <span class="tag tag-emerald">60 Marks • 2 Hours • 4 Questions</span>
+                <span class="tag tag-rose">🔥 Module 7 • امتحانات الفاينال الحقيقية (2024/2025 + Summer 2025/2026)</span>
+                <span class="tag tag-emerald">امتحانين كاملين • 60 Marks لكل امتحان</span>
                 <span class="tag tag-teal">⏱️ محاكاة كاملة قبل اللجنة</span>
               </div>
-              <h2>امتحان السنة اللي فاتت بالكامل (Final Exam 2024/2025 — CS 222)</h2>
-              <p>اضغط فوق على <strong>"🙈 إخفاء الحلول"</strong> وهات ورقة وقلم وحل الامتحان ده لوحدك — وبعدها افتح كل حل وصحّح لنفسك من 60!</p>
+              <h2>امتحانات السنين اللي فاتت بالكامل (Final 2024/2025 + Summer 2025/2026)</h2>
+              <p>اضغط فوق على <strong>"🙈 إخفاء الحلول"</strong> وهات ورقة وقلم وحل الامتحانين لوحدك — ولاحظ إن <strong>Assignment 4 (Q3 + Q4)</strong> اتكرروا بالنص في الامتحانين الاتنين!</p>
             </div>
             <label class="done-toggle">
               <input type="checkbox" data-check="mod7" onchange="saveProgress()" />
-              حليت الامتحان كامل!
+              حليت الامتحانين كاملين!
             </label>
           </div>
 
-          <div class="assignment-section past-exam">
+          <div class="callout trick">
+            <div class="callout-title">🔥 إثبات عملي من امتحان الصيفي 2025/2026 (18/8/2026)!</div>
+            <ul style="margin:6px 0 0; padding-right:18px; font-size:14px;">
+              <li>سؤال الـ <strong>Single-Accumulator (<code>A×B + C×D</code>)</strong> وسؤال الـ <strong>8-bit Flags (<code>00000010 + 00000011</code>)</strong> اتكرروا <strong>بالنص</strong> في <strong>Final 2024/2025</strong> وفي <strong>Summer 2025/2026</strong>!</li>
+              <li>وسؤال <strong><code>y = x² + 2x + 3</code></strong> جه بالنص من <strong>Assignment 4 Q1</strong>!</li>
+              <li><strong>ملحوظة عن Q1 في امتحان الصيفي 2025/2026:</strong> الترم الصيفي كان منهجه من Lec 1–6، فـ Q1 جه من Lec 2–3 (الملغيين عندنا في الترم الأول)، حطيناهولك كامل بالحل الرسمي من باب الإلمام، لكن ركّز أكتر على <strong>Q2</strong> + امتحان <strong>2024/2025</strong> بالكامل!</li>
+            </ul>
+          </div>
+
+          <!-- SUMMER TERM 2025/2026 EXAM -->
+          <div class="assignment-section past-exam" id="exam2526">
+            <div class="assignment-banner">
+              <h3>📄 Final Exam — Summer Term 2025/2026 (18/8/2026) • Higher Institute of CS &amp; IS</h3>
+              <span class="tag tag-rose">Total: 60 Marks • 2 Questions • Time: 2 Hrs</span>
+            </div>
+            <div class="assignment-body">
+
+              <!-- 25/26 EXAM Q1 -->
+              <div class="q-card">
+                <div class="q-head">
+                  <span class="tag tag-amber">Summer 25/26 • Question (1) • [30 Marks]</span>
+                  <span class="tag tag-blue">المصدر: Lec 2 &amp; 3 / Ass 1 &amp; 2 (ملغي في الترم العادي — للاطلاع)</span>
+                </div>
+                <div class="q-en">
+                  <strong>a)</strong> List the steps needed to execute the machine instruction: <code>Add R1, R2, R3</code> in terms of transfer between the components of processor and some control commands. Assume that the address of the memory-location containing this instruction initially in the PC.<br><br>
+                  <strong>b)</strong> Give a short sequence of machine instructions for the task "Add the contents of memory-location A to those of location B, and place the result in location C". Instructions: <code>Load LOCA, Ri</code>, <code>Add Ri, Ri-1</code>, and <code>Store Ri, LOCA</code> are the only instructions available to transfer data between memory and the general purpose registers. Do not change contents of either location A or B.<br><br>
+                  <strong>c)</strong> For the following processor obtain the performance:<br>
+                  • Clock rate = <code>800 MHz</code><br>
+                  • No. of instructions executed = <code>1000</code><br>
+                  • Average no. of steps needed / machine instruction = <code>20</code>
+                </div>
+                <details class="sol">
+                  <summary>الحل النموذجي الرسمي لـ Summer 25/26 — Question (1) [30 Marks]</summary>
+                  <div class="sol-body">
+                    <div class="exam-ans">
+                      <span class="exam-ans-label">Part (a) — Steps to execute Add R1, R2, R3 (Lec 2 &amp; Lec 7 Model Answer)</span>
+                      1. Transfer the contents of register <code>PC</code> to register <code>MAR</code>.<br>
+                      2. Issue a <code>Read</code> command to memory, and wait until it has transferred the requested word into register <code>MDR</code>.<br>
+                      3. Transfer the instruction from <code>MDR</code> into <code>IR</code> and decode it.<br>
+                      4. Transfer contents of <code>R1</code> and <code>R2</code> to the <code>ALU</code>.<br>
+                      5. Perform addition of two operands in the <code>ALU</code> and transfer the result into <code>R3</code>.<br>
+                      6. Transfer contents of <code>PC</code> to <code>ALU</code>.<br>
+                      7. Add <code>1</code> to operand in <code>ALU</code> and transfer the incremented address to <code>PC</code>.
+                    </div>
+                    <div class="grid-2">
+<pre><span class="kw">Part (b) — C ← [A] + [B] (Ass 1 Q4a):</span>
+Load  A, R0      <span class="cm">; R0 ← [A]</span>
+Load  B, R1      <span class="cm">; R1 ← [B]</span>
+Add   R0, R1     <span class="cm">; R1 ← [R0] + [R1]</span>
+Store R1, C      <span class="cm">; C  ← [R1]</span>
+<span class="cm">(في سلايد Lec 2 الناتج في R0 فآخر سطر Store R0, C)</span></pre>
+<pre><span class="kw">Part (c) — Processor Performance (Lec 3):</span>
+R = 800 MHz = 800 × 10⁶ cycles/sec
+N = 1000 instructions
+S = 20 steps/instruction
+
+T = (N × S) / R
+  = (1000 × 20) / (800 × 10⁶)
+  = 20,000 / 800,000,000
+  = <span class="hi">25 × 10⁻⁶ sec = 25 µsec</span></pre>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <!-- 25/26 EXAM Q2 -->
+              <div class="q-card">
+                <div class="q-head">
+                  <span class="tag tag-rose">Summer 25/26 • Question (2) • [30 Marks] 🔥🔥🔥</span>
+                  <span class="tag tag-blue">المصدر: Assignment 4 (Q4 + Q1 + Q3) بالنص! (مقرر علينا!)</span>
+                </div>
+                <div class="q-en">
+                  <strong>a)</strong> If the last operation performed on a computer with an 8-bit word was an addition in which the two operands were <code>00000010</code> and <code>00000011</code>, what would be the value of the following flags? • Carry &nbsp; • Zero &nbsp; • Overflow<br><br>
+                  <strong>b)</strong> Write a sequence of instructions that will compute the value of <code>y = x² + 2x + 3</code> for a given <code>x</code> using:<br>
+                  1) three-address instructions &nbsp;&nbsp; 2) two-address instructions &nbsp;&nbsp; 3) one-address instructions<br><br>
+                  <strong>c)</strong> Write a program that evaluates the expression <code>(A×B) + (C×D)</code> in a single-accumulator processor. Assume that the processor has Load, Store, Multiply, and Add instructions and that all the values fit in the accumulator.
+                </div>
+                <details class="sol">
+                  <summary>الحل النموذجي الرسمي لـ Summer 25/26 — Question (2) [30 Marks]</summary>
+                  <div class="sol-body">
+                    <div class="grid-2">
+<pre><span class="kw">Part (a) — 8-bit Addition Flags (Ass 4 Q4):</span>
+    00000010  (+2)
+  + 00000011  (+3)
+  ----------
+    00000101  (+5)
+
+<span class="hi">• Carry    = 0</span>  (no carry-out from MSB)
+<span class="hi">• Zero     = 0</span>  (result ≠ 0)
+<span class="hi">• Overflow = 0</span>  (pos + pos = pos; sign unchanged)</pre>
+<pre><span class="kw">Part (c) — (A×B) + (C×D) Accumulator (Ass 4 Q3):</span>
+Load     A           <span class="cm">; AC ← M[A]</span>
+Multiply B           <span class="cm">; AC ← A × B</span>
+Store    RESULT      <span class="cm">; M[RESULT] ← A × B</span>
+Load     C           <span class="cm">; AC ← M[C]</span>
+Multiply D           <span class="cm">; AC ← C × D</span>
+Add      RESULT      <span class="cm">; AC ← (C×D) + (A×B)</span>
+Store    RESULT      <span class="cm">; M[RESULT] ← Final Answer</span></pre>
+                    </div>
+                    <h4 style="margin:10px 0 6px; font-size:14.5px; color:var(--primary);">Part (b) — <code>y = x² + 2x + 3</code> (Assignment 4 Q1 Official Model Answer):</h4>
+                    <div class="grid-3">
+<pre><span class="kw">1) Three-Address:</span>
+Mult z, x, x    <span class="cm">; z ← x²</span>
+Mult y, 2, x    <span class="cm">; y ← 2x</span>
+Add  y, y, z    <span class="cm">; y ← x² + 2x</span>
+Add  y, y, 3    <span class="cm">; y ← x² + 2x + 3</span></pre>
+<pre><span class="kw">2) Two-Address:</span>
+Move z, x       <span class="cm">; z ← x</span>
+Mult z, x       <span class="cm">; z ← x²</span>
+Move y, 3       <span class="cm">; y ← 3</span>
+Add  y, z       <span class="cm">; y ← x² + 3</span>
+Move z, x       <span class="cm">; z ← x</span>
+Mult z, 2       <span class="cm">; z ← 2x</span>
+Add  y, z       <span class="cm">; y ← x² + 2x + 3</span></pre>
+<pre><span class="kw">3) One-Address (AC):</span>
+Load  x         <span class="cm">; (or Move x)</span>
+Mult  x         <span class="cm">; AC ← x²</span>
+Store z         <span class="cm">; z ← x²</span>
+Load  x
+Mult  2         <span class="cm">; AC ← 2x</span>
+Add   z         <span class="cm">; AC ← x² + 2x</span>
+Add   3         <span class="cm">; AC ← x² + 2x + 3</span>
+Store y         <span class="cm">; y ← AC</span></pre>
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+
+          <div class="assignment-section past-exam" id="exam2425">
             <div class="assignment-banner">
               <h3>📄 Final Exam 2024/2025 (29/12/2024) — Higher Institute of CS &amp; IS (Fifth Settlement)</h3>
               <span class="tag tag-rose">Total: 60 Marks • 100% من Assignments 4, 5, 6, 7</span>
@@ -6230,7 +6360,7 @@ Result:  <span class="${C ? 'err' : 'cm'}">${C}</span> <span class="hi">${resStr
       { id: 'mod4', label: '4. Lec 9–10 + Assignment 6 🔥' },
       { id: 'mod5', label: '5. Lec 11 + Assignment 7 🔥' },
       { id: 'mod6', label: '6. Lec 12 + النظري + Quiz' },
-      { id: 'mod7', label: '7. امتحان 2024/2025 (60 درجة)' },
+      { id: 'mod7', label: '7. امتحانات 24/25 + 25/26 (امتحانين!)' },
       { id: 'cheatsheet', label: '⚡ ورقة ليلة الامتحان' }
     ];
 
