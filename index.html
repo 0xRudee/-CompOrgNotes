@@ -1324,7 +1324,890 @@
           </div>
         </section>
 
-        <!-- SLOT:MODULE_1_2 -->
+                <!-- ==================== MODULE 1: LECTURE 4 + ASS 3 ==================== -->
+        <section class="module" id="mod1">
+          <div class="module-header">
+            <div>
+              <div class="module-meta">
+                <span class="tag tag-blue">Module 1 • Lecture 4</span>
+                <span class="tag tag-emerald">Assignment 3 + 4 أسئلة إضافية</span>
+                <span class="tag tag-teal">⏱️ 1.5 ساعة</span>
+              </div>
+              <h2>Lecture 4: Number Representation, 2's Complement, Overflow &amp; Memory</h2>
+              <p>الأساس الرياضي لكل مسائل الـ Binary و الـ Flags (Carry / Zero / Overflow) اللي بتيجي في السؤال الأول في الفاينال.</p>
+            </div>
+            <label class="done-toggle">
+              <input type="checkbox" data-check="mod1" onchange="saveProgress()" />
+              خلصت Module 1
+            </label>
+          </div>
+
+          <div class="card">
+            <h3>1) إزاي الكمبيوتر بيمثّل الأرقام السالبة؟ (<span class="en">Signed Integer Representations</span>)</h3>
+            <p>
+              لو عندك رقم <strong>Unsigned</strong> من <code>n</code> bits (موجب بس)، المدى بتاعه من <code>0</code> لحد <code>2^n − 1</code>.
+              لكن عشان نمثّل أرقام <strong>موجبة وسالبة (Signed)</strong> في <code>n</code> bits، آخر bit على الشمال (<strong>MSB — Most Significant Bit</strong>) بتبقى <strong>Sign Bit</strong>:
+              <code>0</code> معناها موجب (+)، و <code>1</code> معناها سالب (−). وعندنا 3 طرق:
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الطريقة</th>
+                    <th>إزاي تجيب الرقم السالب؟</th>
+                    <th>المدى (<span class="en">Range for n bits</span>)</th>
+                    <th>عدد أشكال الصفر</th>
+                    <th>مثال <span class="en">(−5 in 4-bit)</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong class="en">Sign &amp; Magnitude</strong></td>
+                    <td>سيب باقي الـ bits زي ما هي وغيّر الـ MSB من <code>0</code> لـ <code>1</code> بس.</td>
+                    <td class="mono">−(2^(n−1) − 1) .. +(2^(n−1) − 1)</td>
+                    <td>اتنين (<span class="mono">+0 = 0000, −0 = 1000</span>)</td>
+                    <td class="mono">+5 = 0101 → −5 = <strong>1101</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong class="en">1's Complement</strong></td>
+                    <td>اقلب كل الـ bits (<span class="mono">0→1, 1→0</span>).</td>
+                    <td class="mono">−(2^(n−1) − 1) .. +(2^(n−1) − 1)</td>
+                    <td>اتنين (<span class="mono">+0 = 0000, −0 = 1111</span>)</td>
+                    <td class="mono">+5 = 0101 → −5 = <strong>1010</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong class="en">2's Complement</strong> ⭐</td>
+                    <td>اقلب كل الـ bits <strong>وازوّد 1</strong> (أو: امشي من اليمين، سيب كل الأصفار لحد أول <code>1</code>، واقلب كل اللي بعده!).</td>
+                    <td class="mono"><strong>−2^(n−1) .. +(2^(n−1) − 1)</strong></td>
+                    <td>واحد فقط (<span class="mono">0000</span>) ✅</td>
+                    <td class="mono">+5 = 0101 → 1010 + 1 = <strong>1011</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout trick">
+              <div class="callout-title">⚡ تريكة الـ 2's Complement السريعة في الامتحان (في ثانيتين!)</div>
+              بدل ما تقلب وتجمع 1 وتغلط في الـ Carry: <strong>ابدأ من اليمين (LSB)</strong>، انقل الأرقام زي ما هي لحد ما تقابل <strong>أول <code>1</code></strong> (انقله هو كمان زي ما هو)، وبعدها <strong>اقلب كل الـ bits اللي على شماله!</strong><br>
+              مثال: <code>+10 = 0001010</code> → من اليمين: <code>0</code> ينزل، أول <code>1</code> ينزل، واقلب الباقي <code>00010 → 11101</code> ⇒ <code>−10 = 1110110</code>!
+            </div>
+
+            <h4>ليه كل الكمبيوترات بتستخدم 2's Complement؟</h4>
+            <ul>
+              <li>ليها <strong>تمثيل واحد بس للصفر</strong> (<code>0000...0</code>).</li>
+              <li>عملية <strong>الجمع والطرح بتتعمل بنفس دايرة الـ Adder</strong>! عشان تطرح <code>X − Y</code>، الـ ALU بتجيب <code>2's complement(Y)</code> وتجمعه على <code>X</code>، وأي <strong>Carry-out</strong> زيادة بعد الـ MSB بنرميه من الناتج المخزّن (بس بنسجله في الـ Carry Flag!).</li>
+              <li>بتدي رقم سالب زيادة (مثلاً في 4-bit من <code>−8</code> لـ <code>+7</code>، وفي 5-bit من <code>−16</code> لـ <code>+15</code>، وفي 8-bit من <code>−128</code> لـ <code>+127</code>).</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>2) قاعدة الـ Overflow والـ Sign Extension (مهمة جداً!)</h3>
+            <p>إمتى يحصل <strong>Signed Overflow (V = 1)</strong>؟ لما الناتج الحقيقي يطلع <strong>برّه المدى المسموح</strong> لعدد الـ bits! وبنعرفها من الـ Binary على طول بالقاعدة الذهبية:</p>
+            <div class="grid-2">
+              <div class="callout trap" style="margin:0;">
+                <div class="callout-title">🚨 متى يحدث Overflow؟ (4 حالات)</div>
+                <ul style="margin:6px 0 0; padding-right:18px; font-size:14.5px;">
+                  <li>في الجمع: <strong>موجب + موجب = سالب</strong> (<span class="mono">MSB: 0 + 0 → 1</span>)</li>
+                  <li>في الجمع: <strong>سالب + سالب = موجب</strong> (<span class="mono">MSB: 1 + 1 → 0</span>)</li>
+                  <li>في الطرح (<code>A − B</code>): <strong>موجب − سالب = سالب</strong></li>
+                  <li>في الطرح (<code>A − B</code>): <strong>سالب − موجب = موجب</strong></li>
+                </ul>
+              </div>
+              <div class="callout success" style="margin:0;">
+                <div class="callout-title">✅ متى يستحيل حدوث Overflow؟</div>
+                <ul style="margin:6px 0 0; padding-right:18px; font-size:14.5px;">
+                  <li>في الجمع: لو بتجمع <strong>موجب + سالب</strong> ⇒ <strong>مستحيل Overflow</strong> (<code>V = 0</code> دايماً!).</li>
+                  <li>في الطرح: لو الإشارتين <strong>متشابهين</strong> (موجب − موجب، أو سالب − سالب) ⇒ <strong>مستحيل Overflow</strong>!</li>
+                  <li>قاعدة هاردوير سريعة: <code>V = C_in(MSB) XOR C_out(MSB)</code>.</li>
+                </ul>
+              </div>
+            </div>
+            <p style="margin-top:12px;">
+              <strong>Sign Extension:</strong> لو عايز تحط رقم 2's complement في مساحة bits أكبر (مثلاً من 4-bit لـ 8-bit)، <strong>كرّر الـ Sign Bit على الشمال</strong>:
+              مثال: <code>1011</code> (−5 في 4-bit) ← تبقى <code><strong>1111</strong>1011</code> (−5 في 8-bit). أما الموجب <code>0101</code> (+5) ← يبقى <code><strong>0000</strong>0101</code>.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>3) الـ Characters و Memory Locations &amp; Addresses</h3>
+            <ul>
+              <li><strong>Characters:</strong> الحروف بتتخزن كـ 8-bit codes أشهرها <strong>ASCII</strong> (American Standard Code for Information Interchange).</li>
+              <li><strong>Memory Word:</strong> مجموعة من <code>n</code> bits (غالباً 32 أو 64 bit) بتتقرأ أو تتكتب في عملية memory واحدة. الـ <strong>Byte = 8 bits</strong>.</li>
+              <li><strong>Address Space:</strong> لو الـ Address عرضه <code>k</code> bits، يبقى الـ Memory فيها <code>2^k</code> مكان (عناوين من <code>0</code> لـ <code>2^k − 1</code>). مثال: <code>24-bit address → 2^24 = 16M locations</code>، و <code>32-bit address → 2^32 = 4G locations</code>.</li>
+            </ul>
+          </div>
+
+          <!-- ASSIGNMENT 3 -->
+          <div class="assignment-section" id="ass3">
+            <div class="assignment-banner">
+              <h3>📝 Assignment 3 — Machine Instructions &amp; Number Representation (Official Solutions)</h3>
+              <span class="tag tag-blue">5 أسئلة كاملة • حلول الموديل أنسر</span>
+            </div>
+            <div class="assignment-body">
+
+              <div class="q-card">
+                <div class="q-head">
+                  <span class="tag tag-blue">Assignment 3 • Q1</span>
+                  <span class="tag tag-teal">7-bit Signed Formats</span>
+                </div>
+                <div class="q-en">Represent the decimal values 5, −2, 14, −10, 26, −19, 51, and −43, as signed, 7-bit numbers in the following binary formats: a) Sign-and-magnitude, b) 1's-complement, c) 2's-complement.</div>
+                <div class="q-hint">💡 <strong>فكرة الحل:</strong> للأرقام الموجبة التلات تمثيلات متطابقين تماماً (بس اكتبهم في 7 bits بالظبط!). للأرقام السالبة: هات الموجب الأول في 7 bits، ثم اعمل Sign-and-Magnitude (اقلب MSB بس)، ثم 1's (اقلب الكل)، ثم 2's (زود 1 على الـ 1's).</div>
+                <details class="sol">
+                  <summary>الحل الرسمي والشرح (Assignment 3 • Q1)</summary>
+                  <div class="sol-body">
+                    <div class="table-wrap">
+                      <table class="ltr-table">
+                        <thead>
+                          <tr>
+                            <th>Decimal</th>
+                            <th>Sign-and-Magnitude</th>
+                            <th>1's Complement</th>
+                            <th>2's Complement</th>
+                          </tr>
+                        </thead>
+                        <tbody class="mono">
+                          <tr><td>+5</td><td>0000101</td><td>0000101</td><td>0000101</td></tr>
+                          <tr><td>−2</td><td>1000010</td><td>1111101</td><td>1111110</td></tr>
+                          <tr><td>+14</td><td>0001110</td><td>0001110</td><td>0001110</td></tr>
+                          <tr><td>−10</td><td>1001010</td><td>1110101</td><td>1110110</td></tr>
+                          <tr><td>+26</td><td>0011010</td><td>0011010</td><td>0011010</td></tr>
+                          <tr><td>−19</td><td>1010011</td><td>1101100</td><td>1101101</td></tr>
+                          <tr><td>+51</td><td>0110011</td><td>0110011</td><td>0110011</td></tr>
+                          <tr><td>−43</td><td>1101011</td><td>1010100</td><td>1010101</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <p style="font-size:14px; margin:8px 0 0;"><strong>تحقق سريع لـ −43:</strong> أوزان الـ 7-bit هي <code>64, 32, 16, 8, 4, 2, 1</code>. العدد <code>+43 = 32 + 8 + 2 + 1 = 0101011</code>. اقلب الـ MSB ← <code>1101011</code> (S&amp;M). اقلب الكل ← <code>1010100</code> (1's). زوّد 1 ← <code>1010101</code> (2's).</p>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head">
+                  <span class="tag tag-blue">Assignment 3 • Q2</span>
+                  <span class="tag tag-amber">5-bit 2's Comp Addition &amp; Overflow</span>
+                </div>
+                <div class="q-en">Convert the following pairs of decimal numbers to 5-bit, signed, 2's-complement binary numbers and add them. State whether or not overflow occurs in each case:<br>a) 5 and 10 &nbsp;&nbsp; b) 7 and 13 &nbsp;&nbsp; c) −14 and 11 &nbsp;&nbsp; d) −5 and 7 &nbsp;&nbsp; e) −3 and −8 &nbsp;&nbsp; f) −10 and −13</div>
+                <div class="q-hint">💡 <strong>فكرة الحل:</strong> مدى الـ 5-bit هو من <code>−16</code> إلى <code>+15</code>! اجمع في 5 bits، ارمي أي Carry-out سادس، وشوف هل إشارة الناتج اتعكست لما الإشارتين كانوا زي بعض؟</div>
+                <details class="sol">
+                  <summary>الحل الرسمي والشرح (Assignment 3 • Q2)</summary>
+                  <div class="sol-body">
+<pre>a)  5 + 10 = +15 (in range)        b)  7 + 13 = +20 (OUT of range!)   c) -14 + 11 = -3 (in range)
+     00101  (+5)                        00111  (+7)                        10010  (-14)
+   + 01010  (+10)                     + 01101  (+13)                     + 01011  (+11)
+   -------                            -------                            -------
+     01111  (+15)                       10100  (-12 -> wrong sign!)        11101  (-3)
+   <span class="hi">No overflow</span>                        <span class="err">OVERFLOW</span> (pos + pos = neg)         <span class="hi">No overflow</span>
+
+d) -5 + 7 = +2                     e) -3 + (-8) = -11                 f) -10 + (-13) = -23 (OUT!)
+     11011  (-5)                        11101  (-3)                        10110  (-10)
+   + 00111  (+7)                      + 11000  (-8)                      + 10011  (-13)
+   -------                            -------                            -------
+   (1)00010 (+2, ignore carry)        (1)10101 (-11, ignore carry)       (1)01001 (+9 -> wrong sign!)
+   <span class="hi">No overflow</span>                        <span class="hi">No overflow</span>                        <span class="err">OVERFLOW</span> (neg + neg = pos)</pre>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head">
+                  <span class="tag tag-blue">Assignment 3 • Q3</span>
+                  <span class="tag tag-amber">5-bit 2's Comp Subtraction &amp; Overflow</span>
+                </div>
+                <div class="q-en">Repeat question 2 for the subtract operation, where the second number of each pair is to be subtracted from the first number (First − Second). State whether or not overflow occurs in each case.</div>
+                <div class="q-hint">💡 <strong>فكرة الحل:</strong> الطرح <code>A − B</code> بيتحول لـ <code>A + (−B)</code> بأننا نجيب الـ 2's complement للرقم التاني ونجمعه على الأول!</div>
+                <details class="sol">
+                  <summary>الحل الرسمي والشرح (Assignment 3 • Q3)</summary>
+                  <div class="sol-body">
+<pre>a) 5 - 10 = 5 + (-10) = -5         b) 7 - 13 = 7 + (-13) = -6         c) -14 - 11 = -14 + (-11) = -25!
+     00101  (+5)                        00111  (+7)                        10010  (-14)
+   + 10110  (-10)                     + 10011  (-13)                     + 10101  (-11)
+   -------                            -------                            -------
+     11011  (-5)                        11010  (-6)                      (1)00111 (+7 -> wrong sign!)
+   <span class="hi">No overflow</span>                        <span class="hi">No overflow</span>                        <span class="err">OVERFLOW</span> (neg + neg = pos)
+
+d) -5 - 7 = -5 + (-7) = -12        e) -3 - (-8) = -3 + (+8) = +5      f) -10 - (-13) = -10 + (+13) = +3
+     11011  (-5)                        11101  (-3)                        10110  (-10)
+   + 11001  (-7)                      + 01000  (+8)                      + 01101  (+13)
+   -------                            -------                            -------
+   (1)10100 (-12)                     (1)00101 (+5)                      (1)00011 (+3)
+   <span class="hi">No overflow</span>                        <span class="hi">No overflow</span>                        <span class="hi">No overflow</span></pre>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-blue">Assignment 3 • Q4 &amp; Q5</span></div>
+                <div class="q-en">
+                  4) Given a binary pattern in some memory location, is it possible to tell whether this pattern represents a machine instruction or a number?<br>
+                  5) A memory byte location contains the pattern <code>00101100</code>. What does this pattern represent when interpreted as a binary number?
+                </div>
+                <details class="sol">
+                  <summary>الحل الرسمي (Q4 &amp; Q5)</summary>
+                  <div class="sol-body">
+                    <div class="exam-ans">
+                      <span class="exam-ans-label">Official Model Answer</span>
+                      <strong>4)</strong> No; any binary pattern can be interpreted as a number or as an instruction.<br>
+                      <strong>5)</strong> <code>00101100</code><sub>2</sub> = 32 + 8 + 4 = <strong>44</strong>.
+                    </div>
+                    <p style="font-size:14px; margin:0;">في الـ Memory كل حاجة مجرد 0 و 1! الكمبيوتر بيعرف ده أمر ولا رقم حسب إزاي وصله (لو جابه عن طريق <code>PC → IR</code> هيتعامل معاه كـ instruction، ولو جابه كـ operand هيتعامل معاه كـ data).</p>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+
+          <!-- EXTRA PRACTICE FOR ASS 3 -->
+          <div class="assignment-section extra">
+            <div class="assignment-banner">
+              <h3>💪 أسئلة إضافية بنفس أسلوب Assignment 3 (4 مسائل للتثبيت)</h3>
+              <span class="tag tag-teal">Extra Practice • حاول تحل قبل ما تفتح الحل</span>
+            </div>
+            <div class="assignment-body">
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-teal">Extra 3.1</span></div>
+                <div class="q-en">Represent the decimal values +21, −21, −1, and −32 as signed 6-bit numbers in Sign-and-Magnitude, 1's-complement, and 2's-complement (note if any value cannot be represented!).</div>
+                <details class="sol">
+                  <summary>اعرض الحل</summary>
+                  <div class="sol-body">
+                    <div class="exam-ans mono">
+                      Range for 6-bit: S&amp;M &amp; 1's = [-31..+31], 2's = [-32..+31]<br>
+                      +21 : S&amp;M = 010101 | 1's = 010101 | 2's = 010101<br>
+                      −21 : S&amp;M = 110101 | 1's = 101010 | 2's = 101011<br>
+                      −1  : S&amp;M = 100001 | 1's = 111110 | 2's = 111111<br>
+                      −32 : S&amp;M = N/A    | 1's = N/A    | 2's = 100000  (only possible in 2's comp!)
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-teal">Extra 3.2</span></div>
+                <div class="q-en">Perform the following operations using 5-bit signed 2's-complement arithmetic and state whether overflow occurs: a) (+12) + (+9), &nbsp; b) (−9) + (−7), &nbsp; c) (−12) − (+6), &nbsp; d) (+10) − (−8).</div>
+                <details class="sol">
+                  <summary>اعرض الحل</summary>
+                  <div class="sol-body">
+<pre>a) 01100 (+12) + 01001 (+9)  = 10101 (-11)   -> <span class="err">OVERFLOW</span> (+21 > +15)
+b) 10111 (-9)  + 11001 (-7)  = (1)10000 (-16)-> <span class="hi">NO OVERFLOW</span> (-16 fits in 5-bit!)
+c) (-12) + (-6) = 10100 + 11010 = (1)01110   -> <span class="err">OVERFLOW</span> (-18 &lt; -16)
+d) (+10) + (+8) = 01010 + 01000 = 10010      -> <span class="err">OVERFLOW</span> (+18 > +15)</pre>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-teal">Extra 3.3</span></div>
+                <div class="q-en">Sign-extend the following 4-bit 2's-complement numbers to 8-bit 2's-complement numbers and give their decimal values: a) <code>1010</code>, &nbsp; b) <code>0111</code>, &nbsp; c) <code>1000</code>.</div>
+                <details class="sol">
+                  <summary>اعرض الحل</summary>
+                  <div class="sol-body">
+                    <div class="exam-ans mono">
+                      a) 1010 (−6) → <strong>11111010</strong> (−6)<br>
+                      b) 0111 (+7) → <strong>00000111</strong> (+7)<br>
+                      c) 1000 (−8) → <strong>11111000</strong> (−8)
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-teal">Extra 3.4</span></div>
+                <div class="q-en">A byte-addressable memory has 28 address bits. What is its memory space in Megabytes (MB), and what is the decimal value of the binary byte <code>01011011</code>?</div>
+                <details class="sol">
+                  <summary>اعرض الحل</summary>
+                  <div class="sol-body">
+                    <div class="exam-ans">
+                      • Address space = 2<sup>28</sup> bytes = 2<sup>8</sup> × 2<sup>20</sup> bytes = <strong>256 MB</strong>.<br>
+                      • <code>01011011</code><sub>2</sub> = 64 + 16 + 8 + 2 + 1 = <strong>91</strong>.
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== MODULE 2: LECTURES 5 & 6 + ASS 4 ==================== -->
+        <section class="module" id="mod2">
+          <div class="module-header exam-hot">
+            <div>
+              <div class="module-meta">
+                <span class="tag tag-rose">🔥 Module 2 • 10 درجات في امتحان 2024/2025 (Q1)</span>
+                <span class="tag tag-blue">Lectures 5 &amp; 6</span>
+                <span class="tag tag-emerald">Assignment 4 (7 أسئلة) + 5 إضافي</span>
+                <span class="tag tag-teal">⏱️ 2.5 ساعة</span>
+              </div>
+              <h2>Lectures 5 &amp; 6: Instruction Formats, 3/2/1/0-Address &amp; Condition Code Flags</h2>
+              <p>هنا هنتقن كتابة أي معادلة حسابية بـ 3-Address و 2-Address و 1-Address (Accumulator) و 0-Address (Stack) و RISC، وحساب الـ Flags الـ 4 (N, Z, V, C) بدقة 100%!</p>
+            </div>
+            <label class="done-toggle">
+              <input type="checkbox" data-check="mod2" onchange="saveProgress()" />
+              خلصت Module 2
+            </label>
+          </div>
+
+          <div class="card">
+            <h3>1) أنواع العمليات الأساسية والـ Notations (<span class="en">Lec 5</span>)</h3>
+            <p>أي كمبيوتر لازم يكون عنده 4 أنواع رئيسية من الـ Machine Instructions:</p>
+            <ol>
+              <li><strong>Data Transfer:</strong> نقل بيانات بين الـ Memory والـ Registers (مثل <code>LOAD</code>, <code>STORE</code>, <code>MOV</code>).</li>
+              <li><strong>Arithmetic &amp; Logic:</strong> عمليات حسابية ومنطقية (<code>ADD</code>, <code>SUB</code>, <code>MUL</code>, <code>DIV</code>, <code>AND</code>, <code>OR</code>).</li>
+              <li><strong>Program Sequencing &amp; Control:</strong> شروط وقفز (<code>Branch</code>, <code>JMP</code>, <code>CMP</code>).</li>
+              <li><strong>I/O Transfers:</strong> قراءة وكتابة مع أجهزة الـ I/O (<code>IN</code>, <code>OUT</code>).</li>
+            </ol>
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>RTN (Register Transfer Notation)</h4>
+                <p style="margin:0; font-size:14px;">
+                  بنستخدم الأقواس المربعة <code>[ ]</code> عشان نقصد <strong>محتويات</strong> المكان، والسهم <code>←</code> يشير لمكان التخزين:<br>
+                  <span class="mono">R1 ← [LOC]</span> (محتوى LOC يتنقل لـ R1)<br>
+                  <span class="mono">R3 ← [R1] + [R2]</span>
+                </p>
+              </div>
+              <div class="mini-card">
+                <h4>Instruction Fields &amp; Length</h4>
+                <p style="margin:0; font-size:14px;">
+                  الأمر بيتكون من <strong>Opcode</strong> (نوع العملية — لو عرضه <code>k</code> bits يدعم <code>2^k</code> عملية مختلفة!) + <strong>Operand References</strong> (Source و Destination).<br>
+                  <strong>Fixed-length:</strong> أسرع وأسهل في الـ Decoding (RISC).<br>
+                  <strong>Variable-length:</strong> أوفر في الـ Memory ومرن في الـ Addressing Modes لكن أصعب في الـ Decoding (CISC).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>2) الـ 5 أنواع بتوع Instruction Formats (سؤال مضمون في الامتحان!)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>النوع</th>
+                    <th>الشكل والمثال</th>
+                    <th>اللي بيحصل فعلياً</th>
+                    <th>الميزة والعيب</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>3-Address</strong></td>
+                    <td class="mono">ADD R1, A, B<br><span style="font-size:12px; color:var(--text-muted);">(أو ADD A, B, R1)</span></td>
+                    <td class="mono">R1 ← M[A] + M[B]</td>
+                    <td>أقل عدد سطور في البرنامج، لكن الأمر الواحد طويل جداً.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2-Address</strong></td>
+                    <td class="mono">MOV R1, A<br>ADD R1, B</td>
+                    <td class="mono">R1 ← M[A]<br>R1 ← R1 + M[B]</td>
+                    <td>أقصر من 3-Address، بس بيدمر (overwrites) أحد الـ operands.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>1-Address (Accumulator)</strong> 🔥</td>
+                    <td class="mono">LOAD A<br>ADD B<br>STORE T</td>
+                    <td class="mono">AC ← M[A]<br>AC ← AC + M[B]<br>M[T] ← AC</td>
+                    <td>الطرف التاني ضمني (Implicit) وهو دايماً <code>AC</code>! لازم تعمل <code>STORE T</code> للنتايج الوسطية.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>0-Address (Stack)</strong> 🔥</td>
+                    <td class="mono">PUSH A<br>PUSH B<br>ADD<br>POP X</td>
+                    <td class="mono">TOS ← A; TOS ← B<br>TOS ← (TOS-1)+TOS<br>M[X] ← TOS</td>
+                    <td>العمليات الحسابية بدون operands خالص! كلها بتشتغل على أعلى عنصرين في الـ Stack.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>RISC (Load/Store)</strong></td>
+                    <td class="mono">LOAD R1, A<br>LOAD R2, B<br>ADD R1, R1, R2<br>STORE X, R1</td>
+                    <td>ممنوع العمليات الحسابية على Memory مباشرة!</td>
+                    <td>حمّل كل حاجة في Registers بـ <code>LOAD</code>، احسب بينهم، ثم <code>STORE</code> في الآخر.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout trap">
+              <div class="callout-title">⚠️ تنبيه مهم جداً على ترتيب الـ Operands عند الدكتور!</div>
+              في سلايدات دكتور المادة هتلاحظ إن بعض الشرايح (من كتاب Hamacher) كاتبة <code>ADD A, B, R1</code> (Destination في الآخر)، وشرايح تانية و<strong>كل حلول Assignment 4</strong> (من كتاب Stallings) كاتبة <code>ADD R1, A, B</code> (Destination في الأول: <code>OP Dest, Src1, Src2</code> و <code>MOV Dest, Src</code>)!<br>
+              <strong>تعمل إيه في الامتحان؟</strong>
+              <ul style="margin:6px 0 0; padding-right:18px;">
+                <li>لو السؤال مديلك جدول (زي Assignment 4 Q2: <code>ADD (X ← Y + Z)</code>) التزم بترتيب الجدول بالظبط!</li>
+                <li>لو مش مديلك جدول، استخدم <strong>Destination الأول</strong> (زي Model Answer لـ Assignment 4: <code>MUL R1, A, B</code> و <code>MOV R1, A</code>) واكتب جمب أول سطر Comment صغير زي <code>; R1 ← A × B</code> — كده بتضمن الدرجة النهائية مهما كان المصحح!</li>
+              </ul>
+            </div>
+
+            <h4>مثال السلايد الأشهر (في Lec 5 و Lec 12!): <span class="mono">X = (A + B) × (C + D)</span></h4>
+            <div class="grid-2">
+<pre><span class="kw">-- 3-Address (Lec 5 &amp; 12) --</span>
+ADD  A, B, R1      <span class="cm">; R1 ← M[A] + M[B]</span>
+ADD  C, D, R2      <span class="cm">; R2 ← M[C] + M[D]</span>
+MUL  R1, R2, X     <span class="cm">; M[X] ← R1 × R2</span>
+
+<span class="kw">-- 2-Address (Dest first) --</span>
+MOV  R1, A         <span class="cm">; R1 ← M[A]</span>
+ADD  R1, B         <span class="cm">; R1 ← R1 + M[B]</span>
+MOV  R2, C         <span class="cm">; R2 ← M[C]</span>
+ADD  R2, D         <span class="cm">; R2 ← R2 + M[D]</span>
+MUL  R1, R2        <span class="cm">; R1 ← R1 × R2</span>
+MOV  X, R1         <span class="cm">; M[X] ← R1</span></pre>
+<pre><span class="kw">-- 1-Address (Accumulator) --</span>
+LOAD  A            <span class="cm">; AC ← M[A]</span>
+ADD   B            <span class="cm">; AC ← AC + M[B]</span>
+STORE T            <span class="cm">; M[T] ← AC (temp!)</span>
+LOAD  C            <span class="cm">; AC ← M[C]</span>
+ADD   D            <span class="cm">; AC ← AC + M[D]</span>
+MUL   T            <span class="cm">; AC ← AC × M[T]</span>
+STORE X            <span class="cm">; M[X] ← AC</span>
+
+<span class="kw">-- 0-Address (Stack) --</span>
+PUSH A | PUSH B | ADD
+PUSH C | PUSH D | ADD | MUL | POP X</pre>
+            </div>
+            <div class="callout trick">
+              <div class="callout-title">⚡ تريكة الطرح والقسمة في 1-Address (Accumulator) و 0-Address (Stack)!</div>
+              <ul style="margin:6px 0 0; padding-right:18px;">
+                <li>في <strong>1-Address:</strong> الأمر <code>SUB T</code> معناه <code>AC ← AC − T</code>، والأمر <code>DIV T</code> معناه <code>AC ← AC / T</code>! إذن لما تحسب كسر <code>البسط / المقام</code>، <strong>احسب المقام الأول وخزنه في <code>T</code></strong>، وبعدين احسب البسط في <code>AC</code>، وفي الآخر اعمل <code>DIV T</code> مباشرة (هتوفر سطرين!).</li>
+                <li>في <strong>0-Address (Stack):</strong> حوّل المعادلة لـ <strong>Postfix</strong>! لو عندك <code>A − B</code>: اعمل <code>PUSH A</code> الأول، ثم <code>PUSH B</code>، ثم <code>SUB</code> — لأن <code>SUB</code> بتحسب <code>(اللي تحت) − (اللي فوق) = A − B</code>! ونفس الكلام في <code>DIV</code>: البسط الأول، ثم المقام، ثم <code>DIV</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>3) تنفيذ البرامج والـ Condition Code Flags (<span class="en">Lec 6</span> — سؤال Q1b في الامتحان!)</h3>
+            <p>
+              <strong>Straight-Line Sequencing:</strong> تنفيذ الأوامر بالترتيب واحد ورا التاني (<code>PC ← PC + 4</code> كل مرة).<br>
+              <strong>Branching:</strong> بدل ما نكرر نفس الأمر 100 مرة، بنعمل <strong>Loop</strong> بأمر <code>Branch&gt;0 LOOP</code> يعتمد على الـ <strong>Condition Code Flags</strong> المتخزنة في الـ <strong>Status Register (CCR)</strong>:
+            </p>
+            <div class="formula-grid">
+              <div class="formula-box">
+                <div class="f-label">C — Carry Flag (Arithmetic)</div>
+                <div class="f-eq">C = 1 if carry-out from MSB</div>
+                <div style="font-size:13px; margin-top:5px;">لو طلع بت سادس/تاسع زيادة برّه أقصى الشمال (للـ Unsigned).</div>
+              </div>
+              <div class="formula-box">
+                <div class="f-label">Z — Zero Flag (Arith / Logic)</div>
+                <div class="f-eq">Z = 1 if ALL result bits = 0</div>
+                <div style="font-size:13px; margin-top:5px;">الناتج المخزّن في الـ 8 bits كلهم أصفار (<code>00000000</code>).</div>
+              </div>
+              <div class="formula-box">
+                <div class="f-label">N — Negative Flag (Arith / Logic)</div>
+                <div class="f-eq">N = MSB of result (b7)</div>
+                <div style="font-size:13px; margin-top:5px;">لو آخر bit على الشمال في الناتج = <code>1</code> يبقى <code>N = 1</code>.</div>
+              </div>
+              <div class="formula-box">
+                <div class="f-label">V — Overflow Flag (Arithmetic)</div>
+                <div class="f-eq">V = 1 if same signs → opp sign</div>
+                <div style="font-size:13px; margin-top:5px;">موجب+موجب=سالب، أو سالب+سالب=موجب (في 2's Comp!).</div>
+              </div>
+            </div>
+            <p style="font-size:14px; color:var(--text-muted); margin-bottom:0;">
+              <strong>ملحوظة من Lec 6 (Types of Operands):</strong> أنواع البيانات الـ 6 اللي البروسيسور بيتعامل معاها: <code>Addresses</code>، <code>Numbers</code> (Binary integer / Floating point / Decimal)، <code>Characters</code> (ASCII / EBCDIC / IRA)، <code>Logical Data</code> (bit arrays)، <code>Specialized Data Types</code>، <code>Data Structures</code>.
+            </p>
+          </div>
+
+          <!-- INTERACTIVE LAB 1: 8-BIT ALU & FLAGS VISUALIZER -->
+          <div class="lab-box no-print">
+            <div class="lab-title">🧪 Interactive Lab: حاسبة الـ 8-Bit Binary و الـ Flags (C, Z, N, V)</div>
+            <p style="margin:0 0 10px; font-size:14px;">جرّب أي رقمين 8-bit (بالباينري) وشوف الجمع أو الطرح والـ Flags بيتحسبوا إزاي خطوة بخطوة! (جرّب أمثلة Assignment 4 جاهزة بالزراير):</p>
+            <div class="lab-controls">
+              <label>A (8-bit): <input id="aluA" type="text" value="00000010" maxlength="8" style="width:110px;"></label>
+              <select id="aluOp">
+                <option value="ADD">+ (ADD)</option>
+                <option value="SUB">− (SUB: A + B'+1)</option>
+              </select>
+              <label>B (8-bit): <input id="aluB" type="text" value="00000011" maxlength="8" style="width:110px;"></label>
+              <button class="btn btn-primary" onclick="runAluLab()">احسب الـ Flags</button>
+              <button class="btn" onclick="setAluPreset('00000010','00000011','ADD')">Ass4 Q4 (Exam!)</button>
+              <button class="btn" onclick="setAluPreset('11111111','00000001','ADD')">Ass4 Q5 (-1+1)</button>
+              <button class="btn" onclick="setAluPreset('11110000','00010100','SUB')">Ass4 Q6 (A-B)</button>
+              <button class="btn" onclick="setAluPreset('10010110','10100011','ADD')">Lec6 Overflow</button>
+            </div>
+            <div class="lab-output" id="aluOut"></div>
+          </div>
+
+          <!-- ASSIGNMENT 4 -->
+          <div class="assignment-section" id="ass4">
+            <div class="assignment-banner">
+              <h3>📝 Assignment 4 — Instructions Representation (All 7 Official Solutions)</h3>
+              <span class="tag tag-rose">🔥 Q3 &amp; Q4 جم بالنص في Final 2024/2025!</span>
+            </div>
+            <div class="assignment-body">
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-blue">Assignment 4 • Q1</span></div>
+                <div class="q-en">Write a sequence of instructions that will compute the value of <code>y = x² + 2x + 3</code> for a given <code>x</code> using: a) three-address instructions, b) two-address instructions, c) one-address instructions.</div>
+                <details class="sol">
+                  <summary>الحل الرسمي والشرح (Assignment 4 • Q1)</summary>
+                  <div class="sol-body">
+                    <div class="grid-3">
+<pre><span class="kw">a) 3-Address:</span>
+Mult z, x, x    <span class="cm">; z ← x*x</span>
+Mult y, 2, x    <span class="cm">; y ← 2*x</span>
+Add  y, y, z    <span class="cm">; y ← 2x + x²</span>
+Add  y, y, 3    <span class="cm">; y ← y + 3</span></pre>
+<pre><span class="kw">b) 2-Address:</span>
+Move z, x       <span class="cm">; z ← x</span>
+Mult z, x       <span class="cm">; z ← x²</span>
+Move y, 3       <span class="cm">; y ← 3</span>
+Add  y, z       <span class="cm">; y ← 3 + x²</span>
+Move z, x       <span class="cm">; z ← x</span>
+Mult z, 2       <span class="cm">; z ← 2x</span>
+Add  y, z       <span class="cm">; y ← x²+2x+3</span></pre>
+<pre><span class="kw">c) 1-Address (AC):</span>
+Move x          <span class="cm">; (or Load x)</span>
+Mult x          <span class="cm">; AC ← x²</span>
+Store z         <span class="cm">; z ← x²</span>
+Move x          <span class="cm">; (or Load x)</span>
+Mult 2          <span class="cm">; AC ← 2x</span>
+Add  z          <span class="cm">; AC ← 2x + x²</span>
+Add  3          <span class="cm">; AC ← + 3</span>
+Store y         <span class="cm">; y ← AC</span></pre>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-blue">Assignment 4 • Q2</span><span class="tag tag-amber">All 4 Formats Comparison</span></div>
+                <div class="q-en">
+                  Compare zero-, one-, two-, and three-address machines by writing programs to compute:<br>
+                  <code>X = (A + B × C) / (D − E × F)</code><br>
+                  Available instructions:
+                  <div class="table-wrap" style="margin-top:8px;">
+                    <table class="ltr-table mono" style="font-size:12.5px;">
+                      <thead><tr><th>0 Address</th><th>1 Address</th><th>2 Address</th><th>3 Address</th></tr></thead>
+                      <tbody>
+                        <tr>
+                          <td>PUSH M, POP M<br>ADD, SUB, MUL, DIV</td>
+                          <td>LOAD M, STORE M<br>ADD M, SUB M, MUL M, DIV M</td>
+                          <td>MOVE (X←Y), ADD (X←X+Y)<br>SUB (X←X−Y), MUL (X←X×Y), DIV (X←X/Y)</td>
+                          <td>MOVE (X←Y), ADD (X←Y+Z)<br>SUB (X←Y−Z), MUL (X←Y×Z), DIV (X←Y/Z)</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <details class="sol">
+                  <summary>الحل الرسمي + تصحيح الغلطتين في الموديل أنسر (Assignment 4 • Q2)</summary>
+                  <div class="sol-body">
+                    <div class="grid-2">
+<pre><span class="kw">-- 0-Address (Stack) --</span>
+PUSH A
+PUSH B
+PUSH C
+MUL             <span class="cm">; B*C</span>
+ADD             <span class="cm">; A + B*C</span>
+PUSH D
+PUSH E
+PUSH F
+MUL             <span class="cm">; E*F</span>
+SUB             <span class="cm">; D - E*F</span>
+DIV             <span class="cm">; (A+B*C)/(D-E*F)</span>
+POP  X
+
+<span class="kw">-- 1-Address (Accumulator) --</span>
+LOAD  E         <span class="cm">; احسب المقام الأول!</span>
+MUL   F         <span class="cm">; AC = E*F</span>
+STORE T         <span class="cm">; T = E*F</span>
+LOAD  D
+SUB   T         <span class="cm">; AC = D - E*F</span>
+STORE T         <span class="cm">; T = D - E*F</span>
+LOAD  B         <span class="cm">; دلوقتي البسط</span>
+MUL   C         <span class="cm">; AC = B*C</span>
+ADD   A         <span class="cm">; AC = A + B*C</span>
+DIV   T         <span class="cm">; AC = AC / T</span>
+STORE X</pre>
+<pre><span class="kw">-- 2-Address --</span>
+MOV R0, E
+MUL R0, F       <span class="cm">; R0 = E*F</span>
+MOV R1, D
+SUB R1, R0      <span class="cm">; R1 = D - E*F (المقام)</span>
+MOV R0, B
+<span class="hi">MUL R0, C</span>       <span class="cm">; R0 = B*C (في PDF كانت MOV بالغلط!)</span>
+ADD R0, A       <span class="cm">; R0 = A + B*C (البسط)</span>
+DIV R0, R1      <span class="cm">; R0 = R0 / R1</span>
+MOV X, R0
+
+<span class="kw">-- 3-Address --</span>
+MUL R0, E, F    <span class="cm">; R0 = E*F</span>
+SUB R0, D, R0   <span class="cm">; R0 = D - E*F (المقام)</span>
+MUL R1, B, C    <span class="cm">; R1 = B*C</span>
+ADD R1, A, R1   <span class="cm">; R1 = A + B*C (البسط)</span>
+<span class="hi">DIV X, R1, R0</span>   <span class="cm">; X = R1 / R0 (في PDF مكتوبة R0,R1 معكوسة!)</span></pre>
+                    </div>
+                    <div class="callout trap" style="margin-bottom:0;">
+                      <div class="callout-title">⚠️ تصحيح مهم لأخطاء طباعة في PDF الـ Model Answer</div>
+                      في ملف الـ PDF الرسمي، كان فيه غلطتين طباعة واضحين: (1) في 2-Address كتب <code>MOV R0, C</code> بدل <code>MUL R0, C</code> (وده بيمسح <code>B</code>!)، و(2) في 3-Address كتب <code>DIV X, R0, R1</code> مع إن <code>R1</code> هو البسط و <code>R0</code> هو المقام، والجدول بيقول <code>DIV (X ← Y/Z)</code> — فالصح رياضياً هو <code>DIV X, R1, R0</code>!
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head">
+                  <span class="tag tag-blue">Assignment 4 • Q3</span>
+                  <span class="tag tag-rose">🔥 CAME VERBATIM IN FINAL 2024/2025 Q1(a) [5 Marks]</span>
+                </div>
+                <div class="q-en">Write a program that evaluates the expression <code>A × B + C × D</code> in a single-accumulator processor. Assume that the processor has Load, Store, Multiply, and Add instructions and that all the values fit in the accumulator.</div>
+                <details class="sol">
+                  <summary>الحل الرسمي (Assignment 4 • Q3 = Final Exam Q1a!)</summary>
+                  <div class="sol-body">
+<pre>Load     A           <span class="cm">; AC ← M[A]</span>
+Multiply B           <span class="cm">; AC ← A × B</span>
+Store    RESULT      <span class="cm">; M[RESULT] ← A × B (حفظ مؤقت قبل ما نستخدم AC تاني!)</span>
+Load     C           <span class="cm">; AC ← M[C]</span>
+Multiply D           <span class="cm">; AC ← C × D</span>
+Add      RESULT      <span class="cm">; AC ← (C × D) + (A × B)</span>
+Store    RESULT      <span class="cm">; M[RESULT] ← Final Answer</span></pre>
+                    <p style="font-size:14px; margin:0;"><strong>7 سطور بس بـ 5 درجات كاملة!</strong> لاحظ إن أي عملية حسابية بتستخدم <code>AC</code> ضمنياً، فلازم تحفظ ناتج <code>A×B</code> في متغير مؤقت <code>RESULT</code> (أو <code>T</code>) قبل ما تعمل <code>Load C</code>!</p>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head">
+                  <span class="tag tag-blue">Assignment 4 • Q4</span>
+                  <span class="tag tag-rose">🔥 CAME VERBATIM IN FINAL 2024/2025 Q1(b) [5 Marks]</span>
+                </div>
+                <div class="q-en">If the last operation performed on a computer with an 8-bit word was an addition in which the two operands were <code>00000010</code> and <code>00000011</code>, what would be the value of the following flags? • Carry &nbsp; • Zero &nbsp; • Overflow</div>
+                <details class="sol">
+                  <summary>الحل الرسمي (Assignment 4 • Q4 = Final Exam Q1b!)</summary>
+                  <div class="sol-body">
+<pre>    00000010   (+2)
+  + 00000011   (+3)
+  ----------
+    00000101   (+5)
+
+<span class="hi">Carry    = 0</span>   (مفيش carry-out خارج من bit 7)
+<span class="hi">Zero     = 0</span>   (الناتج 00000101 ≠ 0)
+<span class="hi">Overflow = 0</span>   (موجب + موجب طلع موجب → sign not changed!)</pre>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-blue">Assignment 4 • Q5</span></div>
+                <div class="q-en">Repeat problem 4 for the addition of <code>−1</code> (two's complement) and <code>+1</code>.</div>
+                <details class="sol">
+                  <summary>الحل الرسمي (Assignment 4 • Q5)</summary>
+                  <div class="sol-body">
+<pre>    11111111   (-1 in 8-bit 2's complement)
+  + 00000001   (+1)
+  ----------
+  <span class="err">1</span> 00000000   (الـ 8 bits الناتج = 00000000، وطلع carry-out = 1)
+
+<span class="hi">Carry    = 1</span>   (طلع بت تاسع على الشمال!)
+<span class="hi">Zero     = 1</span>   (الـ 8 bits الناتج كلهم أصفار!)
+<span class="hi">Overflow = 0</span>   (No overflow when adding a positive and a negative number!)</pre>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-blue">Assignment 4 • Q6</span><span class="tag tag-amber">Subtraction Flags!</span></div>
+                <div class="q-en">Repeat Problem 4 for the operation <code>A − B</code>, where <code>A</code> contains <code>11110000</code> and <code>B</code> contains <code>0010100</code> (8-bit: <code>00010100</code>).</div>
+                <div class="q-hint">💡 <strong>انتبه للفخ:</strong> في السؤال مكتوبة <code>B = 0010100</code> (7 bits)، لأن الكلمة 8-bit فبنكمّلها بصفر على الشمال فتبقى <code>00010100</code> (+20). وبعدها نجيب 2's complement لـ B ونجمعه على A!</div>
+                <details class="sol">
+                  <summary>الحل الرسمي (Assignment 4 • Q6)</summary>
+                  <div class="sol-body">
+<pre>B      = 00010100  (+20)
+B'     = 11101011
+B' + 1 = 11101100  (-20)
+
+A:        11110000  (-16)
++ (B'+1): 11101100  (-20)
+------------------
+A - B:  <span class="err">1</span> 11011100  (-36 → fits in [-128..+127]!)
+
+<span class="hi">Carry    = 1</span>   (طلع carry-out من MSB)
+<span class="hi">Zero     = 0</span>   (الناتج مش صفر)
+<span class="hi">Overflow = 0</span>   (سالب − موجب طلع سالب، الإشارة متغيرتش!)</pre>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-blue">Assignment 4 • Q7</span><span class="tag tag-purple">من الموديل أنسر + Lec 5</span></div>
+                <div class="q-en">Write a sequence of instructions that will compute the value of:<br><code>X = (A − B + C × (D × E − F)) / (G + H × K)</code><br>using: a) three-address, b) two-address, c) one-address instructions.</div>
+                <details class="sol">
+                  <summary>الحل الرسمي الكامل (Assignment 4 • Q7)</summary>
+                  <div class="sol-body">
+                    <div class="grid-3">
+<pre><span class="kw">a) 3-Address:</span>
+SUB R1, A, B
+MUL R2, D, E
+SUB R2, R2, F
+MUL R2, R2, C
+ADD R1, R1, R2
+MUL R3, H, K
+ADD R3, R3, G
+DIV X, R1, R3</pre>
+<pre><span class="kw">b) 2-Address:</span>
+MOV R1, A
+SUB R1, B
+MOV R2, D
+MUL R2, E
+SUB R2, F
+MUL R2, C
+ADD R1, R2
+MOV R3, H
+MUL R3, K
+ADD R3, G
+DIV R1, R3
+MOV X, R1</pre>
+<pre><span class="kw">c) 1-Address:</span>
+LOAD  A     | LOAD  H
+SUB   B     | MUL   K
+STORE T     | ADD   G
+LOAD  D     | STORE T2
+MUL   E     | LOAD  T
+SUB   F     | DIV   T2
+MUL   C     | STORE X
+ADD   T     |
+STORE T     |</pre>
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+
+          <!-- EXTRA PRACTICE FOR ASS 4 -->
+          <div class="assignment-section extra">
+            <div class="assignment-banner">
+              <h3>💪 أسئلة إضافية بنفس أسلوب Assignment 4 (5 مسائل — منهم سؤال ميدترم الدكتور!)</h3>
+              <span class="tag tag-teal">Extra Practice</span>
+            </div>
+            <div class="assignment-body">
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-teal">Extra 4.1</span><span class="tag tag-rose">من امتحان الميدترم السابق!</span></div>
+                <div class="q-en">Write a sequence of instructions that will compute the value of <code>y = x² + 7x − 5</code> for a given <code>x</code> using: a) three-address, b) two-address, c) one-address instructions.</div>
+                <details class="sol">
+                  <summary>اعرض الحل</summary>
+                  <div class="sol-body">
+                    <div class="grid-3">
+<pre><span class="kw">a) 3-Address:</span>
+MUL z, x, x
+MUL y, 7, x
+ADD y, y, z
+SUB y, y, 5</pre>
+<pre><span class="kw">b) 2-Address:</span>
+MOV z, x
+MUL z, x
+MOV y, x
+MUL y, 7
+ADD y, z
+SUB y, 5</pre>
+<pre><span class="kw">c) 1-Address:</span>
+LOAD  x
+MUL   x
+STORE z
+LOAD  x
+MUL   7
+ADD   z
+SUB   5
+STORE y</pre>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-teal">Extra 4.2</span></div>
+                <div class="q-en">Evaluate <code>Y = (A − B) / (C + D × E)</code> (من سلايدات Lec 6!) using 3-Address, 2-Address, 1-Address, 0-Address (Stack), and RISC.</div>
+                <details class="sol">
+                  <summary>اعرض الحل</summary>
+                  <div class="sol-body">
+                    <div class="grid-2">
+<pre><span class="kw">3-Address:</span>           <span class="kw">2-Address:</span>
+SUB Y, A, B          MOV Y, A
+MUL T, D, E          SUB Y, B
+ADD T, T, C          MOV T, D
+DIV Y, Y, T          MUL T, E
+                     ADD T, C
+                     DIV Y, T</pre>
+<pre><span class="kw">1-Address:</span>   <span class="kw">0-Address:</span>  <span class="kw">RISC:</span>
+LOAD D       PUSH A      LOAD R1, A ; LOAD R2, B
+MUL  E       PUSH B      LOAD R3, C ; LOAD R4, D
+ADD  C       SUB         LOAD R5, E
+STORE T      PUSH C      SUB R1, R1, R2
+LOAD A       PUSH D      MUL R4, R4, R5
+SUB  B       PUSH E      ADD R3, R3, R4
+DIV  T       MUL | ADD   DIV R1, R1, R3
+STORE Y      DIV | POP Y STORE Y, R1</pre>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-teal">Extra 4.3</span></div>
+                <div class="q-en">On an 8-bit computer, find the flags (Carry, Zero, Negative, Overflow) after adding <code>01100100</code> (+100) and <code>01010000</code> (+80).</div>
+                <details class="sol">
+                  <summary>اعرض الحل</summary>
+                  <div class="sol-body">
+<pre>    01100100  (+100)
+  + 01010000  (+80)
+  ----------
+    10110100  (-76 in signed!)
+<span class="hi">Carry = 0, Zero = 0, Negative = 1, Overflow = 1</span>
+(موجب + موجب طلع سالب لأن +180 أكبر من +127!)</pre>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-teal">Extra 4.4</span><span class="tag tag-purple">مثال من سلايد Lec 6!</span></div>
+                <div class="q-en">Find the flags (C, Z, N, V) for the 8-bit addition: <code>A = 10010110</code> and <code>B = 10100011</code>.</div>
+                <details class="sol">
+                  <summary>اعرض الحل</summary>
+                  <div class="sol-body">
+<pre>    10010110  (-106)
+  + 10100011  (-93)
+  ----------
+  <span class="err">1</span> 00111001  (+57 → إشارة اتقلبت لموجب!)
+<span class="hi">C = 1, Z = 0, N = 0, V = 1</span> (سالب + سالب = موجب ⇒ Overflow!)</pre>
+                  </div>
+                </details>
+              </div>
+
+              <div class="q-card">
+                <div class="q-head"><span class="tag tag-teal">Extra 4.5</span></div>
+                <div class="q-en">Find the flags (C, Z, N, V) for the 8-bit subtraction <code>A − B</code> where <code>A = 01110000</code> (+112) and <code>B = 11000000</code> (−64).</div>
+                <details class="sol">
+                  <summary>اعرض الحل</summary>
+                  <div class="sol-body">
+<pre>-B = 2's comp(11000000) = 01000000 (+64)
+    01110000  (+112)
+  + 01000000  (+64)
+  ----------
+    10110000  (-80 → wrong sign!)
+<span class="hi">C = 0, Z = 0, N = 1, V = 1</span> (موجب − سالب طلع سالب ⇒ Overflow!)</pre>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== CHECKPOINT 1: LEC 7 REVISION ==================== -->
+        <section class="card" id="chk1" style="border-right: 5px solid var(--purple);">
+          <div class="module-meta" style="margin-bottom:8px;">
+            <span class="tag tag-purple">📌 Checkpoint 1 • Lecture 7 Revision</span>
+            <span class="tag tag-teal">استراحة وتثبيت النصف الأول</span>
+          </div>
+          <h3>ملخص Lecture 7 Revision (الجزء المقرر عليك فقط!)</h3>
+          <p>
+            محاضرة <strong>Lec 7 - Revision</strong> كانت مراجعة للميدترم (Lec 1–6). شيلنا منها الجزء الملغي (Lec 1–3)، وده كل اللي يهمك منها للفاينال:
+          </p>
+          <ul>
+            <li>✅ التفرقة بين <strong>Sign-and-Magnitude</strong> و <strong>1's Complement</strong> و <strong>2's Complement</strong> وقانون الـ Range.</li>
+            <li>✅ قاعدة الـ <strong>Overflow</strong> (في الجمع: نفس الإشارة → عكس الإشارة؛ في الطرح: إشارتين مختلفتين → الناتج عكس إشارة الأول).</li>
+            <li>✅ كتابة معادلة زي <code>y = x² + 2x + 3</code> بالـ 3-Address و 2-Address و 1-Address (Accumulator).</li>
+            <li>✅ حساب الـ 4 Flags (<code>C, Z, N, V</code>) لعملية جمع أو طرح 8-bit.</li>
+          </ul>
+          <div class="callout info" style="margin-bottom:0;">
+            <div class="callout-title">☕ جاهز للنصف الثاني (50 درجة من أصل 60 في الفاينال!!)?</div>
+            الـ 3 وحدات اللي جايين (<strong>Lec 8 + Lec 9 &amp; 10 + Lec 11</strong>) جم عليهم <strong>50 درجة من 60</strong> في امتحان السنة اللي فاتت! ركّز فيهم بكامل طاقتك!
+          </div>
+        </section>
+
 
         <!-- SLOT:MODULE_3 -->
 
@@ -1505,12 +2388,78 @@
       updateQuizScore();
     }
 
+    
+    // === Lab 1: 8-bit ALU & Flags ===
+    function setAluPreset(a, b, op) {
+      document.getElementById('aluA').value = a;
+      document.getElementById('aluB').value = b;
+      document.getElementById('aluOp').value = op;
+      runAluLab();
+    }
+    function binToSigned8(b) {
+      const v = parseInt(b, 2);
+      return v >= 128 ? v - 256 : v;
+    }
+    function runAluLab() {
+      const out = document.getElementById('aluOut');
+      if (!out) return;
+      let aStr = document.getElementById('aluA').value.trim().replace(/\s+/g, '');
+      let bStr = document.getElementById('aluB').value.trim().replace(/\s+/g, '');
+      const op = document.getElementById('aluOp').value;
+      if (!/^[01]{1,8}$/.test(aStr) || !/^[01]{1,8}$/.test(bStr)) {
+        out.innerHTML = '<span style="color:var(--rose);font-weight:700;">⚠️ اكتب أرقام Binary صح (0 و 1 بس، حتى 8 bits).</span>';
+        return;
+      }
+      aStr = aStr.padStart(8, '0');
+      bStr = bStr.padStart(8, '0');
+      const aVal = parseInt(aStr, 2);
+      const bVal = parseInt(bStr, 2);
+      const aSigned = binToSigned8(aStr);
+      const bSigned = binToSigned8(bStr);
+
+      let effBVal = bVal;
+      let effBStr = bStr;
+      let subNote = '';
+      if (op === 'SUB') {
+        effBVal = ((~bVal) + 1) & 0xFF;
+        effBStr = effBVal.toString(2).padStart(8, '0');
+        subNote = `<div>1️⃣ حوّلنا <code>B = ${bStr}</code> (${bSigned}) إلى 2's Complement: <code>B'+1 = ${effBStr}</code> (${binToSigned8(effBStr)})</div>`;
+      }
+      const sumFull = aVal + effBVal;
+      const C = sumFull > 0xFF ? 1 : 0;
+      const res8 = sumFull & 0xFF;
+      const resStr = res8.toString(2).padStart(8, '0');
+      const Z = res8 === 0 ? 1 : 0;
+      const N = (res8 & 0x80) ? 1 : 0;
+      const signA = (aVal & 0x80) ? 1 : 0;
+      const signEffB = (effBVal & 0x80) ? 1 : 0;
+      const V = (signA === signEffB && N !== signA) ? 1 : 0;
+      const resSigned = binToSigned8(resStr);
+
+      out.innerHTML = `
+        ${subNote}
+        <pre style="margin:8px 0;">  A:       ${aStr}  (signed: ${aSigned})
++ ${op === 'SUB' ? "(B'+1):" : "B:     "}  ${effBStr}  (signed: ${binToSigned8(effBStr)})
+---------------------
+Result:  <span class="${C ? 'err' : 'cm'}">${C}</span> <span class="hi">${resStr}</span>  (signed 8-bit: ${resSigned})</pre>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+          <span class="tag ${C ? 'tag-rose' : 'tag-blue'}">Carry (C) = ${C}</span>
+          <span class="tag ${Z ? 'tag-emerald' : 'tag-blue'}">Zero (Z) = ${Z}</span>
+          <span class="tag ${N ? 'tag-amber' : 'tag-blue'}">Negative (N) = ${N}</span>
+          <span class="tag ${V ? 'tag-rose' : 'tag-emerald'}">Overflow (V) = ${V}</span>
+        </div>
+        <div style="font-size:13.5px; margin-top:8px; color:var(--text-muted);">
+          ${V ? '⚠️ حصل Overflow لأننا جمعنا رقمين ليهم نفس الإشارة والنتيجة طلعت بعكس الإشارة!' : '✅ مفيش Overflow — الناتج في المدى الصحيح [-128 .. +127].'}
+        </div>
+      `;
+    }
     /* SLOT:LAB_SCRIPTS */
+
 
     initTheme();
     window.addEventListener('DOMContentLoaded', () => {
       loadProgress();
-      if (typeof initLabs === 'function') initLabs();
+      runAluLab(); /* SLOT:INIT_LABS */
     });
   </script>
 </body>
