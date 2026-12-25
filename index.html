@@ -1029,6 +1029,307 @@
       .main { margin-right: 0; padding: 18px 14px 70px; }
     }
 
+
+    /* === ENHANCED UI/UX: FOCUS MODE, ASSIGNMENTS HUB, SUB-TABS, READABILITY === */
+    body {
+      line-height: 1.82;
+      font-size: 16.5px;
+    }
+    p { margin: 0 0 12px; }
+    li { margin-bottom: 6px; }
+
+    /* Sticky Top Workspace Bar */
+    .top-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      margin: -28px -32px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+    }
+    [data-theme="dark"] .top-toolbar {
+      background: rgba(17, 24, 39, 0.92);
+    }
+    .mode-switcher {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-ar);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .mode-btn:hover { color: var(--text); }
+    .mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.25);
+    }
+    .mode-btn.ass-mode.active {
+      background: var(--emerald);
+      box-shadow: 0 2px 8px rgba(4, 120, 87, 0.25);
+    }
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pomo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .pomo-pill button {
+      border: none;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: var(--font-ar);
+      font-size: 12px;
+    }
+
+    /* Assignments Hub Card Strip */
+    .ass-hub {
+      background: var(--surface);
+      border: 2px solid var(--emerald-border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .ass-hub-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .ass-hub-head h3 {
+      margin: 0;
+      font-size: 18.5px;
+      font-weight: 900;
+      color: var(--emerald);
+    }
+    .ass-hub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .ass-hub-card {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.18s;
+      position: relative;
+    }
+    .ass-hub-card:hover {
+      border-color: var(--emerald);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(4, 120, 87, 0.12);
+    }
+    .ass-hub-card.hot { border-color: var(--rose-border); }
+    .ass-hub-card.hot:hover { border-color: var(--rose); }
+    .ass-hub-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .ass-hub-title { font-weight: 900; font-size: 15px; color: var(--primary); }
+    .ass-hub-card.hot .ass-hub-title { color: var(--rose); }
+    .ass-hub-sub { font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
+    .ass-hub-stat {
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--emerald);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Module TL;DR Box */
+    .tldr-box {
+      background: linear-gradient(135deg, var(--primary-soft), var(--accent-soft));
+      border: 1px solid var(--primary-border);
+      border-radius: 13px;
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      font-size: 14.5px;
+    }
+    .tldr-title {
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 5px;
+      font-size: 14.5px;
+    }
+    .tldr-box ul { margin: 0; padding-right: 18px; }
+
+    /* Module Sub-Tab Filter Bar */
+    .subtab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 0 0 18px;
+      padding: 8px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .subtab-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: var(--font-ar);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .subtab-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .subtab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .subtab-btn.tab-ass.active { background: var(--emerald); border-color: var(--emerald); }
+    .subtab-btn.tab-extra.active { background: var(--accent); border-color: var(--accent); }
+    .subtab-btn.tab-lab.active { background: var(--purple); border-color: var(--purple); }
+
+    /* Focus Mode & Assignments-Only Mode visibility */
+    body.mode-focus .view-pane { display: none; }
+    body.mode-focus:not(.on-home) .hero { display: none; }
+    body.mode-focus .view-pane.pane-active { display: block; animation: fadeInPane 0.2s ease; }
+    @keyframes fadeInPane { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    body.mode-assignments .hero,
+    body.mode-assignments #roadmap,
+    body.mode-assignments #mod0,
+    body.mode-assignments #chk1,
+    body.mode-assignments #mod6,
+    body.mode-assignments #cheatsheet,
+    body.mode-assignments .module > .card,
+    body.mode-assignments .module > .lab-box,
+    body.mode-assignments .module > .tldr-box,
+    body.mode-assignments .module > .subtab-bar,
+    body.mode-assignments .module-pager {
+      display: none !important;
+    }
+    body.mode-assignments .module { display: block !important; margin-top: 22px; }
+    body.mode-assignments .ass-hub { display: block !important; }
+
+    .sub-hidden { display: none !important; }
+
+    /* Per-Question Mastery Checkbox */
+    .q-mastery {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      padding: 3px 10px;
+      border-radius: 99px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .q-mastery input { width: 15px; height: 15px; accent-color: #10b981; cursor: pointer; }
+    .q-card.q-solved {
+      border-color: var(--emerald-border);
+      background: var(--emerald-soft);
+    }
+    .q-card.q-solved .q-mastery {
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    /* Prev / Next Module Pager */
+    .module-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 2px dashed var(--border-strong);
+      flex-wrap: wrap;
+    }
+    .pager-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--primary-border);
+      background: var(--surface);
+      color: var(--primary);
+      font-family: var(--font-ar);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: var(--shadow);
+      transition: all 0.15s;
+    }
+    .pager-btn:hover { background: var(--primary); color: #fff; transform: translateY(-1px); }
+    .pager-btn.next { background: var(--primary); color: #fff; }
+    .pager-btn.next:hover { opacity: 0.92; }
+
+    /* Sidebar Assignment quick badges */
+    .nav-item a.nav-ass { padding-right: 18px; font-size: 13px; color: var(--emerald); }
+    .nav-item a.nav-ass:hover { background: var(--emerald-soft); color: var(--emerald); }
+
+    @media (max-width: 980px) {
+      .ass-hub-grid { grid-template-columns: repeat(2, 1fr); }
+      .top-toolbar { margin: -18px -14px 18px; padding: 8px 12px; top: 48px; }
+      .mode-btn { font-size: 11.5px; padding: 5px 8px; }
+      .pomo-pill { display: none; }
+    }
+    @media (max-width: 560px) { .ass-hub-grid { grid-template-columns: 1fr; } }
+
     /* Print / PDF Styling */
     @media print {
       :root, [data-theme="dark"] {
@@ -1042,7 +1343,8 @@
         --shadow: none;
       }
       body { font-size: 10pt; line-height: 1.5; background: #fff !important; color: #0f172a !important; }
-      .sidebar, .mobile-bar, .overlay, .done-toggle, .no-print, .lab-box, .lab-controls { display: none !important; }
+      .sidebar, .mobile-bar, .overlay, .done-toggle, .no-print, .lab-box, .lab-controls, .top-toolbar, .subtab-bar, .module-pager, .q-mastery, .ass-hub { display: none !important; }
+      body.mode-focus .view-pane, body.mode-assignments .view-pane, .sub-hidden, body.mode-focus .hero { display: block !important; }
       .main { margin-right: 0 !important; padding: 0 !important; }
       .container { max-width: 100% !important; }
       .hero { padding: 18px 20px; margin-bottom: 14px; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -1122,27 +1424,39 @@
 
       <div class="search-box">
         <input type="text" id="searchInput" placeholder="ابحث عن مصطلح (مثال: WMFC, Overflow, DMA)..." oninput="searchTopics(this.value)" />
+        <div id="searchNav" style="display:none; margin-top:6px; font-size:12px; font-weight:700; color:var(--primary); justify-content:space-between; align-items:center;">
+          <span id="searchCount">0 نتائج</span>
+          <div style="display:flex; gap:4px;">
+            <button class="btn" style="padding:2px 7px; font-size:11px;" onclick="stepSearchHit(-1)">◀</button>
+            <button class="btn" style="padding:2px 7px; font-size:11px;" onclick="stepSearchHit(1)">التالي ▶</button>
+          </div>
+        </div>
       </div>
 
       <ul class="nav-list" id="navList">
-        <li class="nav-group">خطة الإنقاذ</li>
-        <li class="nav-item"><a href="#roadmap">⏱️ خطة الـ 16 ساعة وتوزيع الدرجات <span class="nav-pill hot">مهم</span></a></li>
-        <li class="nav-item"><a href="#mod0" data-mod="mod0">0. أساسيات Lec 1-3 (الملغيين) <span class="nav-pill">20 د</span></a></li>
+        <li class="nav-group">البداية وخريطة الطريق</li>
+        <li class="nav-item"><a href="#home" onclick="goToSection('home'); return false;">🗺️ الـ Roadmap + مركز الـ Assignments <span class="nav-pill hot">البداية</span></a></li>
+        <li class="nav-item"><a href="#mod0" data-mod="mod0" onclick="goToSection('mod0'); return false;">0. أساسيات Lec 1-3 + Ass 1,2 <span class="nav-pill">20 د</span></a></li>
 
-        <li class="nav-group">النصف الأول (Lec 4 – Lec 7)</li>
-        <li class="nav-item"><a href="#mod1" data-mod="mod1">1. Lec 4 + Assignment 3 <span class="nav-pill">1.5 س</span></a></li>
-        <li class="nav-item"><a href="#mod2" data-mod="mod2">2. Lec 5 &amp; 6 + Assignment 4 <span class="nav-pill hot">10 درجات</span></a></li>
-        <li class="nav-item"><a href="#chk1">📌 Lec 7 Revision Recap <span class="nav-pill">15 د</span></a></li>
+        <li class="nav-group">الوحدات (المحاضرات + الحلول)</li>
+        <li class="nav-item"><a href="#mod1" data-mod="mod1" onclick="goToSection('mod1'); return false;">1. Lec 4 + Assignment 3 <span class="nav-pill">1.5 س</span></a></li>
+        <li class="nav-item"><a href="#mod2" data-mod="mod2" onclick="goToSection('mod2'); return false;">2. Lec 5 &amp; 6 + Assignment 4 <span class="nav-pill hot">10 درجات</span></a></li>
+        <li class="nav-item"><a href="#chk1" onclick="goToSection('chk1'); return false;">📌 Lec 7 Revision Recap <span class="nav-pill">15 د</span></a></li>
+        <li class="nav-item"><a href="#mod3" data-mod="mod3" onclick="goToSection('mod3'); return false;">3. Lec 8 + Assignment 5 <span class="nav-pill hot">20 درجة!</span></a></li>
+        <li class="nav-item"><a href="#mod4" data-mod="mod4" onclick="goToSection('mod4'); return false;">4. Lec 9 &amp; 10 + Assignment 6 <span class="nav-pill hot">15 درجة</span></a></li>
+        <li class="nav-item"><a href="#mod5" data-mod="mod5" onclick="goToSection('mod5'); return false;">5. Lec 11 + Assignment 7 <span class="nav-pill hot">15 درجة</span></a></li>
 
-        <li class="nav-group">النصف الثاني (Lec 8 – Lec 12)</li>
-        <li class="nav-item"><a href="#mod3" data-mod="mod3">3. Lec 8 + Assignment 5 <span class="nav-pill hot">20 درجة!</span></a></li>
-        <li class="nav-item"><a href="#mod4" data-mod="mod4">4. Lec 9 &amp; 10 + Assignment 6 <span class="nav-pill hot">15 درجة</span></a></li>
-        <li class="nav-item"><a href="#mod5" data-mod="mod5">5. Lec 11 + Assignment 7 <span class="nav-pill hot">15 درجة</span></a></li>
+        <li class="nav-group">📝 الوصول السريع للـ Assignments</li>
+        <li class="nav-item"><a class="nav-ass" href="#ass3" onclick="jumpToAssignment('mod1','ass3'); return false;">↳ Assignment 3 (Lec 4) <span class="nav-pill" data-ass-pill="ass3">5 Qs</span></a></li>
+        <li class="nav-item"><a class="nav-ass" href="#ass4" onclick="jumpToAssignment('mod2','ass4'); return false;">↳ Assignment 4 (Lec 5–6) 🔥 <span class="nav-pill hot" data-ass-pill="ass4">7 Qs</span></a></li>
+        <li class="nav-item"><a class="nav-ass" href="#ass5" onclick="jumpToAssignment('mod3','ass5'); return false;">↳ Assignment 5 (Lec 8) 🔥🔥 <span class="nav-pill hot" data-ass-pill="ass5">7 Qs</span></a></li>
+        <li class="nav-item"><a class="nav-ass" href="#ass6" onclick="jumpToAssignment('mod4','ass6'); return false;">↳ Assignment 6 (Lec 9–10) 🔥 <span class="nav-pill hot" data-ass-pill="ass6">13 Qs</span></a></li>
+        <li class="nav-item"><a class="nav-ass" href="#ass7" onclick="jumpToAssignment('mod5','ass7'); return false;">↳ Assignment 7 (Lec 11) 🔥 <span class="nav-pill hot" data-ass-pill="ass7">9 Qs</span></a></li>
 
         <li class="nav-group">المراجعة النهائية والامتحان</li>
-        <li class="nav-item"><a href="#mod6" data-mod="mod6">6. Lec 12 + بنك النظري + Quiz <span class="nav-pill">1.5 س</span></a></li>
-        <li class="nav-item"><a href="#mod7" data-mod="mod7">7. امتحان السنة اللي فاتت (2024/25) <span class="nav-pill hot">60/60</span></a></li>
-        <li class="nav-item"><a href="#cheatsheet" data-mod="cheatsheet">⚡ ورقة ليلة الامتحان (Cheat Sheet) <span class="nav-pill">ملخص</span></a></li>
+        <li class="nav-item"><a href="#mod6" data-mod="mod6" onclick="goToSection('mod6'); return false;">6. Lec 12 + بنك النظري + Quiz <span class="nav-pill">1.5 س</span></a></li>
+        <li class="nav-item"><a href="#mod7" data-mod="mod7" onclick="goToSection('mod7'); return false;">7. امتحان 2024/2025 (60 درجة) <span class="nav-pill hot">60/60</span></a></li>
+        <li class="nav-item"><a href="#cheatsheet" data-mod="cheatsheet" onclick="goToSection('cheatsheet'); return false;">⚡ ورقة ليلة الامتحان (Cheat Sheet) <span class="nav-pill">ملخص</span></a></li>
       </ul>
 
       <div class="sidebar-actions">
@@ -1155,8 +1469,25 @@
 
     <!-- Main Content -->
     <main class="main">
-      <div class="container">
+      <!-- Sticky Top Workspace Bar -->
+      <div class="top-toolbar no-print">
+        <div class="mode-switcher" role="tablist" aria-label="وضع العرض">
+          <button class="mode-btn active" id="btnModeFocus" onclick="setViewMode('focus')">🎯 وحدة بوحدة (مريح)</button>
+          <button class="mode-btn ass-mode" id="btnModeAss" onclick="setViewMode('assignments')">📝 الـ Assignments فقط</button>
+          <button class="mode-btn" id="btnModeAll" onclick="setViewMode('all')">📜 المنهج كله</button>
+        </div>
+        <div class="toolbar-right">
+          <div class="pomo-pill" title="مؤقت تركيز 25 دقيقة (Pomodoro)">
+            <span>⏱️</span>
+            <span class="mono" id="pomoClock">25:00</span>
+            <button id="pomoToggleBtn" onclick="togglePomo()">ابدأ</button>
+            <button onclick="resetPomo()">↺</button>
+          </div>
+          <button class="btn" id="solMasterBtn" onclick="flipAllSolutions()">👁️ إظهار كل الحلول</button>
+        </div>
+      </div>
 
+      <div class="container">
         <!-- HERO -->
         <header class="hero">
           <div class="hero-motto" style="display:inline-flex; align-items:center; gap:8px; background:linear-gradient(90deg, rgba(251,191,36,0.28), rgba(244,63,94,0.28)); border:1.5px solid rgba(253,224,71,0.75); color:#fef08a; padding:7px 18px; border-radius:99px; font-size:17px; font-weight:900; margin-bottom:14px; letter-spacing:0.2px; box-shadow:0 4px 14px rgba(0,0,0,0.18);">
@@ -1191,6 +1522,54 @@
             </div>
           </div>
         </header>
+
+
+        <!-- ASSIGNMENTS QUICK HUB (Always accessible on Home & Assignments Mode!) -->
+        <section class="ass-hub no-print" id="assignmentsHub">
+          <div class="ass-hub-head">
+            <div>
+              <h3>📝 مركز كل الـ Assignments الرسمية + الأسئلة الإضافية</h3>
+              <div style="font-size:13px; color:var(--text-muted); font-weight:600;">كل الـ Assignments (من 3 لـ 7 + Ass 1,2 الملغيين) موجودة بالكامل بحلولها الرسمية — اضغط على أي Assignment يفتحلك مباشرة!</div>
+            </div>
+            <span class="tag tag-emerald" id="totalQMastery">✅ إتقان الأسئلة: 0 / 62</span>
+          </div>
+          <div class="ass-hub-grid">
+            <a class="ass-hub-card" href="#ass3" onclick="jumpToAssignment('mod1','ass3'); return false;">
+              <div class="ass-hub-top"><span class="ass-hub-title">Assignment 3</span><span class="tag tag-blue">Lec 4</span></div>
+              <div class="ass-hub-sub">Number Systems, 2's Comp &amp; Overflow</div>
+              <div class="ass-hub-stat"><span>5 رسمي + 4 إضافي</span><span data-hub-stat="ass3">0/5</span></div>
+            </a>
+            <a class="ass-hub-card hot" href="#ass4" onclick="jumpToAssignment('mod2','ass4'); return false;">
+              <div class="ass-hub-top"><span class="ass-hub-title">Assignment 4 🔥</span><span class="tag tag-rose">10 درجات Q1</span></div>
+              <div class="ass-hub-sub">3/2/1/0-Address + 8-bit Flags (C,Z,V)</div>
+              <div class="ass-hub-stat"><span>7 رسمي + 5 إضافي</span><span data-hub-stat="ass4">0/7</span></div>
+            </a>
+            <a class="ass-hub-card hot" href="#ass5" onclick="jumpToAssignment('mod3','ass5'); return false;">
+              <div class="ass-hub-top"><span class="ass-hub-title">Assignment 5 🔥🔥</span><span class="tag tag-rose">20 درجة Q2!</span></div>
+              <div class="ass-hub-sub">Addressing Modes, EA &amp; Stack Trace</div>
+              <div class="ass-hub-stat"><span>7 رسمي + 5 إضافي</span><span data-hub-stat="ass5">0/7</span></div>
+            </a>
+            <a class="ass-hub-card hot" href="#ass6" onclick="jumpToAssignment('mod4','ass6'); return false;">
+              <div class="ass-hub-top"><span class="ass-hub-title">Assignment 6 🔥</span><span class="tag tag-rose">15 درجة Q3</span></div>
+              <div class="ass-hub-sub">Single/Two/Three-Bus Control + MCQs</div>
+              <div class="ass-hub-stat"><span>13 رسمي + 5 إضافي</span><span data-hub-stat="ass6">0/13</span></div>
+            </a>
+            <a class="ass-hub-card hot" href="#ass7" onclick="jumpToAssignment('mod5','ass7'); return false;">
+              <div class="ass-hub-top"><span class="ass-hub-title">Assignment 7 🔥</span><span class="tag tag-rose">15 درجة Q4</span></div>
+              <div class="ass-hub-sub">Memory Bits, Endianness, Opcode &amp; I/O</div>
+              <div class="ass-hub-stat"><span>9 رسمي + 5 إضافي</span><span data-hub-stat="ass7">0/9</span></div>
+            </a>
+            <a class="ass-hub-card hot" href="#mod7" onclick="goToSection('mod7'); return false;" style="background:var(--rose-soft);">
+              <div class="ass-hub-top"><span class="ass-hub-title">Final Exam 2024/25</span><span class="tag tag-rose">60 Marks</span></div>
+              <div class="ass-hub-sub">امتحان السنة اللي فاتت بالكامل (محاكاة)</div>
+              <div class="ass-hub-stat"><span>4 أسئلة رئيسية</span><span data-hub-stat="mod7">0/4</span></div>
+            </a>
+          </div>
+        </section>
+
+
+        <!-- HOME VIEW PANE (Hero + Roadmap) -->
+        <div class="view-pane pane-active" id="home" data-pane="home">
 
         <!-- 16-HOUR ROADMAP -->
         <section class="card" id="roadmap">
@@ -1480,8 +1859,10 @@
           </div>
         </section>
 
+        </div><!-- /#home -->
+
         <!-- ==================== MODULE 0 ==================== -->
-        <section class="module" id="mod0">
+        <section class="module view-pane" id="mod0" data-pane="mod0">
           <div class="module-header prereq">
             <div>
               <div class="module-meta">
@@ -1682,6 +2063,8 @@
                     <span class="en"><code>MIPS = IC / (T × 10^6) = Clock Rate / (CPI × 10^6)</code></span>.
                     (ملحوظة: MIPS الأعلى مش دايماً يعني الأسرع لو عدد الـ instructions مختلف!).
                   </li>
+                  <li><strong>Assignment 1 (ملغي — ملخص الحلول):</strong> (1) Org vs Arch، (2) وظائف <code>IR/PC/MDR/MAR</code>، (3) خطوات تنفيذ <code>Add R1, R2</code>، (4) <code>Load A, R0; Load B, R1; Add R0, R1; Store R1, C</code> أو <code>Move B, C; Add A, C</code>، (5) تتبع Hypothetical Machine (`3005→IR`, `3→AC`, `5940→IR`, `5→AC`, `7006→IR`, `AC→Dev6`)، (6) 32-bit inst مع 8-bit opcode ⇒ <code>2⁸=256</code> عملية و <code>2²⁴</code> عنوان memory.</li>
+                  <li><strong>Assignment 2 (ملغي — ملخص الحلول):</strong> (2) <code>T = 800×20 / 500MHz = 32 µs</code>، (3) <code>T = (250×4 + 400×5 + 350×3) / 2GHz = 2.025 µs</code> (في سلايد 1GHz = `4.05 µs`)، (4) <code>T = 1.5×10⁹ × 1.2 / 2×10⁹ = 0.9 s</code>، (5) Machine B أعلى MIPS (`95.2` vs `90.9`) لكن أبطأ (`0.21s` vs `0.198s`)، (7) <code>CPI = 0.1×50 + 0.9×1 = 5.9</code> ونسبة وقت القسمة = <code>84.75%</code>.</li>
                 </ul>
               </div>
             </details>
@@ -1689,7 +2072,7 @@
         </section>
 
                 <!-- ==================== MODULE 1: LECTURE 4 + ASS 3 ==================== -->
-        <section class="module" id="mod1">
+        <section class="module view-pane" id="mod1" data-pane="mod1">
           <div class="module-header">
             <div>
               <div class="module-meta">
@@ -1704,6 +2087,15 @@
               <input type="checkbox" data-check="mod1" onchange="saveProgress()" />
               خلصت Module 1
             </label>
+          </div>
+
+          <div class="tldr-box">
+            <div class="tldr-title">⚡ خلاصة Module 1 في 30 ثانية (اللي محتاجه للامتحان):</div>
+            <ul>
+              <li>لتحويل رقم سالب لـ <strong>2's Complement</strong>: امشي من اليمين انسخ لحد أول <code>1</code>، واقلب كل اللي على شماله!</li>
+              <li>الطرح <code>A − B</code> بيتعمل بجمع <code>A + 2'sComp(B)</code>.</li>
+              <li><strong>Overflow</strong> بيحصل بس لما تجمع رقمين <strong>نفس الإشارة</strong> والناتج يطلع <strong>عكس الإشارة</strong>!</li>
+            </ul>
           </div>
 
           <div class="card">
@@ -2064,7 +2456,7 @@ d) (+10) + (+8) = 01010 + 01000 = 10010      -> <span class="err">OVERFLOW</span
         </section>
 
         <!-- ==================== MODULE 2: LECTURES 5 & 6 + ASS 4 ==================== -->
-        <section class="module" id="mod2">
+        <section class="module view-pane" id="mod2" data-pane="mod2">
           <div class="module-header exam-hot">
             <div>
               <div class="module-meta">
@@ -2080,6 +2472,15 @@ d) (+10) + (+8) = 01010 + 01000 = 10010      -> <span class="err">OVERFLOW</span
               <input type="checkbox" data-check="mod2" onchange="saveProgress()" />
               خلصت Module 2
             </label>
+          </div>
+
+          <div class="tldr-box">
+            <div class="tldr-title">⚡ خلاصة Module 2 في 30 ثانية (10 درجات — Q1 في امتحان 2024/2025!):</div>
+            <ul>
+              <li>في <strong>1-Address (Accumulator)</strong>: كل العمليات على <code>AC</code>، فاحفظ الناتج الوسطي بـ <code>STORE T</code> (واحسب المقام الأول قبل <code>DIV T</code>!).</li>
+              <li>في <strong>0-Address (Stack)</strong>: حوّل المعادلة لـ Postfix؛ كل رقم <code>PUSH</code>، كل عملية لوحدها، وفي الآخر <code>POP X</code>.</li>
+              <li>الـ Flags الـ 4: <code>Carry</code> (بت زيادة برّه)، <code>Zero</code> (الكل أصفار)، <code>Negative</code> (MSB=1)، <code>Overflow</code> (تغيّر إشارة غير منطقي).</li>
+            </ul>
           </div>
 
           <div class="card">
@@ -2751,7 +3152,7 @@ STORE Y      DIV | POP Y STORE Y, R1</pre>
         </section>
 
         <!-- ==================== CHECKPOINT 1: LEC 7 REVISION ==================== -->
-        <section class="card" id="chk1" style="border-right: 5px solid var(--purple);">
+        <section class="card view-pane" id="chk1" data-pane="chk1" style="border-right: 5px solid var(--purple);">
           <div class="module-meta" style="margin-bottom:8px;">
             <span class="tag tag-purple">📌 Checkpoint 1 • Lecture 7 Revision</span>
             <span class="tag tag-teal">استراحة وتثبيت النصف الأول</span>
@@ -2774,7 +3175,7 @@ STORE Y      DIV | POP Y STORE Y, R1</pre>
 
 
                 <!-- ==================== MODULE 3: LECTURE 8 + ASS 5 ==================== -->
-        <section class="module" id="mod3">
+        <section class="module view-pane" id="mod3" data-pane="mod3">
           <div class="module-header exam-hot">
             <div>
               <div class="module-meta">
@@ -2790,6 +3191,15 @@ STORE Y      DIV | POP Y STORE Y, R1</pre>
               <input type="checkbox" data-check="mod3" onchange="saveProgress()" />
               خلصت Module 3
             </label>
+          </div>
+
+          <div class="tldr-box">
+            <div class="tldr-title">⚡ خلاصة Module 3 في 30 ثانية (🔥🔥 20 درجة — ثلث الامتحان Q2!):</div>
+            <ul>
+              <li><code>#val</code> قيمة مباشرة | <code>LOC</code> عنوان (1 hop) | <code>(LOC)</code> pointer (2 hops) | <code>X(R1)</code> اجمع <code>X+[R1]</code> | <code>X(R1,R2)</code> اجمع التلاتة.</li>
+              <li><code>-(R)</code> <strong>اطرح 4 الأول</strong> ثم خد العنوان | <code>(R)+</code> <strong>خد العنوان الأول</strong> ثم زوّد 4!</li>
+              <li>في الـ Stack Trace: عملية <code>SUB</code> معناها <strong>(اللي تحت − اللي فوق)</strong>، والعنصر الـ k مكانه <code>4(k−1)(SP)</code>!</li>
+            </ul>
           </div>
 
           <div class="card">
@@ -3365,7 +3775,7 @@ DIV     → <span class="hi">4</span>           <span class="cm">(12 / 3 = 4 —
 
 
                 <!-- ==================== MODULE 4: LECTURES 9 & 10 + ASS 6 ==================== -->
-        <section class="module" id="mod4">
+        <section class="module view-pane" id="mod4" data-pane="mod4">
           <div class="module-header exam-hot">
             <div>
               <div class="module-meta">
@@ -3381,6 +3791,15 @@ DIV     → <span class="hi">4</span>           <span class="cm">(12 / 3 = 4 —
               <input type="checkbox" data-check="mod4" onchange="saveProgress()" />
               خلصت Module 4
             </label>
+          </div>
+
+          <div class="tldr-box">
+            <div class="tldr-title">⚡ خلاصة Module 4 في 30 ثانية (🔥 15 درجة — Q3 في الامتحان!):</div>
+            <ul>
+              <li><strong>الـ 3 خطوات Fetch ثابتة!</strong> احفظهم لـ Single/Two-Bus واحفظهم لـ Three-Bus (<code>IncPC</code> + <code>R=B</code>).</li>
+              <li>عدد قراءات الـ Memory: <code>#NUM</code> = 0 | <code>NUM</code> أو <code>(R3)</code> = 1 | <code>(NUM)</code> = 2! واستغل <code>WMFC</code> لتحميل <code>Yin</code>.</li>
+              <li><strong>MCQs مؤكدة:</strong> Single-dir=<code>MAR</code> | Transparent=<code>Y,Z,Temp</code> | MUX=<code>Y</code> | <code>Switches</code> | Complete=<code>MFC</code>.</li>
+            </ul>
           </div>
 
           <div class="card">
@@ -4077,7 +4496,7 @@ DIV     → <span class="hi">4</span>           <span class="cm">(12 / 3 = 4 —
 
 
                 <!-- ==================== MODULE 5: LECTURE 11 + ASS 7 ==================== -->
-        <section class="module" id="mod5">
+        <section class="module view-pane" id="mod5" data-pane="mod5">
           <div class="module-header exam-hot">
             <div>
               <div class="module-meta">
@@ -4093,6 +4512,15 @@ DIV     → <span class="hi">4</span>           <span class="cm">(12 / 3 = 4 —
               <input type="checkbox" data-check="mod5" onchange="saveProgress()" />
               خلصت Module 5
             </label>
+          </div>
+
+          <div class="tldr-box">
+            <div class="tldr-title">⚡ خلاصة Module 5 في 30 ثانية (🔥 15 درجة — أسهل سؤال Q4!):</div>
+            <ul>
+              <li>Byte bits = <code>log₂(Bytes)</code> | Word bits = <code>log₂(Bytes / WordSize)</code>! (مثال 4GB و 16B word ⇒ <code>32−4 = 28 bits</code>).</li>
+              <li>Opcode = <code>⌈log₂(Ops)⌉</code> | Addr = <code>WordBits − Opcode</code> | Max Mem = <code>2^Addr</code> | Max Unsigned = <code>2^WordBits − 1</code>.</li>
+              <li><strong>Big-Endian:</strong> عادي من الشمال لليمين | <strong>Little-Endian:</strong> اقلب الـ 4 bytes! والـ I/O: Polling vs Interrupt (ISR) vs DMA.</li>
+            </ul>
           </div>
 
           <div class="card">
@@ -4718,7 +5146,7 @@ DIV     → <span class="hi">4</span>           <span class="cm">(12 / 3 = 4 —
 
 
                 <!-- ==================== MODULE 6: LEC 12 FINAL REVISION + QUIZ ==================== -->
-        <section class="module" id="mod6">
+        <section class="module view-pane" id="mod6" data-pane="mod6">
           <div class="module-header revision">
             <div>
               <div class="module-meta">
@@ -5038,7 +5466,7 @@ DIV     → <span class="hi">4</span>           <span class="cm">(12 / 3 = 4 —
         </section>
 
         <!-- ==================== MODULE 7: LAST YEAR FINAL EXAM 2024/2025 ==================== -->
-        <section class="module" id="mod7">
+        <section class="module view-pane" id="mod7" data-pane="mod7">
           <div class="module-header exam-hot">
             <div>
               <div class="module-meta">
@@ -5234,7 +5662,7 @@ MUL      → <span class="hi">20</span>           (4 × 5 = 20 → Final answer:
         </section>
 
         <!-- ==================== ULTIMATE CHEAT SHEET ==================== -->
-        <section class="module" id="cheatsheet">
+        <section class="module view-pane" id="cheatsheet" data-pane="cheatsheet">
           <div class="module-header cheat">
             <div>
               <div class="module-meta">
@@ -5786,10 +6214,352 @@ Result:  <span class="${C ? 'err' : 'cm'}">${C}</span> <span class="hi">${resStr
 
 
 
+
+    // ==================== ENHANCED UX ENGINE ====================
+    const STORAGE_KEY_MODE = 'comporg_view_mode_v2';
+    const STORAGE_KEY_PANE = 'comporg_active_pane_v2';
+    const STORAGE_KEY_QSOLVED = 'comporg_qsolved_v2';
+
+    const PANE_ORDER = [
+      { id: 'home', label: '🗺️ الـ Roadmap + مركز الـ Assignments' },
+      { id: 'mod0', label: '0. أساسيات Lec 1–3' },
+      { id: 'mod1', label: '1. Lec 4 + Assignment 3' },
+      { id: 'mod2', label: '2. Lec 5–6 + Assignment 4 🔥' },
+      { id: 'chk1', label: '📌 Lec 7 Revision Recap' },
+      { id: 'mod3', label: '3. Lec 8 + Assignment 5 🔥🔥' },
+      { id: 'mod4', label: '4. Lec 9–10 + Assignment 6 🔥' },
+      { id: 'mod5', label: '5. Lec 11 + Assignment 7 🔥' },
+      { id: 'mod6', label: '6. Lec 12 + النظري + Quiz' },
+      { id: 'mod7', label: '7. امتحان 2024/2025 (60 درجة)' },
+      { id: 'cheatsheet', label: '⚡ ورقة ليلة الامتحان' }
+    ];
+
+    let currentMode = localStorage.getItem(STORAGE_KEY_MODE) || 'focus';
+    let activePaneId = localStorage.getItem(STORAGE_KEY_PANE) || 'home';
+    let allSolutionsOpen = false;
+
+    function setViewMode(mode, skipSave) {
+      currentMode = mode;
+      if (!skipSave) localStorage.setItem(STORAGE_KEY_MODE, mode);
+      document.body.classList.remove('mode-focus', 'mode-assignments', 'mode-all');
+      document.body.classList.add('mode-' + mode);
+
+      document.getElementById('btnModeFocus')?.classList.toggle('active', mode === 'focus');
+      document.getElementById('btnModeAss')?.classList.toggle('active', mode === 'assignments');
+      document.getElementById('btnModeAll')?.classList.toggle('active', mode === 'all');
+
+      // Show Assignments Hub on Home & Assignments Mode, hide inside individual focus modules so view stays super clean
+      const hub = document.getElementById('assignmentsHub');
+      if (hub) {
+        hub.style.display = (mode === 'assignments' || mode === 'all' || (mode === 'focus' && activePaneId === 'home')) ? '' : 'none';
+      }
+
+      if (mode === 'focus') {
+        activatePane(activePaneId, false);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function activatePane(paneId, shouldScroll = true) {
+      if (!document.getElementById(paneId)) paneId = 'home';
+      activePaneId = paneId;
+      localStorage.setItem(STORAGE_KEY_PANE, paneId);
+
+      document.body.classList.toggle('on-home', paneId === 'home');
+      document.querySelectorAll('.view-pane').forEach(el => {
+        el.classList.toggle('pane-active', el.dataset.pane === paneId);
+      });
+
+      const hub = document.getElementById('assignmentsHub');
+      if (hub && currentMode === 'focus') {
+        hub.style.display = (paneId === 'home') ? '' : 'none';
+      }
+
+      // Highlight active sidebar item
+      document.querySelectorAll('.nav-item a').forEach(a => a.classList.remove('active'));
+      const navMatch = document.querySelector(`.nav-item a[href="#${paneId}"]`);
+      if (navMatch) navMatch.classList.add('active');
+
+      if (shouldScroll) {
+        if (currentMode === 'focus') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          document.getElementById(paneId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    function goToSection(paneId, targetElId) {
+      if (currentMode === 'assignments' && !['mod1','mod2','mod3','mod4','mod5','mod7'].includes(paneId)) {
+        setViewMode('focus');
+      }
+      if (currentMode === 'focus') {
+        activatePane(paneId, !targetElId);
+      } else if (!targetElId) {
+        document.getElementById(paneId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      // Clear any subtab hiding on target module
+      const pane = document.getElementById(paneId);
+      if (pane) filterModuleSubtab(paneId, 'all');
+      if (targetElId) {
+        setTimeout(() => {
+          document.getElementById(targetElId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      }
+      closeMobileSidebar();
+    }
+
+    function jumpToAssignment(paneId, assId) {
+      if (currentMode === 'assignments') {
+        document.getElementById(assId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        closeMobileSidebar();
+        return;
+      }
+      if (currentMode === 'focus') {
+        activatePane(paneId, false);
+        filterModuleSubtab(paneId, 'ass');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        filterModuleSubtab(paneId, 'all');
+        document.getElementById(assId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      closeMobileSidebar();
+    }
+
+    function closeMobileSidebar() {
+      if (window.innerWidth <= 980) {
+        document.getElementById('sidebar')?.classList.remove('open');
+        document.getElementById('overlay')?.classList.remove('show');
+      }
+    }
+
+    function flipAllSolutions() {
+      allSolutionsOpen = !allSolutionsOpen;
+      toggleAllSolutions(allSolutionsOpen);
+      const btn = document.getElementById('solMasterBtn');
+      if (btn) btn.textContent = allSolutionsOpen ? '🙈 إخفاء كل الحلول' : '👁️ إظهار كل الحلول';
+    }
+
+    // Build Sub-Tab Filter Bars inside Modules 1–5
+    function buildModuleSubtabs() {
+      const specs = [
+        { id: 'mod1', assLabel: '📝 Assignment 3 (5 Qs)', extraLabel: '💪 +4 إضافي', hasLab: false },
+        { id: 'mod2', assLabel: '📝 Assignment 4 (7 Qs) 🔥', extraLabel: '💪 +5 إضافي', hasLab: true },
+        { id: 'mod3', assLabel: '📝 Assignment 5 (7 Qs) 🔥🔥', extraLabel: '💪 +5 إضافي', hasLab: true },
+        { id: 'mod4', assLabel: '📝 Assignment 6 (13 Qs) 🔥', extraLabel: '💪 +5 إضافي', hasLab: true },
+        { id: 'mod5', assLabel: '📝 Assignment 7 (9 Qs) 🔥', extraLabel: '💪 +5 إضافي', hasLab: true }
+      ];
+      specs.forEach(s => {
+        const mod = document.getElementById(s.id);
+        if (!mod) return;
+        const bar = document.createElement('div');
+        bar.className = 'subtab-bar no-print';
+        bar.innerHTML = `
+          <button class="subtab-btn active" data-tab="all" onclick="filterModuleSubtab('${s.id}','all')">👁️ عرض الوحدة كاملة</button>
+          <button class="subtab-btn" data-tab="lec" onclick="filterModuleSubtab('${s.id}','lec')">📘 الشرح والرسومات والمقارنات</button>
+          <button class="subtab-btn tab-ass" data-tab="ass" onclick="filterModuleSubtab('${s.id}','ass')">${s.assLabel}</button>
+          <button class="subtab-btn tab-extra" data-tab="extra" onclick="filterModuleSubtab('${s.id}','extra')">${s.extraLabel}</button>
+          ${s.hasLab ? `<button class="subtab-btn tab-lab" data-tab="lab" onclick="filterModuleSubtab('${s.id}','lab')">🧪 المعمل التفاعلي</button>` : ''}
+        `;
+        const tldr = mod.querySelector('.tldr-box') || mod.querySelector('.module-header');
+        tldr.insertAdjacentElement('afterend', bar);
+      });
+    }
+
+    function filterModuleSubtab(modId, tab) {
+      const mod = document.getElementById(modId);
+      if (!mod) return;
+      mod.querySelectorAll('.subtab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+
+      Array.from(mod.children).forEach(child => {
+        if (child.classList.contains('module-header') || child.classList.contains('tldr-box') || child.classList.contains('subtab-bar') || child.classList.contains('module-pager')) {
+          return;
+        }
+        const isAss = child.classList.contains('assignment-section') && !child.classList.contains('extra');
+        const isExtra = child.classList.contains('assignment-section') && child.classList.contains('extra');
+        const isLab = child.classList.contains('lab-box') || (child.classList.contains('card') && !!child.querySelector('.lab-box'));
+        const isLec = child.classList.contains('card');
+
+        let show = true;
+        if (tab === 'lec') show = isLec;
+        else if (tab === 'ass') show = isAss;
+        else if (tab === 'extra') show = isExtra;
+        else if (tab === 'lab') show = isLab;
+
+        child.classList.toggle('sub-hidden', !show);
+      });
+    }
+
+    // Build Prev / Next Navigation Footer for every View Pane
+    function buildModulePagers() {
+      PANE_ORDER.forEach((item, idx) => {
+        const el = document.getElementById(item.id);
+        if (!el) return;
+        const prev = PANE_ORDER[idx - 1];
+        const next = PANE_ORDER[idx + 1];
+        const pager = document.createElement('div');
+        pager.className = 'module-pager no-print';
+        pager.innerHTML = `
+          ${prev ? `<button class="pager-btn" onclick="goToSection('${prev.id}')">▶ السابق: ${prev.label}</button>` : '<span></span>'}
+          ${next ? `<button class="pager-btn next" onclick="goToSection('${next.id}')">التالي: ${next.label} ◀</button>` : `<button class="pager-btn next" onclick="goToSection('home')">🏠 الرجوع لخريطة الطريق</button>`}
+        `;
+        el.appendChild(pager);
+      });
+    }
+
+    // Auto-inject Per-Question Mastery Checkboxes across all Assignments, Extra Practice, and Past Exam
+    function initQuestionMastery() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_QSOLVED) || '{}');
+      const cards = document.querySelectorAll('.assignment-section .q-card');
+      cards.forEach((card, idx) => {
+        const qId = 'q_' + idx;
+        card.dataset.qid = qId;
+        const head = card.querySelector('.q-head');
+        if (!head || head.querySelector('.q-mastery')) return;
+        const lbl = document.createElement('label');
+        lbl.className = 'q-mastery no-print';
+        lbl.innerHTML = `<input type="checkbox" ${saved[qId] ? 'checked' : ''} onchange="toggleQuestionSolved('${qId}', this.checked)"> حليته بإيدي`;
+        head.appendChild(lbl);
+        if (saved[qId]) card.classList.add('q-solved');
+      });
+      updateQuestionMasteryStats();
+    }
+
+    function toggleQuestionSolved(qId, isSolved) {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_QSOLVED) || '{}');
+      saved[qId] = isSolved;
+      localStorage.setItem(STORAGE_KEY_QSOLVED, JSON.stringify(saved));
+      const card = document.querySelector(`.q-card[data-qid="${qId}"]`);
+      if (card) card.classList.toggle('q-solved', isSolved);
+      updateQuestionMasteryStats();
+    }
+
+    function updateQuestionMasteryStats() {
+      const allCards = Array.from(document.querySelectorAll('.assignment-section .q-card'));
+      const solvedTotal = allCards.filter(c => c.classList.contains('q-solved')).length;
+      const totalEl = document.getElementById('totalQMastery');
+      if (totalEl) totalEl.textContent = `✅ إتقان الأسئلة: ${solvedTotal} / ${allCards.length}`;
+
+      ['ass3','ass4','ass5','ass6','ass7','mod7'].forEach(secId => {
+        const sec = document.getElementById(secId);
+        if (!sec) return;
+        const qs = Array.from(sec.querySelectorAll('.q-card'));
+        const done = qs.filter(c => c.classList.contains('q-solved')).length;
+        const hubStat = document.querySelector(`[data-hub-stat="${secId}"]`);
+        if (hubStat) hubStat.textContent = `✓ ${done}/${qs.length}`;
+        const pill = document.querySelector(`[data-ass-pill="${secId}"]`);
+        if (pill && done > 0) pill.textContent = `${done}/${qs.length} ✓`;
+      });
+    }
+
+    // Intercept internal anchor clicks (e.g. from Roadmap chips!) so Focus Mode jumps seamlessly!
+    function bindSmartAnchorLinks() {
+      document.addEventListener('click', e => {
+        const a = e.target.closest('a[href^="#"]');
+        if (!a || a.getAttribute('onclick')) return;
+        const targetId = a.getAttribute('href').slice(1);
+        if (!targetId) return;
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+        e.preventDefault();
+        const pane = targetEl.closest('.view-pane');
+        if (pane) {
+          if (targetEl.id.startsWith('ass')) {
+            jumpToAssignment(pane.dataset.pane, targetId);
+          } else {
+            goToSection(pane.dataset.pane, targetId === pane.dataset.pane ? null : targetId);
+          }
+        }
+      });
+    }
+
+    // Search works across ALL modules even in Focus Mode with Next/Prev hit navigation!
+    let searchHits = [];
+    let searchHitIdx = 0;
+    function focusSearchHit(idx) {
+      if (!searchHits.length) return;
+      searchHitIdx = (idx + searchHits.length) % searchHits.length;
+      const el = searchHits[searchHitIdx];
+      const countEl = document.getElementById('searchCount');
+      if (countEl) countEl.textContent = `نتيجة ${searchHitIdx + 1} من ${searchHits.length}`;
+      const pane = el.closest('.view-pane');
+      if (pane && currentMode === 'focus') {
+        activatePane(pane.dataset.pane, false);
+        filterModuleSubtab(pane.dataset.pane, 'all');
+      }
+      setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 70);
+    }
+    function stepSearchHit(delta) { focusSearchHit(searchHitIdx + delta); }
+
+    searchTopics = function(query) {
+      clearTimeout(searchTimer);
+      document.querySelectorAll('.search-hit').forEach(el => el.classList.remove('search-hit'));
+      searchHits = [];
+      const nav = document.getElementById('searchNav');
+      const q = query.trim().toLowerCase();
+      if (q.length < 2) {
+        if (nav) nav.style.display = 'none';
+        return;
+      }
+      searchTimer = setTimeout(() => {
+        const targets = document.querySelectorAll('.module-header, .q-card, .mcq-item, .card');
+        targets.forEach(el => {
+          if (el.textContent.toLowerCase().includes(q)) {
+            el.classList.add('search-hit');
+            searchHits.push(el);
+          }
+        });
+        if (nav) nav.style.display = 'flex';
+        if (searchHits.length) {
+          focusSearchHit(0);
+        } else {
+          const countEl = document.getElementById('searchCount');
+          if (countEl) countEl.textContent = 'لا توجد نتائج';
+        }
+      }, 220);
+    };
+
+    // Pomodoro 25-min Focus Timer
+    let pomoSeconds = 25 * 60;
+    let pomoInterval = null;
+    function renderPomo() {
+      const m = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');
+      const s = String(pomoSeconds % 60).padStart(2, '0');
+      const el = document.getElementById('pomoClock');
+      if (el) el.textContent = `${m}:${s}`;
+    }
+    function togglePomo() {
+      const btn = document.getElementById('pomoToggleBtn');
+      if (pomoInterval) {
+        clearInterval(pomoInterval);
+        pomoInterval = null;
+        if (btn) btn.textContent = 'كمّل';
+      } else {
+        if (btn) btn.textContent = 'إيقاف';
+        pomoInterval = setInterval(() => {
+          if (pomoSeconds > 0) { pomoSeconds--; renderPomo(); }
+          else { clearInterval(pomoInterval); pomoInterval = null; if (btn) btn.textContent = 'خلصت!'; }
+        }, 1000);
+      }
+    }
+    function resetPomo() {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+      pomoSeconds = 25 * 60;
+      renderPomo();
+      const btn = document.getElementById('pomoToggleBtn');
+      if (btn) btn.textContent = 'ابدأ';
+    }
+
     initTheme();
     window.addEventListener('DOMContentLoaded', () => {
+      buildModuleSubtabs();
+      buildModulePagers();
+      initQuestionMastery();
+      bindSmartAnchorLinks();
       loadProgress();
-      runAluLab(); runEaLab(); renderSbTrace(); runEndianText(); 
+      runAluLab(); runEaLab(); renderSbTrace(); runEndianText();
+      setViewMode(currentMode, true);
     });
   </script>
 </body>
