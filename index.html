@@ -508,9 +508,8 @@
       font-size: 19px;
       font-weight: 800;
       color: var(--primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      display: block;
+      line-height: 1.45;
     }
     .card h4 {
       margin: 16px 0 8px;
@@ -787,6 +786,11 @@
       height: auto;
       display: block;
       margin: 0 auto;
+      direction: ltr;
+    }
+    .diagram-box svg text {
+      direction: ltr;
+      unicode-bidi: isolate;
     }
     .diagram-caption {
       margin-top: 10px;
@@ -3019,7 +3023,7 @@ Add      #4, SP
                 <text x="20" y="54" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#0f766e">1. Immediate (#20):</text>
                 <rect x="165" y="40" width="118" height="22" rx="4" fill="#ccfbf1" stroke="#0f766e"/>
                 <text x="224" y="55" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#115e59">Op | Value = 20</text>
-                <text x="300" y="55" font-family="Cairo,sans-serif" font-weight="700" font-size="11" fill="#0f766e">← 0 Memory reads!</text>
+                <text x="292" y="55" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="#0f766e">→ 0 Memory reads!</text>
 
                 <!-- 2. Direct -->
                 <text x="20" y="92" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#1d4ed8">2. Direct (A=20):</text>
@@ -3660,6 +3664,116 @@ DIV     → <span class="hi">4</span>           <span class="cm">(12 / 3 = 4 —
             </div>
           </div>
 
+
+          <div class="card">
+            <h3>3) رسمة <span class="en">Two-Bus</span> + المقارنة الثلاثية + الروشتة الكاملة للخطوات (<span class="en">Lec 9 &amp; 10 Diagrams, Comparison &amp; Steps</span>)</h3>
+
+            <h4>📐 رسمة <span class="en">Two-Bus Organization</span> (مطابقة لسلايد 6 في Lec 10 — عشان يبقى معاك الـ 3 رسومات كاملين!):</h4>
+            <div class="diagram-box">
+              <svg viewBox="0 0 700 230" width="660" height="218" xmlns="http://www.w3.org/2000/svg" dir="ltr">
+                <defs>
+                  <marker id="tb-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+                  </marker>
+                  <marker id="tb-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+                  </marker>
+                </defs>
+                <!-- Top In-bus -->
+                <line x1="25" y1="22" x2="675" y2="22" stroke="#1d4ed8" stroke-width="4" marker-start="url(#tb-a)" marker-end="url(#tb-a)"/>
+                <text x="55" y="14" font-family="JetBrains Mono,monospace" font-weight="800" font-size="11.5" fill="#1d4ed8">In-bus (Write to Regs)</text>
+
+                <!-- Bottom Out-bus -->
+                <line x1="25" y1="208" x2="675" y2="208" stroke="#0f766e" stroke-width="4" marker-start="url(#tb-t)" marker-end="url(#tb-t)"/>
+                <text x="55" y="224" font-family="JetBrains Mono,monospace" font-weight="800" font-size="11.5" fill="#0f766e">Out-bus (Read from Regs)</text>
+
+                <!-- GPR Block -->
+                <rect x="40" y="55" width="135" height="120" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+                <text x="107" y="108" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="12" fill="#14532d">General</text>
+                <text x="107" y="126" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="12" fill="#14532d">Purpose</text>
+                <text x="107" y="144" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="12" fill="#14532d">Registers</text>
+                <line x1="107" y1="22" x2="107" y2="53" stroke="#1d4ed8" stroke-width="2" marker-end="url(#tb-a)"/>
+                <line x1="107" y1="175" x2="107" y2="205" stroke="#0f766e" stroke-width="2" marker-end="url(#tb-t)"/>
+
+                <!-- PC, IR, MAR, MDR -->
+                <rect x="260" y="52" width="110" height="24" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+                <text x="315" y="68" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12" fill="#0c4a6e">PC</text>
+                <path d="M 244 22 L 244 64 L 258 64" fill="none" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#tb-a)"/>
+                <path d="M 370 64 L 422 64 L 422 205" fill="none" stroke="#0f766e" stroke-width="1.6" marker-end="url(#tb-t)"/>
+
+                <rect x="260" y="86" width="110" height="24" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+                <text x="315" y="102" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12" fill="#4c1d95">IR</text>
+                <path d="M 232 22 L 232 98 L 258 98" fill="none" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#tb-a)"/>
+                <path d="M 370 98 L 408 98 L 408 205" fill="none" stroke="#0f766e" stroke-width="1.6" marker-end="url(#tb-t)"/>
+
+                <rect x="260" y="120" width="110" height="24" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+                <text x="315" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12" fill="#0c4a6e">MAR</text>
+                <path d="M 218 22 L 218 132 L 258 132" fill="none" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#tb-a)"/>
+
+                <rect x="260" y="154" width="110" height="24" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+                <text x="315" y="170" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="12" fill="#0c4a6e">MDR</text>
+                <path d="M 204 22 L 204 166 L 258 166" fill="none" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#tb-a)"/>
+                <line x1="315" y1="178" x2="315" y2="205" stroke="#0f766e" stroke-width="1.6" marker-end="url(#tb-t)"/>
+
+                <!-- Memory bus stub -->
+                <line x1="370" y1="132" x2="394" y2="132" stroke="#b45309" stroke-width="1.8"/>
+                <line x1="370" y1="166" x2="394" y2="166" stroke="#b45309" stroke-width="1.8"/>
+                <line x1="394" y1="120" x2="394" y2="184" stroke="#b45309" stroke-width="2.5"/>
+                <text x="394" y="197" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="9" fill="#b45309">Mem Bus</text>
+
+                <!-- Temp Reg A + ALU -->
+                <rect x="495" y="54" width="100" height="22" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+                <text x="545" y="69" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#92400e">Temp Reg A (Y)</text>
+                <line x1="545" y1="22" x2="545" y2="52" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#tb-a)"/>
+                <line x1="545" y1="76" x2="545" y2="104" stroke="#334155" stroke-width="1.8" marker-end="url(#tb-a)"/>
+
+                <!-- ALU -->
+                <polygon points="505,106 565,106 580,124 595,106 655,106 632,162 528,162" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+                <text x="580" y="146" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="14" fill="#14532d">ALU</text>
+                <!-- Right input from Out-bus -->
+                <path d="M 635 208 L 635 84 L 622 84 L 622 104" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#tb-t)"/>
+                <!-- ALU output directly back to In-bus (NO Z needed!) -->
+                <path d="M 580 162 L 580 180 L 474 180 L 474 25" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#tb-a)"/>
+                <text x="550" y="196" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="9.5" fill="#1d4ed8">Direct to In-bus (No Z!)</text>
+              </svg>
+              <div class="diagram-caption">شكل 4.3 — Two-Bus Organization: مخرج الـ ALU راجع مباشرة للـ In-bus عشان كده استغنينا عن Register Z في التنفيذ!</div>
+            </div>
+
+            <h4>⚖️ المقارنة الثلاثية الشاملة: <span class="en">Single-Bus vs Two-Bus vs Three-Bus</span>:</h4>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>وجه المقارنة</th><th>Single-Bus</th><th>Two-Bus</th><th>Three-Bus</th></tr></thead>
+                <tbody>
+                  <tr><td>عدد الـ Internal Buses</td><td>1 Bus فقط</td><td>2 Buses (<code>In-bus</code> &amp; <code>Out-bus</code>)</td><td>3 Buses (<code>Bus A, Bus B, Bus C</code>)</td></tr>
+                  <tr><td>الـ Temp Registers المطلوبة</td><td><code>Y</code> و <code>Z</code> (و <code>TEMP</code>)</td><td><code>Y</code> فقط (استغنينا عن <code>Z</code> في التنفيذ)</td><td><strong>ولا Y ولا Z!</strong> (3-Port Register File)</td></tr>
+                  <tr><td>تزويد الـ <code>PC + 4</code></td><td>باستخدام الـ ALU و <code>Select4</code></td><td>باستخدام الـ ALU و <code>Select4</code></td><td>وحدة <strong>Incrementer</strong> مستقلة (<code>IncPC</code>)</td></tr>
+                  <tr><td>إشارة التمرير عبر ALU</td><td>غير مطلوبة</td><td>غير مطلوبة</td><td><code>R = B</code> أو <code>R = A</code></td></tr>
+                  <tr><td>عدد خطوات <code>Add R4,R5,R6</code></td><td><strong>6 خطوات</strong></td><td><strong>5 خطوات</strong></td><td><strong>4 خطوات فقط!</strong></td></tr>
+                  <tr><td>السرعة والتكلفة</td><td>الأبطأ / الأرخص والأبسط</td><td>متوسطة السرعة والتكلفة</td><td><strong>الأسرع والأعلى أداءً</strong> / الأعلى تكلفة</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4>📋 الروشتة الذهبية في 4 خطوات لكتابة أي <span class="en">Control Sequence</span> في الامتحان!</h4>
+            <ol style="font-size:14px; margin:6px 0 0; padding-right:20px;">
+              <li><strong>خطوة 1 (Fetch الثابت — احفظه صم):</strong>
+                في Single/Two-Bus: (1) <code>PCout, MARin, Read, Select4, Add, Zin</code> → (2) <code>Zout, PCin, WMFC</code> → (3) <code>MDRout, IRin</code>.
+                في Three-Bus: (1) <code>PCout, R=B, MARin, Read, IncPC</code> → (2) <code>WMFC</code> → (3) <code>MDRoutB, R=B, IRin</code>.
+              </li>
+              <li><strong>خطوة 2 (شوف عدد قراءات الـ Memory للـ Operand):</strong>
+                • <code>R1, R2</code> أو <code>#NUM</code> ⇐ <strong>0 قراءة Memory!</strong> (ادخل على الـ ALU على طول).<br>
+                • <code>NUM</code> أو <code>(R3)</code> ⇐ <strong>1 قراءة Memory:</strong> ابعت العنوان لـ <code>MARin, Read</code> + <code>WMFC</code>.<br>
+                • <code>(NUM)</code> (Memory Indirect) ⇐ <strong>2 قراءة Memory:</strong> <code>IR_NUM_out, MARin, Read</code> → <code>WMFC</code> → <code>MDRout, MARin, Read</code> → <code>WMFC</code>!
+              </li>
+              <li><strong>خطوة 3 (عملية الـ ALU حسب عدد الـ Buses):</strong>
+                • <strong>Single-Bus:</strong> حط الطرف الأول في <code>Y</code> (واستغل خطوة <code>WMFC</code> الأخيرة تحط فيها <code>R1out, Yin, WMFC</code>!) → الطرف التاني مع <code>SelectY, Add, Zin</code> → أخيراً <code>Zout, Dest_in, End</code>.<br>
+                • <strong>Two-Bus:</strong> نفس الكلام بس في آخر خطوة شيل <code>Zin</code> وحط <code>Dest_in, End</code> مباشرة!<br>
+                • <strong>Three-Bus:</strong> طلّع الاتنين مع بعض على <code>Bus A</code> و <code>Bus B</code> واكتب في <code>Dest_in</code> في خطوة واحدة (<code>R1outA, R2outB, SelectA, Add, Dest_in, End</code>)!
+              </li>
+              <li><strong>خطوة 4 (الكتابة للـ Memory زي <code>Store</code>):</strong> ابعت العنوان لـ <code>MARin</code>، البيانات لـ <code>MDRin, Write</code>، ثم <code>MDRoutE, WMFC, End</code>!</li>
+            </ol>
+          </div>
+
           <!-- ASSIGNMENT 6 -->
           <div class="assignment-section" id="ass6">
             <div class="assignment-banner">
@@ -4161,6 +4275,212 @@ DIV     → <span class="hi">4</span>           <span class="cm">(12 / 3 = 4 —
                     <td><strong>أقل تدخل ممكن</strong> (في البداية والنهاية بس!).</td>
                     <td>نقل الملفات الضخمة والأجهزة السريعة (Hard Disk, Network).</td>
                   </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+
+          <div class="card">
+            <h3>6) كل الرسومات والمقارنات والخطوات الرسمية في <span class="en">Lecture 11 (Memory &amp; I/O)</span></h3>
+
+            <h4>📐 رسمة <span class="en">Big-Endian vs Little-Endian</span> (مطابقة لسلايد 12 و 13 في Lec 11):</h4>
+            <div class="diagram-box">
+              <svg viewBox="0 0 700 165" width="660" height="156" xmlns="http://www.w3.org/2000/svg" dir="ltr">
+                <!-- Big Endian -->
+                <text x="175" y="18" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="12.5" fill="#1d4ed8">Big-Endian (MSB at lowest addr)</text>
+                <text x="48" y="42" font-family="JetBrains Mono,monospace" font-size="10" fill="#475569">Word</text>
+                <text x="200" y="42" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#475569">Byte Addresses (MSB → LSB)</text>
+                <text x="58" y="68" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#0f172a">0</text>
+                <rect x="85" y="50" width="58" height="28" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="114" y="68" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="11.5" fill="#1e3a8a">0</text>
+                <rect x="143" y="50" width="58" height="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/><text x="172" y="68" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11.5" fill="#1e3a8a">1</text>
+                <rect x="201" y="50" width="58" height="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/><text x="230" y="68" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11.5" fill="#1e3a8a">2</text>
+                <rect x="259" y="50" width="58" height="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/><text x="288" y="68" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11.5" fill="#1e3a8a">3</text>
+
+                <text x="58" y="96" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#0f172a">4</text>
+                <rect x="85" y="78" width="58" height="28" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="114" y="96" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="11.5" fill="#1e3a8a">4</text>
+                <rect x="143" y="78" width="58" height="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/><text x="172" y="96" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11.5" fill="#1e3a8a">5</text>
+                <rect x="201" y="78" width="58" height="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/><text x="230" y="96" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11.5" fill="#1e3a8a">6</text>
+                <rect x="259" y="78" width="58" height="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/><text x="288" y="96" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11.5" fill="#1e3a8a">7</text>
+
+                <text x="42" y="136" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#0f172a">2^k-4</text>
+                <rect x="85" y="118" width="58" height="28" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><text x="114" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#1e3a8a">2^k-4</text>
+                <rect x="143" y="118" width="58" height="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/><text x="172" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#1e3a8a">2^k-3</text>
+                <rect x="201" y="118" width="58" height="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/><text x="230" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#1e3a8a">2^k-2</text>
+                <rect x="259" y="118" width="58" height="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/><text x="288" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#1e3a8a">2^k-1</text>
+
+                <!-- Little Endian -->
+                <text x="530" y="18" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="12.5" fill="#0f766e">Little-Endian (LSB at lowest addr)</text>
+                <text x="398" y="42" font-family="JetBrains Mono,monospace" font-size="10" fill="#475569">Word</text>
+                <text x="552" y="42" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#475569">Byte Addresses (MSB → LSB)</text>
+                <text x="408" y="68" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#0f172a">0</text>
+                <rect x="435" y="50" width="58" height="28" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/><text x="464" y="68" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11.5" fill="#115e59">3</text>
+                <rect x="493" y="50" width="58" height="28" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/><text x="522" y="68" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11.5" fill="#115e59">2</text>
+                <rect x="551" y="50" width="58" height="28" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/><text x="580" y="68" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11.5" fill="#115e59">1</text>
+                <rect x="609" y="50" width="58" height="28" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/><text x="638" y="68" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="11.5" fill="#115e59">0</text>
+
+                <text x="408" y="96" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#0f172a">4</text>
+                <rect x="435" y="78" width="58" height="28" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/><text x="464" y="96" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11.5" fill="#115e59">7</text>
+                <rect x="493" y="78" width="58" height="28" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/><text x="522" y="96" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11.5" fill="#115e59">6</text>
+                <rect x="551" y="78" width="58" height="28" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/><text x="580" y="96" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11.5" fill="#115e59">5</text>
+                <rect x="609" y="78" width="58" height="28" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/><text x="638" y="96" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="11.5" fill="#115e59">4</text>
+
+                <text x="392" y="136" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#0f172a">2^k-4</text>
+                <rect x="435" y="118" width="58" height="28" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/><text x="464" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#115e59">2^k-1</text>
+                <rect x="493" y="118" width="58" height="28" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/><text x="522" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#115e59">2^k-2</text>
+                <rect x="551" y="118" width="58" height="28" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/><text x="580" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#115e59">2^k-3</text>
+                <rect x="609" y="118" width="58" height="28" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/><text x="638" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#115e59">2^k-4</text>
+              </svg>
+              <div class="diagram-caption">شكل 5.3 — Big-Endian (0,1,2,3 من الشمال لليمين) مقابل Little-Endian (3,2,1,0 من الشمال لليمين)</div>
+            </div>
+
+            <h4>📐 رسمة <span class="en">Virtual Memory (MMU)</span> + رسمة <span class="en">Interrupt Service Routine (ISR)</span> (سلايدات 22 و 31 في Lec 11):</h4>
+            <div class="diagram-box">
+              <svg viewBox="0 0 740 235" width="700" height="222" xmlns="http://www.w3.org/2000/svg" dir="ltr">
+                <defs>
+                  <marker id="m5-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+                  </marker>
+                  <marker id="m5-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48"/>
+                  </marker>
+                </defs>
+                <!-- Left: Virtual Memory / MMU -->
+                <rect x="12" y="8" width="320" height="218" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="172" y="26" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="11.5" fill="#1e3a8a">Virtual Memory Organization (MMU)</text>
+                <rect x="72" y="34" width="200" height="24" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="172" y="50" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11.5" fill="#1e3a8a">Processor (CPU)</text>
+
+                <line x1="215" y1="58" x2="215" y2="75" stroke="#e11d48" stroke-width="1.8" marker-end="url(#m5-r)"/>
+                <text x="223" y="70" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#be123c">Virtual Addr</text>
+                <rect x="175" y="77" width="80" height="24" rx="5" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6"/>
+                <text x="215" y="93" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="11.5" fill="#be123c">MMU</text>
+                <line x1="215" y1="101" x2="215" y2="119" stroke="#e11d48" stroke-width="1.8" marker-end="url(#m5-r)"/>
+                <text x="223" y="114" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#be123c">Physical Addr</text>
+                <line x1="115" y1="60" x2="115" y2="119" stroke="#1d4ed8" stroke-width="1.8" marker-start="url(#m5-a)" marker-end="url(#m5-a)"/>
+                <text x="78" y="93" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#1d4ed8">Data</text>
+
+                <rect x="72" y="121" width="200" height="24" rx="5" fill="#d9f99d" stroke="#4d7c0f" stroke-width="1.5"/>
+                <text x="172" y="137" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11.5" fill="#1a2e05">Cache Memory</text>
+                <line x1="172" y1="145" x2="172" y2="159" stroke="#1d4ed8" stroke-width="1.8" marker-start="url(#m5-a)" marker-end="url(#m5-a)"/>
+
+                <rect x="72" y="161" width="200" height="24" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+                <text x="172" y="177" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11.5" fill="#0c4a6e">Main Memory (RAM)</text>
+                <line x1="172" y1="185" x2="172" y2="197" stroke="#0f766e" stroke-width="1.8" marker-start="url(#m5-a)" marker-end="url(#m5-a)"/>
+                <text x="180" y="195" font-family="JetBrains Mono,monospace" font-size="9" fill="#0f766e">DMA transfer</text>
+
+                <rect x="72" y="199" width="200" height="22" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                <text x="172" y="214" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#92400e">Disk Storage (Secondary)</text>
+
+                <!-- Right: Interrupt Execution Flow -->
+                <rect x="352" y="8" width="376" height="218" rx="10" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.5"/>
+                <text x="540" y="26" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="11.5" fill="#be123c">Interrupt Transfer of Control (ISR Flow)</text>
+
+                <text x="455" y="48" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#1e3a8a">Program 1</text>
+                <rect x="415" y="54" width="80" height="154" rx="6" fill="#fff" stroke="#3b82f6" stroke-width="1.6"/>
+                <text x="455" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#334155">Inst 1</text>
+                <text x="455" y="90" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#334155">Inst 2</text>
+                <text x="455" y="106" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#334155">⋮</text>
+                <rect x="421" y="114" width="68" height="20" rx="3" fill="#fee2e2" stroke="#e11d48"/>
+                <text x="455" y="128" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="10.5" fill="#be123c">Inst i</text>
+                <rect x="421" y="144" width="68" height="20" rx="3" fill="#dcfce7" stroke="#16a34a"/>
+                <text x="455" y="158" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="10.5" fill="#14532d">Inst i+1</text>
+                <text x="455" y="182" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#334155">⋮</text>
+                <text x="455" y="198" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#334155">Inst M</text>
+
+                <text x="382" y="122" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="9.5" fill="#be123c">Interrupt</text>
+                <text x="382" y="134" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="9.5" fill="#be123c">occurs →</text>
+
+                <text x="645" y="48" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#0f766e">Interrupt Service Routine</text>
+                <rect x="595" y="54" width="104" height="122" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+                <text x="647" y="82" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#115e59">Save PC (i+1)</text>
+                <text x="647" y="98" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#0f766e">on Stack</text>
+                <text x="647" y="122" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#115e59">Handle I/O</text>
+                <text x="647" y="158" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="10" fill="#14532d">Return from Int</text>
+
+                <!-- Jump to ISR arrow -->
+                <path d="M 495 124 L 548 124 L 548 68 L 592 68" fill="none" stroke="#e11d48" stroke-width="2" marker-end="url(#m5-r)"/>
+                <!-- Return from ISR arrow -->
+                <path d="M 595 154 L 498 154" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#m5-a)"/>
+              </svg>
+              <div class="diagram-caption">شكل 5.4 — (يسار) تنظيم Virtual Memory و MMU | (يمين) انتقال التحكم للـ Interrupt Service Routine والرجوع لـ <code>i+1</code></div>
+            </div>
+
+            <h4>📐 رسمة <span class="en">DMA System Bus Architecture</span> (سلايد 34 في Lec 11) + خطوات الـ Interrupt والـ DMA:</h4>
+            <div class="diagram-box">
+              <svg viewBox="0 0 700 170" width="660" height="160" xmlns="http://www.w3.org/2000/svg" dir="ltr">
+                <!-- Processor & Main Memory -->
+                <rect x="145" y="10" width="130" height="36" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+                <text x="210" y="33" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="12.5" fill="#1e3a8a">Processor</text>
+                <rect x="425" y="10" width="140" height="36" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+                <text x="495" y="33" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="12.5" fill="#14532d">Main Memory</text>
+                <line x1="210" y1="46" x2="210" y2="70" stroke="#334155" stroke-width="2.2"/>
+                <line x1="495" y1="46" x2="495" y2="70" stroke="#334155" stroke-width="2.2"/>
+
+                <!-- System Bus -->
+                <rect x="30" y="70" width="640" height="12" rx="4" fill="#1e293b"/>
+                <text x="350" y="65" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="11" fill="#0f172a">System Bus</text>
+
+                <!-- Disk/DMA Controller -->
+                <line x1="120" y1="82" x2="120" y2="100" stroke="#e11d48" stroke-width="2"/>
+                <rect x="52" y="100" width="136" height="32" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+                <text x="120" y="120" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#be123c">Disk / DMA Controller</text>
+                <line x1="88" y1="132" x2="88" y2="144" stroke="#334155" stroke-width="1.6"/>
+                <line x1="152" y1="132" x2="152" y2="144" stroke="#334155" stroke-width="1.6"/>
+                <rect x="62" y="144" width="52" height="20" rx="4" fill="#f8fafc" stroke="#64748b"/><text x="88" y="158" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10">Disk 1</text>
+                <rect x="126" y="144" width="52" height="20" rx="4" fill="#f8fafc" stroke="#64748b"/><text x="152" y="158" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10">Disk 2</text>
+
+                <!-- Network DMA Controller -->
+                <line x1="305" y1="82" x2="305" y2="100" stroke="#e11d48" stroke-width="2"/>
+                <rect x="242" y="100" width="126" height="32" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+                <text x="305" y="120" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="#be123c">DMA Controller</text>
+                <line x1="305" y1="132" x2="305" y2="144" stroke="#334155" stroke-width="1.6"/>
+                <rect x="248" y="144" width="114" height="20" rx="4" fill="#f8fafc" stroke="#64748b"/><text x="305" y="158" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10">Network Interface</text>
+
+                <!-- Printer & Keyboard -->
+                <line x1="475" y1="82" x2="475" y2="100" stroke="#334155" stroke-width="1.8"/>
+                <rect x="430" y="100" width="90" height="32" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+                <text x="475" y="120" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#92400e">Printer</text>
+
+                <line x1="600" y1="82" x2="600" y2="100" stroke="#334155" stroke-width="1.8"/>
+                <rect x="550" y="100" width="100" height="32" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+                <text x="600" y="120" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="#92400e">Keyboard</text>
+              </svg>
+              <div class="diagram-caption">شكل 5.5 — DMA Controller موصل الأجهزة السريعة (Disk &amp; Network) بالـ System Bus للنقل المباشر للـ Main Memory</div>
+            </div>
+
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>📋 خطوات معالجة الـ Interrupt (6 خطوات):</h4>
+                <ol style="margin:4px 0 0; padding-right:18px; font-size:13.5px;">
+                  <li>الـ CPU شغال في الأمر رقم <code>i</code> لما يوصله <strong>Interrupt Request</strong> من جهاز I/O.</li>
+                  <li>الـ CPU يكمّل تنفيذ الأمر الحالي <code>i</code>.</li>
+                  <li>يحفظ عنوان الأمر التالي (<code>PC = i+1</code>) على الـ <strong>Stack</strong> (عشان يعرف يرجع!).</li>
+                  <li>ينتقل لتنفيذ الـ <strong>ISR (Interrupt-Service Routine)</strong>.</li>
+                  <li>الـ ISR يخدم جهاز الـ I/O وينقل البيانات.</li>
+                  <li>أمر <strong>Return-from-Interrupt</strong> يسترجع <code>i+1</code> للـ <code>PC</code> ويكمّل البرنامج!</li>
+                </ol>
+              </div>
+              <div class="mini-card">
+                <h4>📋 خطوات نقل البيانات بالـ DMA (4 خطوات):</h4>
+                <ol style="margin:4px 0 0; padding-right:18px; font-size:13.5px;">
+                  <li><strong>التهيئة (CPU Setup):</strong> الـ CPU يبعت للـ DMA Controller 3 حاجات: (1) <strong>Starting Address</strong>، (2) <strong>Word Count</strong>، (3) <strong>Direction</strong> (Read/Write).</li>
+                  <li><strong>النقل المباشر:</strong> الـ DMA Controller يتولى إرسال العناوين وإشارات التحكم وينقل الـ Block كلمة بكلمة مباشرة بين الـ I/O والـ Main Memory (والـ CPU فاضي يشتغل حاجات تانية!).</li>
+                  <li><strong>التحديث:</strong> الـ DMA يزوّد العنوان وينقّص عداد الكلمات تلقائياً بعد كل كلمة.</li>
+                  <li><strong>الإشعار (Completion):</strong> أول ما العداد يوصل صفر، الـ DMA يبعت <strong>Interrupt</strong> للـ CPU يقوله "خلصت!".</li>
+                </ol>
+              </div>
+            </div>
+
+            <h4>⚖️ جدول مقارنات Lecture 11 السريع (<span class="en">RAM vs ROM / SRAM vs DRAM / Memory-Mapped vs Isolated I/O</span>):</h4>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>المقارنة</th><th>الطرف الأول</th><th>الطرف الثاني</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>RAM vs ROM</strong></td><td>Read &amp; Write، Volatile (تتمسح بقطع الكهرباء)، تخزين عام</td><td>Read-Only، Non-Volatile (دائمة)، برامج الإقلاع (PROM/EPROM/EEPROM)</td></tr>
+                  <tr><td><strong>SRAM vs DRAM</strong></td><td><strong>Static RAM:</strong> أسرع، أغلى، بتستخدم في الـ <strong>Cache</strong></td><td><strong>Dynamic RAM:</strong> أبطأ، أرخص وأكبر، بتستخدم في الـ <strong>Main Memory</strong> (Sync/Async)</td></tr>
+                  <tr><td><strong>Access Time vs Cycle Time</strong></td><td>الوقت من بداية عملية Memory لنهايتها</td><td>أقل فاصل زمني بين بداية عمليتين Memory متتاليتين (≥ Access Time)</td></tr>
+                  <tr><td><strong>Memory-Mapped vs Isolated I/O</strong></td><td>نفس الـ Address Space للـ Memory والـ I/O ← أوامر عادية (سوفتوير أبسط)</td><td>Address Spaces منفصلة ← أوامر خاصة (<code>IN/OUT</code>) وخط Control للتفريق</td></tr>
                 </tbody>
               </table>
             </div>
