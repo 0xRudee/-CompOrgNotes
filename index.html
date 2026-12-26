@@ -1245,6 +1245,7 @@
 
     body.mode-assignments .hero,
     body.mode-assignments #roadmap,
+    body.mode-assignments #crash50,
     body.mode-assignments #mod0,
     body.mode-assignments #chk1,
     body.mode-assignments #mod6,
@@ -1436,6 +1437,7 @@
       <ul class="nav-list" id="navList">
         <li class="nav-group">البداية وخريطة الطريق</li>
         <li class="nav-item"><a href="#home" onclick="goToSection('home'); return false;">🗺️ الـ Roadmap + مركز الـ Assignments <span class="nav-pill hot">البداية</span></a></li>
+        <li class="nav-item"><a href="#crash50" onclick="goToSection('crash50'); return false;" style="background:var(--amber-soft); color:var(--amber); border:1px solid var(--amber-border);">⚡ ملخص الـ 50 درجة (Lec 8–11 بالبلدي!) <span class="nav-pill hot">10 د</span></a></li>
         <li class="nav-item"><a href="#mod0" data-mod="mod0" onclick="goToSection('mod0'); return false;">0. أساسيات Lec 1-3 + Ass 1,2 <span class="nav-pill">20 د</span></a></li>
 
         <li class="nav-group">الوحدات (المحاضرات + الحلول)</li>
@@ -1477,6 +1479,7 @@
           <button class="mode-btn" id="btnModeAll" onclick="setViewMode('all')">📜 المنهج كله</button>
         </div>
         <div class="toolbar-right">
+          <button class="btn" onclick="goToSection('crash50')" style="background:var(--amber-soft); border-color:var(--amber-border); color:var(--amber);">⚡ ملخص Lec 8–11 (50 درجة)</button>
           <div class="pomo-pill" title="مؤقت تركيز 25 دقيقة (Pomodoro)">
             <span>⏱️</span>
             <span class="mono" id="pomoClock">25:00</span>
@@ -1860,6 +1863,182 @@
         </section>
 
         </div><!-- /#home -->
+
+        <!-- ==================== CRASH SUMMARY: LEC 8-11 (50 MARKS) ==================== -->
+        <section class="module view-pane" id="crash50" data-pane="crash50">
+          <div class="module-header exam-hot">
+            <div>
+              <div class="module-meta">
+                <span class="tag tag-rose">🔥 ملخص الإنقاذ السريع • 50 درجة من 60!</span>
+                <span class="tag tag-amber">Lec 8 + Lec 9 &amp; 10 + Lec 11</span>
+                <span class="tag tag-teal">⏱️ 10 دقايق بالبلدي ومن غير تعقيد</span>
+              </div>
+              <h2>⚡ ملخص الـ 50 درجة بالبلدي: المحاضرات 8 و 9 و 10 و 11 (Ass 5, 6, 7)</h2>
+              <p>اهدى خالص ومتقلقش — المحاضرات 8 و 9 و 10 و 11 عليهم <strong>50 درجة من 60</strong>، بس هما أسهل بكتير من شكلهم! كلهم على بعض <strong>3 ألعاب صغيرة</strong> بس بتتكرر بنفس الشكل في الامتحان.</p>
+            </div>
+            <button class="btn btn-primary no-print" onclick="goToSection('mod3')">ابدأ حل Assignment 5 ◀</button>
+          </div>
+
+          <!-- PART 1: LEC 8 + ASS 5 -->
+          <div class="card">
+            <h3>أولاً: المحاضرة 8 + Assignment 5 (<span class="en">20 Marks</span> — ثلث الامتحان!)</h3>
+            <p>
+              تخيل إن الـ <strong>Memory</strong> عبارة عن <strong>عمارة فيها شقق مرقمة</strong> (<code>100, 1200, 4600...</code>) وجوا كل شقة رقم، وإن الـ <strong>Registers (<code>R1, R2, R5</code>)</strong> هي <strong>ورق في جيبك</strong> كاتب عليه أرقام.<br>
+              كل فكرة المحاضرة دي: <strong>"الأمر بيوصفلي أروح أنهي شقة أجيب منها الرقم؟"</strong> — رقم الشقة النهائي ده اسمه <strong>Effective Address (<code>EA</code>)</strong>.
+            </p>
+            <p>هما <strong>7 أشكال بس</strong> لو عرفتهم هتقفل السؤال التاني في 5 دقايق:</p>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الشكل في السؤال</th>
+                    <th>اسمه</th>
+                    <th>المعنى بالبلدي (اعمل إيه؟)</th>
+                    <th>مثال امتحان (<code>R1=1200, R2=4600</code>, word=<code>4 bytes</code>)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>#3000</code></td>
+                    <td><strong class="en">Immediate</strong></td>
+                    <td>علامة <code>#</code> معناها <strong>مفيش شقة!</strong> الرقم <code>3000</code> هو القيمة نفسها.</td>
+                    <td><code>Move #3000, R5</code> ← القيمة <code>3000</code> (السلايد بتكتب <code>EA = 3000</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><code>14</code> (بدون أقواس)</td>
+                    <td><strong class="en">Direct</strong></td>
+                    <td>روح الشقة رقم <code>14</code> وهات اللي جواها.</td>
+                    <td class="en"><code>memory location 14</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>(14)</code> (أقواس على رقم)</td>
+                    <td><strong class="en">Indirect</strong></td>
+                    <td><strong>قفزتين!</strong> روح شقة <code>14</code> هتلاقي جواها عنوان شقة تانية ← روح التانية!</td>
+                    <td class="en"><code>memory location whose address is in memory location 14</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>R1</code> vs <code>(R1)</code></td>
+                    <td><strong class="en">Register</strong> vs <strong class="en">Reg Indirect</strong></td>
+                    <td><code>R1</code> = الرقم جوا <code>R1</code> نفسه. أما <code>(R1)</code> = <code>R1</code> جواه <strong>عنوان شقة</strong> في الميموري!</td>
+                    <td>في سؤال <code>14</code>: <code>register 14</code> vs <code>memory location whose address is in register 14</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>20(R1)</code> أو <code>30(R1,R2)</code></td>
+                    <td><strong class="en">Indexed</strong></td>
+                    <td><strong>اجمع كل اللي شايفه!</strong></td>
+                    <td><code>20 + 1200 = 1220</code> &nbsp;|&nbsp; و <code>30 + 1200 + 4600 = 5830</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>-(R2)</code></td>
+                    <td><strong class="en">Autodecrement</strong></td>
+                    <td>الناقص <strong>قبل</strong> القوس ⇐ <strong>اطرح 4 الأول</strong> وبعدين خد العنوان!</td>
+                    <td><code>4600 - 4 = 4596</code> ⇐ <strong><code>EA = 4596</code></strong></td>
+                  </tr>
+                  <tr>
+                    <td><code>(R1)+</code></td>
+                    <td><strong class="en">Autoincrement</strong></td>
+                    <td>الزائد <strong>بعد</strong> القوس ⇐ <strong>خد الرقم زي ما هو الأول</strong> (وبعدين زوّده 4)!</td>
+                    <td><strong><code>EA = 1200</code></strong> (وبعدها <code>R1</code> يبقى <code>1204</code>)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout trap">
+              <div class="callout-title">⚠️ 3 فخوخ مهمين جداً في Assignment 5!</div>
+              <ol style="margin:6px 0 0; padding-right:20px; font-size:14.5px;">
+                <li><strong>في الـ MCQ (<code>Q1 &amp; Q2</code>):</strong> اختار الإجابة اللي فيها <strong>أقواس مربعة</strong> <code>5 + [R1]</code> و <code>5 + [R1] + [R2]</code> (مش <code>5 + R1</code>).</li>
+                <li><strong>سؤال الـ Stack (<code>Q7</code> — جه بالنص بـ 5 درجات!):</strong> تخيلها <strong>كومة أطباق</strong>، كل <code>PUSH</code> بتحط طبق جديد على <strong>الشمال</strong> (فوق):
+<pre style="margin:8px 0;">PUSH 4   → 4
+PUSH 7   → 7, 4
+PUSH 8   → 8, 7, 4
+ADD      → 15, 4        <span class="cm">; شيل أول اتنين (8 و 7) واجمعهم = 15</span>
+PUSH 10  → 10, 15, 4
+SUB      → <span class="err">5, 4</span>         <span class="cm">; ⚠️ دايماً اطرح (التاني - الأول) = 15 - 10 = 5 (أوعى تعمل 10 - 15!)</span>
+MUL      → <span class="hi">20</span>           <span class="cm">; 4 × 5 = 20</span></pre>
+                </li>
+                <li><strong>سؤال <code>R5</code> كـ Stack Pointer (<code>Q6</code>):</strong> العنصر الأول مكانه <code>0(R5)</code>، التاني <code>4(R5)</code>، التالت <code>8(R5)</code>، الرابع <code>12(R5)</code>، <strong>الخامس <code>16(R5)</code></strong> ← <code>Move 16(R5), R3</code>. ولو عايز تمسح 10 عناصر ← <code>Add #40, R5</code> (<code>10 × 4 = 40</code>).</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- PART 2: LEC 9 & 10 + ASS 6 -->
+          <div class="card">
+            <h3>ثانياً: المحاضرة 9 &amp; 10 + Assignment 6 (<span class="en">15 Marks</span> — Q3 في الامتحان!)</h3>
+            <p>
+              الـ <strong>Single-Bus</strong> معناها إن فيه <strong>شارع واحد ضيق</strong> جوا الـ CPU — مينفعش يمشي عليه غير <strong>رقم واحد بس</strong> في الخطوة!<br>
+              عشان كده لو عايز تجمع رقمين في الـ ALU: بتحط الأول يستنى في مخزن <strong><code>Y</code></strong>، وتبعت التاني على الشارع للـ ALU، والناتج بيطلع في مخزن <strong><code>Z</code></strong>.
+            </p>
+            <div class="callout trick">
+              <div class="callout-title">⚡ السر كله في 3 خطوات ثابتين (احفظهم صمّ — بيتكتبوا في أول أي مسألة Single-Bus!)</div>
+<pre style="margin:8px 0 6px;">1) PCout, MARin, Read, Select4, Add, Zin
+2) Zout, PCin, WMFC
+3) MDRout, IRin</pre>
+              <div style="font-size:13.8px;">معناهم ببساطة: ابعت عنوان الأمر للـ <code>MAR</code> واقرأه وزوّد <code>PC+4</code> في <code>Z</code> ← حدّث <code>PC</code> واستنى الميموري <code>WMFC</code> ← حط الأمر في <code>IR</code>.</div>
+            </div>
+
+            <p>بعد الخطوة 3، بص على الأمر اللي طالبينه — <strong>هما 4 أشكال بس وجم بالنص في امتحان 2024/2025:</strong></p>
+            <div class="grid-2">
+<pre><span class="kw">1) Add R1, R2 (مفيش ميموري — اتنين Registers):</span>
+4) R1out, Yin                  <span class="cm">; حط R1 في Y</span>
+5) R2out, SelectY, Add, Zin    <span class="cm">; اجمع R2 مع Y وحط في Z</span>
+6) Zout, R1in, End             <span class="cm">; طلّع الناتج من Z لـ R1</span>
+
+<span class="kw">2) Add #NUM, R1 (علامة # = الرقم جوا IR، مفيش ميموري!):</span>
+4) <span class="hi">IR_NUM_out, Yin</span>             <span class="cm">; نفس اللي فوق بالظبط!</span>
+5) R1out, SelectY, Add, Zin
+6) Zout, R1in, End</pre>
+<pre><span class="kw">3) Add NUM, R1 (بدون أقواس = قراءة ميموري واحدة!):</span>
+4) IR_NUM_out, MARin, Read     <span class="cm">; ابعت العنوان NUM للـ MAR واقرأ</span>
+5) R1out, Yin, WMFC            <span class="cm">; استنى الميموري وجهّز R1 في Y</span>
+6) MDRout, SelectY, Add, Zin   <span class="cm">; الرقم وصل MDR ← اجمعه مع Y</span>
+7) Zout, R1in, End
+
+<span class="kw">4) Add (NUM), R1 (أقواس = قراءتين ميموري!):</span>
+4) IR_NUM_out, MARin, Read     <span class="cm">; قراءة 1: هات العنوان الحقيقي</span>
+5) WMFC
+6) <span class="hi">MDRout, MARin, Read</span>         <span class="cm">; قراءة 2: ابعت العنوان للـ MAR تاني</span>
+7) R1out, Yin, WMFC
+8) MDRout, SelectY, Add, Zin
+9) Zout, R1in, End</pre>
+            </div>
+
+            <div class="callout info" style="margin-bottom:0;">
+              <div class="callout-title">💡 ولو طلب Two-Bus أو Three-Bus؟</div>
+              • <strong>Two-Bus:</strong> نفس الـ Single-Bus بالظبط بس <strong>اشطب خطوة <code>Zout</code></strong> وحط <code>R1in, End</code> مباشرة في الخطوة اللي قبلها!<br>
+              • <strong>Three-Bus لـ <code>Add R1, R2</code>:</strong> أول 3 خطوات: <code>1) PCout, R=B, MARin, Read, IncPC</code> ← <code>2) WMFC</code> ← <code>3) MDRoutB, R=B, IRin</code> ← وخطوة 4 واحدة بس: <code>4) R1outA, R2outB, SelectA, Add, R1in, End</code>!
+            </div>
+          </div>
+
+          <!-- PART 3: LEC 11 + ASS 7 -->
+          <div class="card">
+            <h3>ثالثاً: المحاضرة 11 + Assignment 7 (<span class="en">15 Marks</span> — أسهل سؤال في الامتحان!)</h3>
+            <p>احفظ دول بس: <code>KB = 2¹⁰</code>، <code>MB = 2²⁰</code>، <code>GB = 2³⁰</code>، و <code>4 = 2²</code>، <code>8 = 2³</code>، <code>16 = 2⁴</code>، <code>128 = 2⁷</code>، <code>256 = 2⁸</code>.</p>
+            <div class="grid-2">
+              <div class="mini-card">
+                <h4>1) مسألة عدد الـ Bits لعنونة Word (5 درجات!)</h4>
+                <p style="font-size:14px; margin:4px 0;"><em>"4 GB memory, each word = 16 bytes"</em></p>
+                <ul style="font-size:14px; margin:0; padding-right:18px;">
+                  <li><code>4 GB = 2² × 2³⁰ = 2³² bytes</code>.</li>
+                  <li><code>16 bytes = 2⁴ bytes</code>.</li>
+                  <li>اطرح الأسس (<code>32 − 4 = 28</code>) ⇐ <strong><code>28 bits</code></strong>!</li>
+                  <li><em>(لو سأل على <strong>byte</strong> مش word مفيش قسمة، خد الأس زي ما هو!).</em></li>
+                </ul>
+              </div>
+              <div class="mini-card">
+                <h4>2) مسألة الـ Opcode و Max Memory (10 درجات مضمونة!)</h4>
+                <p style="font-size:14px; margin:4px 0;"><em>"24 bits per word, 157 operations, 1-address instruction"</em></p>
+                <ul style="font-size:14px; margin:0; padding-right:18px;">
+                  <li><strong>Opcode bits:</strong> أول قوة لـ <code>2</code> أكبر من <code>157</code>؟ (<code>2⁷=128</code> لأ، <strong><code>2⁸=256</code></strong> أيوة!) ⇐ <strong><code>8 bits</code></strong>.</li>
+                  <li><strong>Address bits left:</strong> <code>24 − 8</code> = <strong><code>16 bits</code></strong>.</li>
+                  <li><strong>Max memory size:</strong> <strong><code>2¹⁶ words</code></strong>.</li>
+                  <li><strong>Largest unsigned number in one word:</strong> <strong><code>2²⁴ − 1</code></strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <!-- ==================== MODULE 0 ==================== -->
         <section class="module view-pane" id="mod0" data-pane="mod0">
@@ -6352,6 +6531,7 @@ Result:  <span class="${C ? 'err' : 'cm'}">${C}</span> <span class="hi">${resStr
 
     const PANE_ORDER = [
       { id: 'home', label: '🗺️ الـ Roadmap + مركز الـ Assignments' },
+      { id: 'crash50', label: '⚡ ملخص الـ 50 درجة (Lec 8–11 بالبلدي!)' },
       { id: 'mod0', label: '0. أساسيات Lec 1–3' },
       { id: 'mod1', label: '1. Lec 4 + Assignment 3' },
       { id: 'mod2', label: '2. Lec 5–6 + Assignment 4 🔥' },
